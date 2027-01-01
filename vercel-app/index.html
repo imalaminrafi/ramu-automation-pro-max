@@ -1,251 +1,286 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ramu Automation Pro Max — Buyer Dashboard</title>
-<meta name="theme-color" content="#0e7a4f">
-<meta name="description" content="One simple dashboard for social media, AI reply, leads, orders, staff and reports.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230e7a4f'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#16a34a"><meta name="description" content="Ramu Automation Pro Max dashboard">
+<title>Ramu Automation Pro Max — Dashboard</title>
 <style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-:root{--bg:#f6f4ec;--card:#fff;--ink:#14231b;--mut:#68766d;--line:#e7e2d4;--grn:#0e7a4f;--grn2:#12a365;--mint:#e7f6ee;--amb:#ffb020;--ambbg:#fff3d6;--r:20px;--sh:0 10px 30px rgba(20,60,40,.08)}
-body{font-family:Inter,"Hind Siliguri",system-ui,sans-serif;background:radial-gradient(900px 500px at 90% -10%,#dff3e4,transparent),var(--bg);color:var(--ink)}
-a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
-.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-aside{position:sticky;top:0;height:100vh;padding:22px 16px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
-.logo{display:flex;gap:12px;align-items:center;padding:4px 8px 18px}
-.logo .mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--grn2),var(--grn));color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;box-shadow:0 8px 18px rgba(14,122,79,.35)}
-.logo b{font-size:17px;line-height:1.15}.logo small{color:var(--mut);font-weight:600}
-.nav a{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:13px;font-weight:600;color:#3c4a41}
-.nav a:hover,.nav a.on{background:var(--mint);color:var(--grn)}
-.nav .ic{width:22px;text-align:center}
-.sidefoot{margin-top:auto;background:linear-gradient(150deg,#0e7a4f,#0a5c3c);color:#fff;border-radius:18px;padding:16px}
-.sidefoot b{font-size:15px}.sidefoot p{font-size:12.5px;opacity:.88;margin:5px 0 12px;line-height:1.5}
-.btn{border:0;cursor:pointer;border-radius:13px;padding:11px 18px;font-weight:700;background:var(--grn);color:#fff;transition:.15s;display:inline-block}
-.btn:hover{background:#0a6541;transform:translateY(-1px)}.btn.amb{background:var(--amb);color:#3a2a00}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:8px 13px;font-size:13.5px;border-radius:11px}
-main{padding:26px clamp(16px,3.5vw,42px) 110px;max-width:1240px;width:100%;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}
-.top h1{font-size:clamp(23px,3.4vw,34px);letter-spacing:-.02em}.top p{color:var(--mut);margin-top:3px;font-weight:500}
-.pill{display:inline-flex;gap:7px;align-items:center;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--grn2);box-shadow:0 0 0 4px var(--mint)}
-.hero{background:linear-gradient(120deg,#0c6e47,#12a365 60%,#1db978);color:#fff;border-radius:26px;padding:clamp(20px,3.5vw,36px);display:grid;grid-template-columns:1.4fr 1fr;gap:24px;box-shadow:0 20px 40px rgba(14,122,79,.28);overflow:hidden;position:relative}
-.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.10);right:-90px;top:-140px}
-.hero h2{font-size:clamp(24px,3.6vw,38px);line-height:1.15;letter-spacing:-.02em}
-.hero p{opacity:.92;margin:10px 0 20px;line-height:1.6;max-width:520px}
-.hero .cta{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
-.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:16px}
-.stat b{font-size:27px;display:block}.stat span{font-size:12.5px;opacity:.9;font-weight:600}
-section{margin-top:34px;scroll-margin-top:20px}
-.shead{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:14px;flex-wrap:wrap}
-.shead h3{font-size:21px}.shead p{color:var(--mut);font-size:14px;margin-top:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
-.cmd{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
-textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:16px;padding:15px;resize:vertical;outline:none;background:#fcfbf7}
-textarea:focus{border-color:var(--grn2);box-shadow:0 0 0 4px var(--mint)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}
-.chip:hover{border-color:var(--grn2);color:var(--grn);background:var(--mint)}
-.log{background:#10231a;color:#d8f3e3;border-radius:16px;padding:16px;font-size:13.5px;line-height:1.75;min-height:190px}
-.log .dim{opacity:.55}.log .ok{color:#5ee0a0;font-weight:700}
-.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
-.conn{display:flex;gap:13px;align-items:center}
-.conn .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:22px;flex:none}
-.conn b{display:block}.conn small{color:var(--mut);font-weight:500}
-.conn .btn{margin-left:auto}
-.sw{position:relative;width:48px;height:28px;flex:none;cursor:pointer}
-.sw input{display:none}.sw i{position:absolute;inset:0;background:#d9dcd2;border-radius:999px;transition:.18s}
-.sw i:after{content:"";position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.18s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.sw input:checked+i{background:var(--grn2)}.sw input:checked+i:after{left:23px}
-.tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.tools input[type=search]{flex:1;min-width:190px;padding:11px 15px;border:1.5px solid var(--line);border-radius:13px;outline:none;background:#fff}
-.preset{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:10px 15px;font-weight:700;cursor:pointer}
-.preset:hover,.preset.on{border-color:var(--grn);color:var(--grn);background:var(--mint)}
-.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
-.featgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
-.feat{background:#fff;border:1.5px solid var(--line);border-radius:17px;padding:15px;display:flex;gap:11px;align-items:flex-start;transition:.15s}
-.feat.on{border-color:#9fd8ba;background:linear-gradient(180deg,#f2fbf5,#fff)}
-.feat b{font-size:14.5px;line-height:1.35;display:block}.feat small{color:var(--mut);font-weight:600}
-.feat .pr{margin-top:7px;font-size:12.5px;font-weight:700;color:var(--grn)}
-.feat .sw{margin-left:auto}
-.pricebar{position:sticky;bottom:16px;margin-top:18px;background:#10231a;color:#fff;border-radius:20px;padding:16px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 38px rgba(10,40,26,.35);z-index:5}
-.pricebar .big{font-size:24px;font-weight:800}.pricebar small{opacity:.75;font-weight:600;display:block}
-.pricebar .sp{flex:1}
-.staff{display:flex;gap:13px;align-items:center}
-.avatar{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px;flex:none}
-.tag{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--mint);color:var(--grn)}
-.tag.amb{background:var(--ambbg);color:#8a5d00}
-.meta{color:var(--mut);font-size:13px;line-height:1.65}
-.bar{height:10px;background:#eee9da;border-radius:99px;overflow:hidden;margin:7px 0 15px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--grn2),var(--amb));border-radius:99px}
-.rowline{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
-form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-form.add input,form.add select{padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fcfbf7;outline:none}
-footer{color:var(--mut);text-align:center;font-size:13px;margin-top:40px;line-height:1.7}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:#10231a;color:#fff;padding:13px 20px;border-radius:14px;font-weight:700;transition:.3s;z-index:50;box-shadow:0 16px 34px rgba(0,0,0,.3);max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
-.bottomnav{display:none}
-@media(max-width:900px){
- .app{grid-template-columns:1fr}aside{display:none}
- .hero,.cmd{grid-template-columns:1fr}.g3,.g2{grid-template-columns:1fr}
- main{padding-bottom:130px}
- .bottomnav{display:flex;position:fixed;left:12px;right:12px;bottom:12px;background:rgba(16,35,26,.94);border-radius:20px;padding:9px;z-index:40;justify-content:space-around}
- .bottomnav a{color:#cfe8d8;font-size:11px;font-weight:700;text-align:center;padding:6px 8px;border-radius:12px}
- .bottomnav a span{display:block;font-size:19px}
- .pricebar{bottom:86px}
-}
-@media print{aside,.bottomnav,.pricebar,.tools,.cats{display:none}.app{grid-template-columns:1fr}}
-</style></head>
-<body>
+:root{--bg:#f4f6f3;--surface:#fff;--surface2:#eef3ec;--text:#14201a;--muted:#5f6f66;--border:#dde6dc;--brand:#16a34a;--brand2:#15803d;--soft:#e7f6ec;--green:#16a34a;--blue:#2563eb;--yellow:#d97706;--red:#dc2626;--gbg:#e7f6ec;--bbg:#e8effe;--ybg:#fef3c7;--rbg:#fee2e2;--shadow:0 1px 2px rgba(20,32,26,.05),0 8px 24px rgba(20,32,26,.05)}
+html[data-theme=dark]{--bg:#0c1210;--surface:#151d19;--surface2:#1c2721;--text:#e8f0ea;--muted:#9db3a6;--border:#26332b;--brand:#22c55e;--soft:#173325;--gbg:#173325;--bbg:#172a4d;--ybg:#3a2c10;--rbg:#3d1a1a;--shadow:0 8px 24px rgba(0,0,0,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.app{display:flex;min-height:100dvh}
+.sidebar{width:232px;flex:0 0 232px;background:var(--surface);border-right:1px solid var(--border);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100dvh}
+.logo{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),#65a30d);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:0 0 38px}
+.logo b{font-size:15px;display:block;line-height:1.2}.logo span{font-size:12px;color:var(--muted)}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 12px;border-radius:11px;font-size:14.5px;font-weight:550;color:var(--muted)}
+.nav-btn:hover{background:var(--surface2);color:var(--text)}.nav-btn.active{background:var(--soft);color:var(--brand2)}
+html[data-theme=dark] .nav-btn.active{color:var(--brand)}
+.nav-btn .ic{font-size:17px;width:22px;text-align:center;flex:0 0 22px}
+.side-foot{margin-top:auto;border-top:1px solid var(--border);padding-top:14px}
+.main{flex:1;min-width:0;padding:26px 28px 90px;max-width:1120px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.topbar h1{font-size:24px;letter-spacing:-.02em}.topbar p{color:var(--muted);font-size:14px;width:100%}
+.spacer{flex:1}.live{display:inline-flex;gap:7px;align-items:center;background:var(--gbg);color:var(--green);font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:20px}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.stat .lbl{font-size:13px;color:var(--muted);font-weight:600}.stat .num{font-size:32px;font-weight:800;margin:2px 0}.stat .sub{font-size:12.5px;color:var(--muted)}
+h2.sec{font-size:17px;margin:26px 0 12px}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--brand);color:#fff;font-weight:650;font-size:14px;padding:10px 18px;border-radius:11px}
+.btn:hover{filter:brightness(1.07)}.btn.ghost{background:var(--surface2);color:var(--text)}.btn.danger{background:var(--red)}
+.btn.sm{padding:7px 13px;font-size:13px;border-radius:9px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.p-success{background:var(--gbg);color:var(--green)}.p-running{background:var(--bbg);color:var(--blue)}
+.p-paused{background:var(--ybg);color:var(--yellow)}.p-failed{background:var(--rbg);color:var(--red)}.p-idle{background:var(--surface2);color:var(--muted)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.muted{color:var(--muted);font-size:13.5px}
+.list{display:flex;flex-direction:column;gap:12px}
+.auto-card{display:flex;gap:14px;align-items:flex-start}
+.auto-ic{width:46px;height:46px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:22px;flex:0 0 46px}
+.auto-card h3{font-size:15.5px}.auto-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.switch{position:relative;width:48px;height:27px;flex:0 0 48px;display:inline-block}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.switch .track{position:absolute;inset:0;background:var(--border);border-radius:999px;transition:.2s}
+.switch .track:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked+.track{background:var(--brand)}.switch input:checked+.track:after{transform:translateX(21px)}
+.bar{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#65a30d);border-radius:999px;transition:width .6s}
+.step{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--border);align-items:center}.step:last-child{border-bottom:0}
+.step .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:0 0 26px;background:var(--surface2);color:var(--muted)}
+.step.done .dot{background:var(--gbg);color:var(--green)}.step.now .dot{background:var(--bbg);color:var(--blue);animation:pulse 1.4s infinite}.step.fail .dot{background:var(--rbg);color:var(--red)}
+.logs{background:#0d1512;color:#b7e4c7;border-radius:13px;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.75;max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.field{margin-bottom:16px}.field label{display:block;font-size:13.5px;font-weight:650;margin-bottom:6px}.field .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.input{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:11px;padding:11px 13px;font-size:15px}
+.input:focus{outline:none;border-color:var(--brand)}textarea.input{min-height:96px;resize:vertical}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar .input{width:auto;flex:1;min-width:160px}.toolbar select.input{flex:0 1 170px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:10px 12px;border-bottom:1px solid var(--border)}
+td{padding:12px;border-bottom:1px solid var(--border)}tr:last-child td{border-bottom:0}.table-wrap{overflow-x:auto}
+.empty{text-align:center;padding:44px 20px;color:var(--muted)}.empty .big{font-size:40px;margin-bottom:8px}
+.alert{border-radius:13px;padding:14px 16px;font-size:14px}.alert.err{background:var(--rbg);color:var(--red)}.alert.ok{background:var(--gbg);color:var(--green)}
+.skel{border-radius:12px;background:linear-gradient(100deg,var(--surface2) 40%,var(--border) 50%,var(--surface2) 60%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.overlay{position:fixed;inset:0;background:rgba(10,18,14,.55);display:none;place-items:center;padding:18px;z-index:50}.overlay.open{display:grid}
+.modal{background:var(--surface);border-radius:18px;padding:24px;max-width:400px;width:100%}.modal h3{font-size:18px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.chip{background:var(--surface2);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;border:1px solid var(--border)}
+.cmd{display:flex;gap:10px}.cmd .input{flex:1}
+.seg{display:flex;background:var(--surface2);border-radius:11px;padding:3px;gap:3px;flex-wrap:wrap;width:fit-content}
+.seg button{padding:7px 14px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+@media(max-width:860px){
+ .sidebar{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;height:auto;flex-direction:row;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--border);z-index:40}
+ #nav{display:flex;flex:1;justify-content:space-around}.logo,.side-foot{display:none}
+ .nav-btn{flex-direction:column;gap:2px;padding:7px 2px;font-size:10px;width:auto;text-align:center}.nav-btn .ic{font-size:19px;width:auto}
+ .main{padding:18px 16px 110px}.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}
+ .topbar h1{font-size:21px}.auto-actions{margin-left:60px;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
 <div class="app">
-<aside>
- <div class="logo"><div class="mark">R</div><div><b>Ramu Automation</b><br><small>PRO MAX</small></div></div>
- <nav class="nav">
-  <a href="#home" class="on"><span class="ic">⌂</span>Home</a>
-  <a href="#command"><span class="ic">💬</span>Command Box</a>
-  <a href="#connect"><span class="ic">🔗</span>Connect</a>
-  <a href="#features"><span class="ic">⚙️</span>100 Features</a>
-  <a href="#staff"><span class="ic">👥</span>Staff</a>
-  <a href="#report"><span class="ic">📊</span>Report</a>
- </nav>
- <div class="sidefoot"><b>Buyer-এর জন্য সহজ</b><p>শুধু command লিখুন, বাকি কাজ system করবে। Password লাগবে না।</p><button class="btn amb sm" onclick="runDemo()">▶ Run Full Demo</button></div>
-</aside>
-<main id="home">
- <div class="top"><div><h1>আসসালামু আলাইকুম 👋</h1><p>Your business, running automatically — এক জায়গা থেকে সব।</p></div>
- <span class="pill"><span class="dot"></span>System Live</span></div>
- <div class="hero">
-  <div><h2>Post, Reply, Lead, Order —<br>সব Auto, এক Dashboard-এ</h2>
-  <p>Facebook, Instagram, WhatsApp, Website আর Email — connect করুন একবার, তারপর শুধু command দিন। Ramu is always beside you ✌️</p>
-  <div class="cta"><button class="btn amb" onclick="runDemo()">▶ Run Full Demo</button><a class="btn ghost" href="#features">Features দেখুন</a></div></div>
-  <div class="stats">
-   <div class="stat"><b>7</b><span>Posts this week</span></div>
-   <div class="stat"><b>12</b><span>AI Replies</span></div>
-   <div class="stat"><b>5</b><span>New Leads · 3 hot</span></div>
-   <div class="stat"><b>€75</b><span>Demo Sales · 3 orders</span></div>
-  </div>
- </div>
- <section id="command">
-  <div class="shead"><div><h3>💬 Command Box</h3><p>Buyer এখানেই command দেবে — লিখুন বা example-এ click করুন</p></div></div>
-  <div class="cmd">
-   <div class="card">
-    <textarea id="cmdText" placeholder="যেমন: কাল সকালে fresh vegetable offer post দাও…"></textarea>
-    <div class="chips" id="chips"></div>
-    <button class="btn" onclick="sendCommand()">Send Command ➤</button>
-    <button class="btn ghost" onclick="toast('🎙️ Voice note পাঠান, system লিখে নেবে')">🎙️ Voice</button>
-   </div>
-   <div class="log" id="log"><span class="dim">System ready…</span><br>Command এলে এখানে ধাপে ধাপে কাজ দেখাবে।</div>
-  </div>
- </section>
- <section id="connect">
-  <div class="shead"><div><h3>🔗 Connect Accounts</h3><p>Buyer শুধু Allow চাপবে — password কখনো লাগবে না</p></div></div>
-  <div class="grid g3" id="connGrid"></div>
- </section>
- <section id="features">
-  <div class="shead"><div><h3>⚙️ 100 Features — ON / OFF</h3><p>যা নেবেন শুধু তার দাম। ON করলেই price auto হিসাব হবে।</p></div>
-  <span class="pill" id="onCount">0 ON</span></div>
-  <div class="tools" id="presets"></div>
-  <div class="tools">
-   <input type="search" id="q" placeholder="🔍 Feature খুঁজুন…">
-   <label class="chip"><input type="checkbox" id="onlyOn"> Only ON</label>
-   <button class="preset" onclick="setAll(true)">All ON</button>
-   <button class="preset" onclick="setAll(false)">All OFF</button>
-  </div>
-  <div class="cats" id="cats"></div>
-  <div class="featgrid" id="featGrid"></div>
-  <div class="pricebar">
-   <div><small>Setup (one-time)</small><span class="big" id="pSetup">€99</span></div>
-   <div><small>Monthly</small><span class="big" id="pMonth">€19/mo</span></div>
-   <div><small>Base platform included</small><span id="pDisc" style="font-weight:700;color:#5ee0a0"></span></div>
-   <div class="sp"></div>
-   <button class="btn amb" onclick="copyQuote()">📋 Copy Quote</button>
-  </div>
- </section>
- <section id="staff">
-  <div class="shead"><div><h3>👥 Staff / Moderator</h3><p>Shift, salary, bonus, sales — সব হিসাব এক জায়গায়</p></div></div>
-  <div class="grid g2" id="staffGrid"></div>
-  <div class="card" style="margin-top:14px"><b style="display:block;margin-bottom:12px">＋ নতুন Staff যোগ করুন</b>
-   <form class="add" onsubmit="addStaff(event)">
-    <input id="sName" required placeholder="নাম"><input id="sRole" placeholder="Role (Moderator)">
-    <select id="sShift"><option>Day shift</option><option>Night shift</option></select>
-    <input id="sSalary" type="number" placeholder="Salary €">
-    <button class="btn">Add Staff</button>
-   </form></div>
- </section>
- <section id="report">
-  <div class="shead"><div><h3>📊 Weekly Report</h3><p>এই সপ্তাহে system যা করেছে</p></div>
-  <button class="btn ghost sm" onclick="window.print()">🖨️ Print / PDF</button></div>
-  <div class="grid g2">
-   <div class="card" id="reportCard"></div>
-   <div class="card"><b>💡 Next suggestion</b>
-    <p class="meta" style="margin-top:8px">শুক্রবার সকালে offer post দিলে lead বেশি আসে।<br>৩ জন hot lead এখনো reply পায়নি — আজই follow-up পাঠানো উচিত।<br>Google review-তে ২টা নতুন 5★ এসেছে, thank-you reply ready আছে।</p>
-    <button class="btn sm" style="margin-top:14px" onclick="quickCmd('Hot lead-দের follow-up message পাঠাও')">Follow-up পাঠান ➤</button></div>
-  </div>
- </section>
- <footer>Ramu Automation Pro Max · Made for small businesses<br>Connect once. Command simply. Grow daily. ✌️</footer>
-</main>
-</div>
-<nav class="bottomnav">
- <a href="#home"><span>⌂</span>Home</a><a href="#command"><span>💬</span>Command</a>
- <a href="#connect"><span>🔗</span>Connect</a><a href="#features"><span>⚙️</span>Features</a>
- <a href="#staff"><span>👥</span>Staff</a><a href="#report"><span>📊</span>Report</a>
+<nav class="sidebar" aria-label="Main">
+ <div class="logo"><div class="logo-mark">R</div><div><b>Ramu Automation</b><span>Pro Max Dashboard</span></div></div>
+ <div id="nav"></div>
+ <div class="side-foot"><button class="nav-btn" id="themeBtn"><span class="ic">🌙</span><span id="themeLbl">Dark mode</span></button>
+ <div class="muted" style="padding:8px 12px;font-size:12px">Demo data • Connect backend in Settings</div></div>
 </nav>
-<div class="toast" id="toast"></div>
+<main class="main" id="main"></main></div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="modal">
+<h3 id="mTitle">Are you sure?</h3><p class="muted" id="mBody"></p>
+<div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn ghost" id="mCancel">Cancel</button><button class="btn danger" id="mOk">Yes</button></div>
+</div></div><div class="toast" id="toast"></div>
 <script>
-const DATA={"base":{"setup":99,"monthly":19},"features":[{"id":1,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Facebook auto post","setup":12,"monthly":2},{"id":2,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Instagram auto post","setup":15,"monthly":2},{"id":3,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Threads auto post","setup":19,"monthly":3},{"id":4,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"LinkedIn auto post","setup":9,"monthly":1},{"id":5,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"YouTube Shorts upload","setup":25,"monthly":4},{"id":6,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"TikTok video post","setup":15,"monthly":2},{"id":7,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Best-time posting","setup":12,"monthly":2},{"id":8,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Hashtag generator","setup":9,"monthly":1},{"id":9,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Caption writer AI","setup":15,"monthly":2},{"id":10,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Content calendar","setup":19,"monthly":4},{"id":11,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Facebook instant reply","setup":12,"monthly":2},{"id":12,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Instagram DM auto reply","setup":15,"monthly":2},{"id":13,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Comment keyword to inbox","setup":19,"monthly":3},{"id":14,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Website AI chatbot","setup":9,"monthly":1},{"id":15,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"WhatsApp auto reply","setup":25,"monthly":4},{"id":16,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Price & hours FAQ reply","setup":15,"monthly":2},{"id":17,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Multi-language reply","setup":12,"monthly":2},{"id":18,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Spam comment hide","setup":9,"monthly":1},{"id":19,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Human handover alert","setup":15,"monthly":2},{"id":20,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Away / night reply","setup":19,"monthly":4},{"id":21,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Lead capture form","setup":12,"monthly":2},{"id":22,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Lead score hot/warm/cold","setup":15,"monthly":2},{"id":23,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"New lead instant alert","setup":19,"monthly":3},{"id":24,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"CRM customer list","setup":9,"monthly":1},{"id":25,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Follow-up reminder","setup":25,"monthly":4},{"id":26,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Quote follow-up 1/3/7 day","setup":15,"monthly":2},{"id":27,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Win-back old customer","setup":12,"monthly":2},{"id":28,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Abandoned enquiry reminder","setup":9,"monthly":1},{"id":29,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Referral system","setup":15,"monthly":2},{"id":30,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Loyalty points","setup":19,"monthly":4},{"id":31,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Appointment booking","setup":17,"monthly":3},{"id":32,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Booking reminder","setup":20,"monthly":3},{"id":33,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"No-show reminder","setup":24,"monthly":4},{"id":34,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Waitlist system","setup":14,"monthly":2},{"id":35,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Table reservation","setup":30,"monthly":5},{"id":36,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Online order system","setup":20,"monthly":3},{"id":37,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Payment link","setup":17,"monthly":3},{"id":38,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Order status message","setup":14,"monthly":2},{"id":39,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Delivery tracking message","setup":20,"monthly":3},{"id":40,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Gift card system","setup":24,"monthly":5},{"id":41,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Welcome email","setup":12,"monthly":2},{"id":42,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Offer email campaign","setup":15,"monthly":2},{"id":43,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Birthday offer message","setup":19,"monthly":3},{"id":44,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Festival campaign","setup":9,"monthly":1},{"id":45,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"WhatsApp broadcast list","setup":25,"monthly":4},{"id":46,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Abandoned cart reminder","setup":15,"monthly":2},{"id":47,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Review request message","setup":12,"monthly":2},{"id":48,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Win-back email series","setup":9,"monthly":1},{"id":49,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Newsletter auto send","setup":15,"monthly":2},{"id":50,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"SMS reminder","setup":19,"monthly":4},{"id":51,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Google review auto reply","setup":12,"monthly":2},{"id":52,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Negative review alert","setup":15,"monthly":2},{"id":53,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Google Business auto post","setup":19,"monthly":3},{"id":54,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Google Map ranking tips","setup":9,"monthly":1},{"id":55,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"QR code for review","setup":25,"monthly":4},{"id":56,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"QR code WhatsApp chat","setup":15,"monthly":2},{"id":57,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"QR code menu/catalog","setup":12,"monthly":2},{"id":58,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Local SEO keywords","setup":9,"monthly":1},{"id":59,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Competitor watch weekly","setup":15,"monthly":2},{"id":60,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Testimonial poster maker","setup":19,"monthly":4},{"id":61,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Website auto update","setup":17,"monthly":2},{"id":62,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Product upload helper","setup":20,"monthly":2},{"id":63,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Price change everywhere","setup":24,"monthly":3},{"id":64,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Stock low alert","setup":14,"monthly":1},{"id":65,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Back-in-stock message","setup":30,"monthly":4},{"id":66,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Offer landing page","setup":20,"monthly":2},{"id":67,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Online store chat","setup":17,"monthly":2},{"id":68,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Product photo background clean","setup":14,"monthly":1},{"id":69,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Website speed check","setup":20,"monthly":2},{"id":70,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Security & backup check","setup":24,"monthly":4},{"id":71,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Voice note to post","setup":12,"monthly":2},{"id":72,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"1 video to many posts","setup":15,"monthly":2},{"id":73,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Reel script writer","setup":19,"monthly":3},{"id":74,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Poster designer AI","setup":9,"monthly":1},{"id":75,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Product video maker","setup":25,"monthly":4},{"id":76,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Photo to Reel maker","setup":15,"monthly":2},{"id":77,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Blog writer AI","setup":12,"monthly":2},{"id":78,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Ad copy writer","setup":9,"monthly":1},{"id":79,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Seasonal campaign pack","setup":15,"monthly":2},{"id":80,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Before/after content","setup":19,"monthly":4},{"id":81,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Monthly sales report","setup":12,"monthly":2},{"id":82,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Lead report","setup":15,"monthly":2},{"id":83,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Post reach report","setup":19,"monthly":3},{"id":84,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Best post finder","setup":9,"monthly":1},{"id":85,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Customer repeat report","setup":25,"monthly":4},{"id":86,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Booking report","setup":15,"monthly":2},{"id":87,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Order report","setup":12,"monthly":2},{"id":88,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Review rating report","setup":9,"monthly":1},{"id":89,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Competitor report","setup":15,"monthly":2},{"id":90,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"ROI calculator report","setup":19,"monthly":4},{"id":91,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Invoice maker","setup":12,"monthly":3},{"id":92,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Payment reminder","setup":15,"monthly":3},{"id":93,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Staff task alert","setup":19,"monthly":4},{"id":94,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Staff attendance note","setup":9,"monthly":2},{"id":95,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Expense tracker","setup":25,"monthly":5},{"id":96,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Inventory list","setup":15,"monthly":3},{"id":97,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Supplier reminder","setup":12,"monthly":3},{"id":98,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Missed-call text back","setup":9,"monthly":2},{"id":99,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Survey & feedback","setup":15,"monthly":3},{"id":100,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Multi-location dashboard","setup":19,"monthly":5}],"presets":{"Starter":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"Growth":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35],"Pro Max":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65],"All 100":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100]}};
-const F=DATA.features, BASE=DATA.base;
-let on=new Set(JSON.parse(localStorage.getItem('ramuOn')||'[]'));
-let cat='All';
-const $=id=>document.getElementById(id);
-const eur=n=>'€'+Math.round(n).toLocaleString();
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-const EX=['কাল সকালে fresh vegetable offer post দাও','Customer দাম জিজ্ঞেস করলে inbox-এ reply দাও','Weekly box order-এর জন্য WhatsApp message পাঠাও','Google review-তে thank you reply দাও','এই সপ্তাহের sales report দাও'];
-$('chips').innerHTML=EX.map(e=>`<button class="chip" onclick="quickCmd(this.textContent)">${e}</button>`).join('');
-function quickCmd(t){$('cmdText').value=t;sendCommand();document.querySelector('#command').scrollIntoView({behavior:'smooth'})}
-function logLines(lines){const l=$('log');l.innerHTML='';lines.forEach((s,i)=>setTimeout(()=>{l.innerHTML+=s+'<br>'},i*420))}
-function sendCommand(){const t=$('cmdText').value.trim();if(!t)return toast('আগে command লিখুন ✍️');
- logLines(['<span class="dim">› Command received</span>',esc(t),'🤖 AI বুঝেছে, plan তৈরি হচ্ছে…','✍️ Caption / reply লেখা হয়েছে','🕘 সঠিক সময়ে schedule করা হয়েছে','<span class="ok">✅ Done! Report-এ যোগ হয়েছে।</span>']);
- toast('✅ Command চলছে')}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function runDemo(){document.querySelector('#command').scrollIntoView({behavior:'smooth'});
- logLines(['<span class="dim">▶ Full Demo — Green Fresh Vegetables</span>','1️⃣ Buyer setup complete','2️⃣ Facebook · Instagram · WhatsApp · Google Map connected','3️⃣ Growth package: 35 features ON','4️⃣ Auto post তৈরি ও schedule','5️⃣ AI reply: দাম জিজ্ঞেস → inbox-এ নেওয়া','6️⃣ 5 leads · 3 hot · owner alert','7️⃣ Weekly box order + payment link','8️⃣ Staff shift · sales · salary হিসাব','<span class="ok">✅ 7 posts · 12 replies · 3 orders · €75 sales · 6h saved</span>']);
- toast('▶ Demo চলছে')}
-const CONN=[['📘','Facebook Page','#e8f0fe','Post · Reply · Inbox'],['📸','Instagram','#fde8f1','Reel · DM · Comment'],['🧵','Threads','#ececec','Post · Comment'],['💼','LinkedIn','#e6f2fb','Post · Lead'],['▶️','YouTube','#fde8e8','Shorts · Long video'],['💬','WhatsApp','#e4f7e9','Order · Reply · Offer'],['📍','Google Map','#fff3d6','Review · Business post'],['🌐','Website','#e9e7fd','Chat · Order · Booking'],['✉️','Email','#e8f6f3','Follow-up · Offer']];
-let connOn=new Set(JSON.parse(localStorage.getItem('ramuConn')||'[0,1,5]'));
-function renderConn(){$('connGrid').innerHTML=CONN.map((c,i)=>`<div class="card conn"><div class="ic" style="background:${c[2]}">${c[0]}</div><div><b>${c[1]}</b><small>${c[3]}</small></div><button class="btn sm ${connOn.has(i)?'ghost':''}" onclick="toggleConn(${i})">${connOn.has(i)?'✓ Connected':'Connect'}</button></div>`).join('')}
-function toggleConn(i){connOn.has(i)?connOn.delete(i):connOn.add(i);localStorage.setItem('ramuConn',JSON.stringify([...connOn]));renderConn();toast(connOn.has(i)?'✅ '+CONN[i][1]+' connected':'Disconnected')}
-const CATS=['All',...new Set(F.map(f=>f.category))];
-const PRESETS=[['Starter · 15',15],['Growth ⭐ · 35',35],['Pro Max · 65',65],['All 100 👑',100],['Custom · 0',0]];
-$('presets').innerHTML=PRESETS.map(p=>`<button class="preset" onclick="preset(${p[1]},this)">${p[0]}</button>`).join('');
-function preset(n,el){document.querySelectorAll('#presets .preset').forEach(b=>b.classList.remove('on'));el.classList.add('on');
- on=new Set(F.slice(0,n).map(f=>f.id));save();renderFeat();toast(n?n+' features ON ✅':'Custom — নিজে ON/OFF করুন')}
-function setAll(v){on=v?new Set(F.map(f=>f.id)):new Set();save();renderFeat()}
-function save(){localStorage.setItem('ramuOn',JSON.stringify([...on]))}
-function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button class="chip" style="${c===cat?'background:var(--grn);color:#fff;border-color:var(--grn)':''}" onclick="setCat(this.dataset.c)" data-c="${esc(c)}">${c}</button>`).join('')}
-function setCat(c){cat=c;renderCats();renderFeat()}
-function renderFeat(){const q=$('q').value.toLowerCase(),only=$('onlyOn').checked;
- const list=F.filter(f=>(cat==='All'||f.category===cat)&&(!only||on.has(f.id))&&(f.name.toLowerCase().includes(q)||f.category.toLowerCase().includes(q)));
- $('featGrid').innerHTML=list.length?list.map(f=>`<div class="feat ${on.has(f.id)?'on':''}"><div><b>${f.name}</b><small>${f.category_bn||f.category}</small><div class="pr">${eur(f.setup)} setup · ${eur(f.monthly)}/mo</div></div><label class="sw"><input type="checkbox" ${on.has(f.id)?'checked':''} onchange="toggleF(${f.id},this.checked)"><i></i></label></div>`).join(''):'<p class="meta">কিছু পাওয়া যায়নি।</p>';
- price()}
-function toggleF(id,v){v?on.add(id):on.delete(id);save();renderFeat()}
-function totals(){let s=BASE.setup,m=BASE.monthly;F.forEach(f=>{if(on.has(f.id)){s+=f.setup;m+=f.monthly}});
- const n=on.size,d=n>=80?.20:n>=50?.15:n>=25?.10:n>=10?.05:0;
- return{n,s:s*(1-d),m:m*(1-d),d}}
-function price(){const t=totals();$('onCount').textContent=t.n+' / 100 ON';
- $('pSetup').textContent=eur(t.s);$('pMonth').textContent=eur(t.m)+'/mo';
- $('pDisc').textContent=t.d?('Bundle discount −'+t.d*100+'% 🎉'):''}
-function copyQuote(){const t=totals();const names=F.filter(f=>on.has(f.id)).map(f=>'• '+f.name).join('\n');
- const txt=`Ramu Automation Pro Max\n${t.n} features selected\nSetup: ${eur(t.s)} · Monthly: ${eur(t.m)}/mo\n\n${names}`;
- if(navigator.clipboard)navigator.clipboard.writeText(txt);toast('📋 Quote copy হয়েছে — buyer-কে পাঠান')}
-$('q').oninput=renderFeat;$('onlyOn').onchange=renderFeat;
-let staff=JSON.parse(localStorage.getItem('ramuStaff')||'null')||[
- {n:'Rahim Uddin',r:'Moderator',sh:'Day shift',sal:300,bon:50,paid:250,sales:420,c:'#0e7a4f',last:'আজ সকালে offer post দিয়েছে'},
- {n:'Fatema Akter',r:'Sales + Order',sh:'Night shift',sal:280,bon:40,paid:320,sales:610,c:'#b45309',last:'Weekly box-এর ৩টা order confirm করেছে'}];
-function renderStaff(){$('staffGrid').innerHTML=staff.map(s=>{const due=s.sal+s.bon-s.paid;
- return `<div class="card staff"><div class="avatar" style="background:${s.c}">${esc((s.n||'S')[0])}</div><div style="flex:1"><b>${esc(s.n)}</b> <span class="tag ${s.sh.includes('Night')?'amb':''}">${s.sh}</span>
- <div class="meta">${esc(s.r)} · Salary ${eur(s.sal)} · Bonus ${eur(s.bon)} · Paid ${eur(s.paid)} · <b style="color:${due>0?'#b45309':'var(--grn)'}">Due ${eur(Math.max(due,0))}</b><br>তার account থেকে sales: <b>${eur(s.sales)}</b><br>Last update: ${esc(s.last)}</div></div></div>`}).join('');
- localStorage.setItem('ramuStaff',JSON.stringify(staff))}
-function addStaff(e){e.preventDefault();staff.push({n:$('sName').value,r:$('sRole').value||'Staff',sh:$('sShift').value,sal:+$('sSalary').value||0,bon:0,paid:0,sales:0,c:'#31572c',last:'আজ join করেছে'});renderStaff();e.target.reset();toast('✅ Staff যোগ হয়েছে')}
-const REP=[['Posts published',7,10],['AI replies',12,20],['New leads',5,10],['Orders',3,8],['Time saved (hours)',6,10]];
-$('reportCard').innerHTML=REP.map(r=>`<div class="rowline"><span>${r[0]}</span><span>${r[1]}</span></div><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div>`).join('')+'<p class="meta">Sales this week: <b>€75</b> · 3 hot leads follow-up বাকি</p>';
-renderConn();renderCats();renderFeat();renderStaff();
+"use strict";
+/* 🔌 CONNECT YOUR BACKEND HERE — automation logic untouched.
+   Point baseUrl to your Python/Node/n8n backend, replace mock data + marked calls with fetch(). */
+const API={baseUrl:"",endpoints:{automations:"/api/automations",run:"/api/automations/:id/run",stop:"/api/automations/:id/stop",pause:"/api/automations/:id/pause",retry:"/api/runs/:id/retry",runStatus:"/api/runs/:id",schedules:"/api/schedules",history:"/api/history",settings:"/api/settings"}};
+/* async function api(p,o={}){const r=await fetch(API.baseUrl+p,{headers:{"Content-Type":"application/json"},...o});if(!r.ok)throw new Error("Server "+r.status);return r.json();} */
+
+/* Sample data — replace with API response */
+let automations=[
+{id:1,icon:"📱",name:"Daily Social Post",desc:"Facebook + Instagram post with AI caption",on:true,status:"success",last:"Today 9:00 AM",runs:128},
+{id:2,icon:"💬",name:"AI Comment Reply",desc:"Reply to comments, bring buyers to inbox",on:true,status:"running",last:"Running now",runs:342},
+{id:3,icon:"🎬",name:"Long Video → Reels",desc:"Cut big video into 30–60s Reels",on:true,status:"success",last:"Yesterday 8:30 PM",runs:56},
+{id:4,icon:"📧",name:"Lead Email Follow-up",desc:"New lead → welcome email + reminder",on:false,status:"paused",last:"Paused by you",runs:89},
+{id:5,icon:"⭐",name:"Google Review Reply",desc:"Thank-you reply on Google Map reviews",on:true,status:"failed",last:"Failed — login expired",runs:74},
+{id:6,icon:"🛒",name:"Order & Payment Link",desc:"Order confirm + payment link message",on:true,status:"success",last:"Today 11:15 AM",runs:203}];
+let history=[
+{id:"RUN-1042",name:"Daily Social Post",when:"Today 9:00 AM",dur:"42s",status:"success"},
+{id:"RUN-1041",name:"AI Comment Reply",when:"Today 8:47 AM",dur:"1m 12s",status:"success"},
+{id:"RUN-1040",name:"Google Review Reply",when:"Today 8:30 AM",dur:"18s",status:"failed"},
+{id:"RUN-1039",name:"Order & Payment Link",when:"Yesterday 9:12 PM",dur:"35s",status:"success"},
+{id:"RUN-1038",name:"Long Video → Reels",when:"Yesterday 8:30 PM",dur:"4m 05s",status:"success"},
+{id:"RUN-1037",name:"Lead Email Follow-up",when:"Yesterday 6:00 PM",dur:"—",status:"paused"}];
+let schedules=[{id:1,name:"Daily Social Post",when:"Every day • 9:00 AM",on:true},
+{id:2,name:"Weekly Report to Buyer",when:"Every Monday • 10:00 AM",on:true},
+{id:3,name:"Offer Campaign",when:"Once • 5 Jan 2027, 7:00 PM",on:false}];
+let run=null,screen="dashboard",editId=null,schedMode="daily",hQuery="",hStatus="all",runTimer=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pill=st=>`<span class="pill p-${st}"><i></i>${{success:"Success",running:"Running",paused:"Paused",failed:"Failed",idle:"Idle"}[st]||st}</span>`;
+const time=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+const head=(t,s,x="")=>`<div class="topbar"><h1>${t}</h1><span class="spacer"></span>${x}<p>${s}</p></div>`;
+let toastTimer;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200);}
+function confirmBox(t,b,ok){return new Promise(res=>{$("#mTitle").textContent=t;$("#mBody").textContent=b;$("#mOk").textContent=ok||"Yes";$("#overlay").classList.add("open");$("#mOk").onclick=()=>{$("#overlay").classList.remove("open");res(true)};$("#mCancel").onclick=()=>{$("#overlay").classList.remove("open");res(false)};});}
+const SCREENS=[["dashboard","🏠","Dashboard"],["automations","🤖","Automations"],["run","▶️","Run"],["create","➕","Create"],["scheduler","🕐","Schedule"],["history","🗂️","History"],["settings","⚙️","Settings"]];
+function renderNav(){$("#nav").innerHTML=SCREENS.map(([id,ic,l])=>`<button class="nav-btn ${screen===id?"active":""}" onclick="go('${id}')"><span class="ic">${ic}</span>${l}</button>`).join("");}
+function go(id){screen=id;renderNav();render();window.scrollTo({top:0});}
+
+/* 1 Dashboard */
+function vDashboard(){
+ const running=automations.filter(a=>a.status==="running").length,done=history.filter(h=>h.status==="success").length,failed=history.filter(h=>h.status==="failed").length;
+ const rate=Math.round(done/Math.max(1,done+failed)*100);
+ return head("আসসালামু আলাইকুম 👋","Post, Reply, Lead, Order — সব Auto, এক Dashboard-এ",`<span class="live"><i></i>System Live</span>`)
+ +`<div class="card" style="margin-bottom:16px"><b>💬 Buyer Command Box</b><p class="muted" style="margin:4px 0 12px">Buyer এখানে লিখবে কী চায় — system কাজ করে দেবে।</p>
+ <div class="cmd"><input class="input" id="cmdIn" placeholder="e.g. কাল সকালে offer post দাও"><button class="btn" onclick="sendCmd()">Send</button></div>
+ <div class="row" style="margin-top:12px">${["কাল সকালে offer post দাও","Customer দাম জিজ্ঞেস করলে inbox-এ reply দাও","এই সপ্তাহের sales report দাও"].map(c=>`<button class="chip" onclick="document.getElementById('cmdIn').value='${c}';sendCmd()">${c}</button>`).join("")}</div>
+ <div id="cmdOut" style="margin-top:12px"></div></div>`
+ +`<div class="grid g4">${[["Running now",running,"🤖 working"],["Completed",done,"✅ successful"],["Failed",failed,"⚠️ needs attention"],["Success rate",rate+"%","📈 recent runs"]].map(([l,n,s])=>`<div class="card stat"><div class="lbl">${l}</div><div class="num">${n}</div><div class="sub">${s}</div></div>`).join("")}</div>`
+ +`<h2 class="sec">Recent activity</h2><div class="card" style="padding:6px 20px">${history.slice(0,5).map(h=>`<div class="step"><div class="dot ${h.status==="success"?"done":h.status==="failed"?"fail":""}">${h.status==="success"?"✓":h.status==="failed"?"✕":"Ⅱ"}</div><div><b style="font-size:14.5px">${esc(h.name)}</b><div class="muted">${h.when} • ${h.dur}</div></div><span class="spacer"></span>${pill(h.status)}</div>`).join("")}</div>
+ <div class="row" style="margin-top:18px"><button class="btn" onclick="go('automations')">▶ Run an automation</button><button class="btn ghost" onclick="go('create')">➕ Create new</button></div>`;
+}
+function sendCmd(){const v=$("#cmdIn").value.trim();if(!v)return toast("আগে command লিখুন ✍️");
+ $("#cmdOut").innerHTML=`<div class="alert ok">✅ Command received: “${esc(v)}”<br>AI is preparing it — you approve before it runs.</div>`;/* BACKEND: POST command */}
+
+/* 2 Automations */
+function vAutomations(){
+ if(!automations.length)return head("Automations","Your list")+`<div class="card empty"><div class="big">🤖</div><b>No automations yet</b><p>Create your first — 1 minute.</p><br><button class="btn" onclick="go('create')">➕ Create</button></div>`;
+ return head("Automations","Start, stop or pause — 3 clicks or fewer",`<button class="btn" onclick="editId=null;go('create')">➕ New</button>`)
+ +`<div class="list">${automations.map(a=>`<div class="card auto-card"><div class="auto-ic">${a.icon}</div>
+ <div style="min-width:0"><h3>${esc(a.name)} ${pill(a.status)}</h3><div class="muted">${esc(a.desc)}</div><div class="muted" style="font-size:12.5px">Last: ${a.last} • ${a.runs} runs</div></div>
+ <div class="auto-actions">${a.status==="running"?`<button class="btn sm ghost" onclick="pauseAuto(${a.id})">⏸ Pause</button><button class="btn sm danger" onclick="stopAuto(${a.id})">⏹ Stop</button>`
+ :a.status==="failed"?`<button class="btn sm" onclick="startAuto(${a.id})">↻ Retry</button>`
+ :`<button class="btn sm" onclick="startAuto(${a.id})" ${a.on?"":"disabled"}>▶ Start</button>`}
+ <button class="btn sm ghost" onclick="editId=${a.id};go('create')">✏️ Edit</button>
+ <label class="switch"><input type="checkbox" ${a.on?"checked":""} onchange="toggleAuto(${a.id},this.checked)" aria-label="On off"><span class="track"></span></label></div></div>`).join("")}</div>`;
+}
+function toggleAuto(id,on){const a=automations.find(x=>x.id===id);a.on=on;if(!on&&a.status!=="running")a.status="paused";if(on&&a.status==="paused")a.status="idle";toast(a.name+(on?" ON ✅":" OFF ⏸"));render();/* BACKEND: PATCH */}
+async function stopAuto(id){const a=automations.find(x=>x.id===id);if(await confirmBox("Stop automation?",`“${a.name}” will stop now. Start again anytime.`,"⏹ Stop it")){a.status="idle";a.last="Stopped by you";toast("Stopped ⏹");render();/* BACKEND: POST stop */}}
+function pauseAuto(id){const a=automations.find(x=>x.id===id);a.status="paused";a.last="Paused by you";toast("Paused ⏸");render();}
+function startAuto(id){const a=automations.find(x=>x.id===id);a.status="running";a.last="Running now";a.runs++;
+ run={id:"RUN-"+(1043+Math.floor(Math.random()*40)),name:a.name,autoId:id,progress:0,paused:false,
+ steps:["Preparing inputs","Connecting accounts","Running automation","Checking result","Sending report"],logs:[`[${time()}] Run started — ${a.name}`]};
+ history.unshift({id:run.id,name:a.name,when:"Just now",dur:"—",status:"running"});go("run");tickRun();/* BACKEND: POST run, poll runStatus */}
+
+/* 3 Run details */
+function vRun(){
+ if(!run)return head("Run Details","Live progress")+`<div class="card empty"><div class="big">▶️</div><b>No run yet</b><p>Start an automation — live progress shows here.</p><br><button class="btn" onclick="go('automations')">🤖 Automations</button></div>`;
+ const idx=Math.min(run.steps.length-1,Math.floor(run.progress/100*run.steps.length)),done=run.progress>=100;
+ return head("Run Details",run.id+" • "+esc(run.name),pill(done?"success":run.paused?"paused":"running"))
+ +`<div class="card"><div class="row"><b style="font-size:28px">${run.progress}%</b><span class="muted">${done?"Finished successfully 🎉":run.paused?"Paused — press Resume":"Working… please wait"}</span><span class="spacer"></span>
+ ${done?`<button class="btn sm" onclick="startAuto(${run.autoId})">↻ Run again</button>`:run.paused?`<button class="btn sm" onclick="resumeRun()">▶ Resume</button>`
+ :`<button class="btn sm ghost" onclick="pauseRun()">⏸ Pause</button><button class="btn sm danger" onclick="stopRun()">⏹ Stop</button>`}</div>
+ <div class="bar" style="margin-top:14px" role="progressbar" aria-valuenow="${run.progress}"><i style="width:${run.progress}%"></i></div></div>
+ <div class="grid g2" style="margin-top:16px"><div class="card"><b>Steps</b><div style="margin-top:8px">
+ ${run.steps.map((s,i)=>`<div class="step ${done||i<idx?"done":i===idx?"now":""}"><div class="dot">${done||i<idx?"✓":i===idx?"●":i+1}</div><div style="font-size:14.5px">${s}</div></div>`).join("")}</div></div>
+ <div class="card"><b>Live logs</b><div class="logs" id="logs" style="margin-top:12px">${run.logs.map(esc).join("\n")}</div></div></div>`;
+}
+function tickRun(){clearInterval(runTimer);runTimer=setInterval(()=>{if(!run||run.paused)return;
+ run.progress=Math.min(100,run.progress+Math.ceil(Math.random()*9));
+ const m=["Fetching latest data…","AI writing caption…","Uploading media…","Account connection ✓","Almost done…"];
+ if(run.progress<100)run.logs.push(`[${time()}] ${m[Math.floor(Math.random()*m.length)]}`);
+ if(run.progress>=100){clearInterval(runTimer);run.logs.push(`[${time()}] ✅ Completed successfully`);
+  const a=automations.find(x=>x.id===run.autoId);if(a){a.status="success";a.last="Just now";}
+  const h=history.find(x=>x.id===run.id);if(h){h.status="success";h.dur="1m 04s";}toast("✅ Run completed");}
+ if(screen==="run")render();const lg=$("#logs");if(lg)lg.scrollTop=lg.scrollHeight;},900);}
+function pauseRun(){run.paused=true;run.logs.push(`[${time()}] ⏸ Paused by you`);render();}
+function resumeRun(){run.paused=false;run.logs.push(`[${time()}] ▶ Resumed`);render();tickRun();}
+async function stopRun(){if(await confirmBox("Stop this run?","Completed steps stay saved.","⏹ Stop run")){clearInterval(runTimer);
+ const a=automations.find(x=>x.id===run.autoId);if(a){a.status="idle";a.last="Stopped by you";}
+ const h=history.find(x=>x.id===run.id);if(h)h.status="paused";run=null;toast("Run stopped ⏹");go("automations");}}
+
+/* 4 Create/Edit */
+function vCreate(){const a=editId?automations.find(x=>x.id===editId):null;
+ return head(a?"Edit Automation":"Create Automation","Simple form — no code needed")
+ +`<div class="card" style="max-width:640px">
+ <div class="field"><label for="fName">Automation name *</label><input class="input" id="fName" value="${a?esc(a.name):""}" placeholder="e.g. Daily Social Post"></div>
+ <div class="field"><label for="fDesc">What should it do?</label><textarea class="input" id="fDesc" placeholder="e.g. Every morning post one offer photo with AI caption">${a?esc(a.desc):""}</textarea>
+ <div class="hint">Simple words, Bengali or English — AI understands.</div></div>
+ <div class="grid g2"><div class="field"><label for="fType">Type</label><select class="input" id="fType"><option>📱 Social Post</option><option>💬 AI Reply</option><option>🎬 Video / Reels</option><option>📧 Email</option><option>🛒 Order</option><option>⭐ Reviews</option></select></div>
+ <div class="field"><label for="fWhen">When to run</label><select class="input" id="fWhen"><option>Only when I press Start</option><option>Every day</option><option>Every week</option><option>Custom schedule</option></select></div></div>
+ <div class="field"><label for="fInput">Input / settings</label><input class="input" id="fInput" placeholder="e.g. Page name, product list, price list…"><div class="hint">🔌 Maps to your backend inputs.</div></div>
+ <div id="fErr"></div><div class="row"><button class="btn" onclick="saveAuto()">${a?"💾 Save changes":"✅ Create automation"}</button>
+ ${a?`<button class="btn danger" onclick="deleteAuto(${a.id})">🗑 Delete</button>`:""}
+ <button class="btn ghost" onclick="editId=null;go('automations')">Cancel</button></div></div>`;
+}
+function saveAuto(){const name=$("#fName").value.trim();
+ if(!name){$("#fErr").innerHTML=`<div class="alert err" style="margin-bottom:14px">⚠️ Please give a name. Suggestion: “Daily Social Post”.</div>`;$("#fName").focus();return;}
+ const icon=$("#fType").value.split(" ")[0];
+ if(editId){const a=automations.find(x=>x.id===editId);a.name=name;a.desc=$("#fDesc").value.trim();a.icon=icon;toast("Saved ✅");}
+ else{automations.unshift({id:Date.now(),icon,name,desc:$("#fDesc").value.trim()||"New automation",on:true,status:"idle",last:"Not run yet",runs:0});toast("Created 🎉");}
+ editId=null;go("automations");/* BACKEND: POST/PUT automations */}
+async function deleteAuto(id){const a=automations.find(x=>x.id===id);
+ if(await confirmBox("Delete automation?",`“${a.name}” deleted forever. History stays.`,"🗑 Delete")){automations=automations.filter(x=>x.id!==id);editId=null;toast("Deleted 🗑");go("automations");}}
+
+/* 5 Scheduler */
+function vScheduler(){
+ return head("Scheduler","Run once, daily, weekly or custom")
+ +`<div class="card" style="max-width:640px;margin-bottom:16px">
+ <div class="field"><label>Automation</label><select class="input" id="sAuto">${automations.map(a=>`<option>${esc(a.name)}</option>`).join("")}</select></div>
+ <div class="field"><label>Repeat</label><div class="seg">${[["once","Once"],["daily","Daily"],["weekly","Weekly"],["custom","Custom"]].map(([v,l])=>`<button class="${schedMode===v?"on":""}" onclick="schedMode='${v}';render()">${l}</button>`).join("")}</div></div>
+ <div class="grid g2"><div class="field"><label for="sDate">Date</label><input class="input" type="date" id="sDate"></div>
+ <div class="field"><label for="sTime">Time</label><input class="input" type="time" id="sTime" value="09:00"></div></div>
+ ${schedMode==="custom"?`<div class="field"><label for="sCron">Custom rule</label><input class="input" id="sCron" placeholder="e.g. Every Mon, Wed, Fri at 9 AM"><div class="hint">Simple words — we convert it.</div></div>`:""}
+ <button class="btn" onclick="addSchedule()">🕐 Save schedule</button></div>
+ <h2 class="sec">Active schedules</h2><div class="list">
+ ${schedules.length?schedules.map(s=>`<div class="card auto-card"><div class="auto-ic">🕐</div><div><h3>${esc(s.name)}</h3><div class="muted">${esc(s.when)}</div></div>
+ <div class="auto-actions"><label class="switch"><input type="checkbox" ${s.on?"checked":""} onchange="schedules.find(x=>x.id===${s.id}).on=this.checked;toast(this.checked?'Schedule ON ✅':'Schedule OFF ⏸')"><span class="track"></span></label>
+ <button class="btn sm ghost" onclick="delSchedule(${s.id})">🗑</button></div></div>`).join("")
+ :`<div class="card empty"><div class="big">🕐</div><b>No schedules yet</b><p>Add one above — runs by itself.</p></div>`}</div>`;
+}
+function addSchedule(){const name=$("#sAuto").value,t=$("#sTime").value||"09:00",d=$("#sDate").value;
+ const when={once:`Once • ${d||"today"}, ${t}`,daily:`Every day • ${t}`,weekly:`Every week • ${t}`,custom:($("#sCron")?$("#sCron").value:"")||"Custom"}[schedMode];
+ schedules.unshift({id:Date.now(),name,when,on:true});toast("Schedule saved 🕐");render();/* BACKEND: POST schedules */}
+async function delSchedule(id){if(await confirmBox("Delete schedule?","No longer runs automatically.","🗑 Delete")){schedules=schedules.filter(s=>s.id!==id);toast("Deleted");render();}}
+
+/* 6 History */
+function vHistory(){
+ const rows=history.filter(h=>(hStatus==="all"||h.status===hStatus)&&(h.name+h.id).toLowerCase().includes(hQuery.toLowerCase()));
+ return head("History & Logs","Search, filter and export",`<button class="btn ghost" onclick="exportCsv()">⬇ Export CSV</button>`)
+ +`<div class="toolbar"><input class="input" id="hSearch" placeholder="🔍 Search automation or run ID…" value="${esc(hQuery)}" oninput="hQuery=this.value;render();refocus()">
+ <select class="input" onchange="hStatus=this.value;render()">${[["all","All status"],["success","✅ Success"],["running","🔵 Running"],["paused","🟡 Paused"],["failed","🔴 Failed"]].map(([v,l])=>`<option value="${v}" ${hStatus===v?"selected":""}>${l}</option>`).join("")}</select></div>`
+ +(rows.length?`<div class="card table-wrap" style="padding:6px 8px"><table><thead><tr><th>Run</th><th>Automation</th><th>When</th><th>Duration</th><th>Status</th><th></th></tr></thead>
+ <tbody>${rows.map(h=>`<tr><td class="muted">${h.id}</td><td><b>${esc(h.name)}</b></td><td>${h.when}</td><td>${h.dur}</td><td>${pill(h.status)}</td>
+ <td>${h.status==="failed"?`<button class="btn sm" onclick="retryRun('${h.id}')">↻ Retry</button>`:""}</td></tr>`).join("")}</tbody></table></div>`
+ :`<div class="card empty"><div class="big">🗂️</div><b>Nothing found</b><p>Try different search or clear filter.</p><br><button class="btn ghost" onclick="hQuery='';hStatus='all';render()">Clear filters</button></div>`);
+}
+function refocus(){const i=$("#hSearch");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}}
+function retryRun(id){const h=history.find(x=>x.id===id),a=automations.find(x=>x.name===h.name);a?startAuto(a.id):toast("Not found — recreate first");/* BACKEND: POST retry */}
+function exportCsv(){const csv="Run,Automation,When,Duration,Status\n"+history.map(h=>[h.id,`"${h.name}"`,`"${h.when}"`,h.dur,h.status].join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="automation-history.csv";a.click();toast("Exported ⬇");}
+
+/* 7 Settings */
+function vSettings(){
+ return head("Settings","API keys, notifications, profile")
+ +`<div class="grid g2"><div class="card"><b>🔑 API Keys</b><p class="muted" style="margin:6px 0 14px">Masked for safety. Never share.</p>
+ ${[["Facebook / Meta","EAAB••••••••••••x7K2"],["OpenAI / AI","sk-••••••••••••9fQa"],["WhatsApp Business","EAAG••••••••••••m3Pz"]].map(([l,v],i)=>`
+ <div class="field"><label>${l}</label><div class="cmd"><input class="input" type="password" value="${v}" id="key${i}" readonly>
+ <button class="btn ghost" onclick="const k=document.getElementById('key${i}');k.type=k.type==='password'?'text':'password';this.textContent=k.type==='password'?'👁 Show':'🙈 Hide'">👁 Show</button></div></div>`).join("")}
+ <button class="btn" onclick="toast('Keys saved securely 🔐')">💾 Save keys</button>
+ <p class="muted" style="margin-top:10px">🔌 Store keys on backend, never frontend.</p></div>
+ <div><div class="card" style="margin-bottom:16px"><b>🔔 Notifications</b>
+ ${[["Run finished","When automation completes",true],["Run failed","Alert immediately on failure",true],["New lead","When a new customer comes",true],["Weekly report","Summary every Monday",false]]
+ .map(([l,d,on])=>`<div class="row" style="padding:12px 0;border-bottom:1px dashed var(--border)"><div><b style="font-size:14.5px">${l}</b><div class="muted">${d}</div></div><span class="spacer"></span>
+ <label class="switch"><input type="checkbox" ${on?"checked":""} onchange="toast('${l}: '+(this.checked?'ON 🔔':'OFF 🔕'))"><span class="track"></span></label></div>`).join("")}</div>
+ <div class="card"><b>👤 Profile</b>
+ <div class="field" style="margin-top:14px"><label for="pName">Name</label><input class="input" id="pName" value="Al Amin"></div>
+ <div class="field"><label for="pBiz">Business</label><input class="input" id="pBiz" value="Ramu Digital"></div>
+ <div class="field"><label for="pMail">Email</label><input class="input" id="pMail" type="email" value="imalaminrafi@gmail.com"></div>
+ <div class="row"><button class="btn" onclick="toast('Profile saved ✅')">💾 Save profile</button>
+ <button class="btn ghost" onclick="toggleTheme()">🌓 Dark / Light</button></div></div></div></div>`;
+}
+function toggleTheme(){const h=document.documentElement,dark=h.dataset.theme!=="dark";h.dataset.theme=dark?"dark":"light";
+ try{localStorage.setItem("ramu-theme",h.dataset.theme);}catch(e){}
+ $("#themeLbl").textContent=dark?"Light mode":"Dark mode";document.querySelector('meta[name=theme-color]').content=dark?"#0c1210":"#16a34a";}
+$("#themeBtn").onclick=toggleTheme;
+try{const t=localStorage.getItem("ramu-theme");if(t){document.documentElement.dataset.theme=t;$("#themeLbl").textContent=t==="dark"?"Light mode":"Dark mode";}}catch(e){}
+const VIEWS={dashboard:vDashboard,automations:vAutomations,run:vRun,create:vCreate,scheduler:vScheduler,history:vHistory,settings:vSettings};
+function render(){$("#main").innerHTML=VIEWS[screen]();}
+renderNav();
+$("#main").innerHTML=`<div class="grid g4">${"<div class='skel' style='height:110px'></div>".repeat(4)}</div><div class="skel" style="height:180px;margin-top:16px"></div>`;
+setTimeout(render,300);
 </script></body></html>
