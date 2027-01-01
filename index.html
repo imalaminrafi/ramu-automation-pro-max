@@ -1,137 +1,251 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ramu Automation Pro Max — Buyer Dashboard</title>
-<meta name="description" content="100 automation features. Buyer gives command in one box. Easy operate.">
+<meta name="theme-color" content="#0e7a4f">
+<meta name="description" content="One simple dashboard for social media, AI reply, leads, orders, staff and reports.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230e7a4f'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f5ec;color:#17301f}
-header{background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;padding:28px 20px}
-.wrap{max-width:1180px;margin:auto;padding:0 16px}
-h1{margin:0;font-size:clamp(28px,5vw,44px)} .sub{opacity:.92;margin-top:8px;max-width:760px;line-height:1.5}
-nav{position:sticky;top:0;background:#fffdf5;border-bottom:1px solid #e5e0c8;z-index:5;padding:10px 0}
-nav button,.btn{border:1px solid #bbd7c2;background:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:650}
-nav button.on,.btn.primary{background:#16a34a;color:#fff;border-color:#16a34a}
-section{padding:24px 0}.card{background:#fff;border:1px solid #e7e2cf;border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(20,83,45,.07);margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.big{font-size:30px;font-weight:800}.muted{color:#5b6b5e;line-height:1.55}
-textarea,input,select{width:100%;padding:12px;border:1px solid #cbd5c0;border-radius:12px;font:inherit;background:#fff}
-textarea{min-height:96px;resize:vertical}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:#eaf7ee;border:1px solid #bfe3ca;padding:7px 10px;border-radius:999px;cursor:pointer;font-size:14px}
-#log{background:#102418;color:#d9fbe3;border-radius:14px;padding:14px;min-height:120px;white-space:pre-wrap;line-height:1.6;font-family:ui-monospace,monospace;font-size:14px}
-.switch{position:relative;width:48px;height:27px;flex:0 0 auto}.switch input{opacity:0;width:0;height:0}
-.sl{position:absolute;inset:0;background:#cbd5c0;border-radius:999px;transition:.2s}.sl:before{content:"";position:absolute;width:21px;height:21px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
-.switch input:checked+.sl{background:#16a34a}.switch input:checked+.sl:before{transform:translateX(21px)}
-.feat{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #eee8d2}
-.price{position:sticky;bottom:12px;background:#14532d;color:#fff;border-radius:16px;padding:16px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-table{width:100%;border-collapse:collapse}th,td{padding:9px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
-.avatar{width:38px;height:38px;border-radius:50%;background:#dcfce7;display:inline-grid;place-items:center;font-weight:800}
-body.dark{background:#101812;color:#e7f5ea}body.dark .card,body.dark nav{background:#18241b;color:#e7f5ea;border-color:#2c4032}body.dark .muted{color:#b7c9bb}
-.hidden{display:none}.ok{color:#16a34a;font-weight:700}
-@media(max-width:640px){.price{bottom:6px}nav .wrap{display:flex;overflow:auto;gap:6px}}
-</style></head><body>
-<header><div class="wrap"><div style="font-weight:800;letter-spacing:.08em">RAMU DIGITAL ✌️</div>
-<h1>Automation Pro Max</h1><p class="sub">Buyer command dibe <b>ekta box-e</b> — post, reply, lead, booking, report. Baki kaj system + Sir-er AI pichon theke manage korbe. Buyer-ke code, password, protidin post — kichui korte hobe na.</p>
-<p><button class="btn" onclick="document.body.classList.toggle('dark')">🌙 Day / Night</button>
-<button class="btn" onclick="runDemo()">▶ Run Full Demo</button></p></div></header>
-<nav><div class="wrap">
-<button class="on" onclick="show('command',this)">💬 Command Box</button>
-<button onclick="show('connect',this)">🔗 Connect</button>
-<button onclick="show('features',this)">⚙️ 100 Features ON/OFF</button>
-<button onclick="show('staff',this)">👥 Staff / Moderator</button>
-<button onclick="show('report',this)">📊 Report</button>
-</div></nav>
-<main class="wrap">
-
-<section id="command">
-<div class="card"><h2>💬 Buyer Command Box — ekhanei command dibe</h2>
-<p class="muted">Buyer ekhane likhbe ba voice note-er moto kore bolbe ki chai. Example niche click korun. Command gele Sir / AI seta check kore approve kore run korbe — buyer-ke alada alada jaygay jete hobe na.</p>
-<div class="chips">
-<span class="chip" onclick="setCmd(this)">Kal sokale fresh vegetable offer post dao</span>
-<span class="chip" onclick="setCmd(this)">Customer dam jigges korle inbox-e niye reply dao</span>
-<span class="chip" onclick="setCmd(this)">Weekly box order-er jonno WhatsApp message pathao</span>
-<span class="chip" onclick="setCmd(this)">Google review-te thank you reply dao</span>
-<span class="chip" onclick="setCmd(this)">Ei soptaher sales report dao</span>
-</div>
-<textarea id="cmd" placeholder="Write your command here… / Ekhane command likhun…"></textarea>
-<p><button class="btn primary" onclick="sendCmd()">🚀 Send Command</button>
-<button class="btn" onclick="document.getElementById('cmd').value='🎙️ Voice command: '+document.getElementById('cmd').value">🎙️ Voice note hisebe</button></p>
-<div id="log">Ready. Buyer command ekhane asbe, system step-by-step kaj dekhabe.</div></div>
-
-<div class="grid">
-<div class="card"><div class="big">7</div><b>Posts this week</b><p class="muted">Facebook, Instagram, Threads</p></div>
-<div class="card"><div class="big">12</div><b>AI Replies</b><p class="muted">Comment → Inbox</p></div>
-<div class="card"><div class="big">5</div><b>New Leads</b><p class="muted">3 hot, 2 warm</p></div>
-<div class="card"><div class="big">€75</div><b>Demo Sales</b><p class="muted">3 orders, 6 hours saved</p></div>
-</div></section>
-
-<section id="connect" class="hidden"><div class="card"><h2>🔗 Connect — buyer sudhu Allow/Approve chapbe</h2>
-<p class="muted">Sir connect link pathabe. Buyer nijer account-e login theke <b>Allow</b> chapbe. <b>Password kokhono neya hobe na.</b></p>
-<div id="connects"></div></div></section>
-
-<section id="features" class="hidden">
-<div class="card"><h2>⚙️ 100 Features — ON/OFF Sir-er hate</h2>
-<p class="muted">Buyer jototuku nibe, totutuku ON. Dam auto hisab hobe. Preset:</p>
-<p><button class="btn" onclick="preset(15)">Starter 15</button> <button class="btn" onclick="preset(35)">Growth ⭐ 35</button>
-<button class="btn" onclick="preset(65)">Pro Max 65</button> <button class="btn" onclick="preset(100)">All 100 👑</button>
-<button class="btn" onclick="preset(0)">All OFF</button></p>
-<input id="search" placeholder="Search feature…" oninput="renderFeatures()">
-<div id="featList"></div></div>
-<div class="price"><div><b id="selCount">0 features ON</b><br><span id="discount"></span></div>
-<div style="font-size:22px"><b id="setup">€99</b> setup + <b id="monthly">€19</b>/month</div>
-<button class="btn" onclick="copyQuote()">📋 Copy Quote</button></div>
-</section>
-
-<section id="staff" class="hidden"><div class="card"><h2>👥 Staff / Moderator</h2>
-<p class="muted">Photo/logo, day/night shift, join/leave, chuti, salary, bonus, sales, kar post ki — sob ek jaygay.</p>
-<div class="grid">
-<input id="sName" placeholder="Staff name"><select id="sRole"><option>Moderator</option><option>Sales</option><option>Content</option><option>Admin</option></select>
-<select id="sShift"><option>Day</option><option>Night</option></select><input id="sSalary" type="number" placeholder="Salary €">
-</div><p><button class="btn primary" onclick="addStaff()">+ Add Staff</button></p>
-<div style="overflow:auto"><table><thead><tr><th>Staff</th><th>Role / Shift</th><th>Join</th><th>Salary / Bonus / Due</th><th>Sales</th><th>Last update</th></tr></thead><tbody id="staffBody"></tbody></table></div>
-</div></section>
-
-<section id="report" class="hidden"><div class="card"><h2>📊 Weekly Report — buyer sohoje bujhbe</h2>
-<div class="grid"><div class="card"><div class="big">7</div>Posts</div><div class="card"><div class="big">12</div>Replies</div>
-<div class="card"><div class="big">5</div>Leads</div><div class="card"><div class="big">3</div>Orders</div></div>
-<p class="muted">Proti soptahe Sir ei report buyer-ke pathabe. Buyer sudhu asol customer ar order confirm korbe.</p>
-<button class="btn primary" onclick="window.print()">🖨️ Print / PDF Report</button></div></section>
-
-<footer class="muted" style="padding:24px 0">Ramu Digital • Automation Pro Max • Demo dashboard — real buyer hole tar account connect kore live kora hobe. Buyer password kokhono neya hoy na.</footer>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+:root{--bg:#f6f4ec;--card:#fff;--ink:#14231b;--mut:#68766d;--line:#e7e2d4;--grn:#0e7a4f;--grn2:#12a365;--mint:#e7f6ee;--amb:#ffb020;--ambbg:#fff3d6;--r:20px;--sh:0 10px 30px rgba(20,60,40,.08)}
+body{font-family:Inter,"Hind Siliguri",system-ui,sans-serif;background:radial-gradient(900px 500px at 90% -10%,#dff3e4,transparent),var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:22px 16px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;gap:12px;align-items:center;padding:4px 8px 18px}
+.logo .mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--grn2),var(--grn));color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;box-shadow:0 8px 18px rgba(14,122,79,.35)}
+.logo b{font-size:17px;line-height:1.15}.logo small{color:var(--mut);font-weight:600}
+.nav a{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:13px;font-weight:600;color:#3c4a41}
+.nav a:hover,.nav a.on{background:var(--mint);color:var(--grn)}
+.nav .ic{width:22px;text-align:center}
+.sidefoot{margin-top:auto;background:linear-gradient(150deg,#0e7a4f,#0a5c3c);color:#fff;border-radius:18px;padding:16px}
+.sidefoot b{font-size:15px}.sidefoot p{font-size:12.5px;opacity:.88;margin:5px 0 12px;line-height:1.5}
+.btn{border:0;cursor:pointer;border-radius:13px;padding:11px 18px;font-weight:700;background:var(--grn);color:#fff;transition:.15s;display:inline-block}
+.btn:hover{background:#0a6541;transform:translateY(-1px)}.btn.amb{background:var(--amb);color:#3a2a00}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:8px 13px;font-size:13.5px;border-radius:11px}
+main{padding:26px clamp(16px,3.5vw,42px) 110px;max-width:1240px;width:100%;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}
+.top h1{font-size:clamp(23px,3.4vw,34px);letter-spacing:-.02em}.top p{color:var(--mut);margin-top:3px;font-weight:500}
+.pill{display:inline-flex;gap:7px;align-items:center;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--grn2);box-shadow:0 0 0 4px var(--mint)}
+.hero{background:linear-gradient(120deg,#0c6e47,#12a365 60%,#1db978);color:#fff;border-radius:26px;padding:clamp(20px,3.5vw,36px);display:grid;grid-template-columns:1.4fr 1fr;gap:24px;box-shadow:0 20px 40px rgba(14,122,79,.28);overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.10);right:-90px;top:-140px}
+.hero h2{font-size:clamp(24px,3.6vw,38px);line-height:1.15;letter-spacing:-.02em}
+.hero p{opacity:.92;margin:10px 0 20px;line-height:1.6;max-width:520px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:16px}
+.stat b{font-size:27px;display:block}.stat span{font-size:12.5px;opacity:.9;font-weight:600}
+section{margin-top:34px;scroll-margin-top:20px}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.shead h3{font-size:21px}.shead p{color:var(--mut);font-size:14px;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.cmd{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:16px;padding:15px;resize:vertical;outline:none;background:#fcfbf7}
+textarea:focus{border-color:var(--grn2);box-shadow:0 0 0 4px var(--mint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}
+.chip:hover{border-color:var(--grn2);color:var(--grn);background:var(--mint)}
+.log{background:#10231a;color:#d8f3e3;border-radius:16px;padding:16px;font-size:13.5px;line-height:1.75;min-height:190px}
+.log .dim{opacity:.55}.log .ok{color:#5ee0a0;font-weight:700}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.conn{display:flex;gap:13px;align-items:center}
+.conn .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:22px;flex:none}
+.conn b{display:block}.conn small{color:var(--mut);font-weight:500}
+.conn .btn{margin-left:auto}
+.sw{position:relative;width:48px;height:28px;flex:none;cursor:pointer}
+.sw input{display:none}.sw i{position:absolute;inset:0;background:#d9dcd2;border-radius:999px;transition:.18s}
+.sw i:after{content:"";position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.18s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.sw input:checked+i{background:var(--grn2)}.sw input:checked+i:after{left:23px}
+.tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools input[type=search]{flex:1;min-width:190px;padding:11px 15px;border:1.5px solid var(--line);border-radius:13px;outline:none;background:#fff}
+.preset{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:10px 15px;font-weight:700;cursor:pointer}
+.preset:hover,.preset.on{border-color:var(--grn);color:var(--grn);background:var(--mint)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.featgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+.feat{background:#fff;border:1.5px solid var(--line);border-radius:17px;padding:15px;display:flex;gap:11px;align-items:flex-start;transition:.15s}
+.feat.on{border-color:#9fd8ba;background:linear-gradient(180deg,#f2fbf5,#fff)}
+.feat b{font-size:14.5px;line-height:1.35;display:block}.feat small{color:var(--mut);font-weight:600}
+.feat .pr{margin-top:7px;font-size:12.5px;font-weight:700;color:var(--grn)}
+.feat .sw{margin-left:auto}
+.pricebar{position:sticky;bottom:16px;margin-top:18px;background:#10231a;color:#fff;border-radius:20px;padding:16px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 38px rgba(10,40,26,.35);z-index:5}
+.pricebar .big{font-size:24px;font-weight:800}.pricebar small{opacity:.75;font-weight:600;display:block}
+.pricebar .sp{flex:1}
+.staff{display:flex;gap:13px;align-items:center}
+.avatar{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px;flex:none}
+.tag{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--mint);color:var(--grn)}
+.tag.amb{background:var(--ambbg);color:#8a5d00}
+.meta{color:var(--mut);font-size:13px;line-height:1.65}
+.bar{height:10px;background:#eee9da;border-radius:99px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--grn2),var(--amb));border-radius:99px}
+.rowline{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+form.add input,form.add select{padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fcfbf7;outline:none}
+footer{color:var(--mut);text-align:center;font-size:13px;margin-top:40px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:#10231a;color:#fff;padding:13px 20px;border-radius:14px;font-weight:700;transition:.3s;z-index:50;box-shadow:0 16px 34px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.bottomnav{display:none}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}aside{display:none}
+ .hero,.cmd{grid-template-columns:1fr}.g3,.g2{grid-template-columns:1fr}
+ main{padding-bottom:130px}
+ .bottomnav{display:flex;position:fixed;left:12px;right:12px;bottom:12px;background:rgba(16,35,26,.94);border-radius:20px;padding:9px;z-index:40;justify-content:space-around}
+ .bottomnav a{color:#cfe8d8;font-size:11px;font-weight:700;text-align:center;padding:6px 8px;border-radius:12px}
+ .bottomnav a span{display:block;font-size:19px}
+ .pricebar{bottom:86px}
+}
+@media print{aside,.bottomnav,.pricebar,.tools,.cats{display:none}.app{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="app">
+<aside>
+ <div class="logo"><div class="mark">R</div><div><b>Ramu Automation</b><br><small>PRO MAX</small></div></div>
+ <nav class="nav">
+  <a href="#home" class="on"><span class="ic">⌂</span>Home</a>
+  <a href="#command"><span class="ic">💬</span>Command Box</a>
+  <a href="#connect"><span class="ic">🔗</span>Connect</a>
+  <a href="#features"><span class="ic">⚙️</span>100 Features</a>
+  <a href="#staff"><span class="ic">👥</span>Staff</a>
+  <a href="#report"><span class="ic">📊</span>Report</a>
+ </nav>
+ <div class="sidefoot"><b>Buyer-এর জন্য সহজ</b><p>শুধু command লিখুন, বাকি কাজ system করবে। Password লাগবে না।</p><button class="btn amb sm" onclick="runDemo()">▶ Run Full Demo</button></div>
+</aside>
+<main id="home">
+ <div class="top"><div><h1>আসসালামু আলাইকুম 👋</h1><p>Your business, running automatically — এক জায়গা থেকে সব।</p></div>
+ <span class="pill"><span class="dot"></span>System Live</span></div>
+ <div class="hero">
+  <div><h2>Post, Reply, Lead, Order —<br>সব Auto, এক Dashboard-এ</h2>
+  <p>Facebook, Instagram, WhatsApp, Website আর Email — connect করুন একবার, তারপর শুধু command দিন। Ramu is always beside you ✌️</p>
+  <div class="cta"><button class="btn amb" onclick="runDemo()">▶ Run Full Demo</button><a class="btn ghost" href="#features">Features দেখুন</a></div></div>
+  <div class="stats">
+   <div class="stat"><b>7</b><span>Posts this week</span></div>
+   <div class="stat"><b>12</b><span>AI Replies</span></div>
+   <div class="stat"><b>5</b><span>New Leads · 3 hot</span></div>
+   <div class="stat"><b>€75</b><span>Demo Sales · 3 orders</span></div>
+  </div>
+ </div>
+ <section id="command">
+  <div class="shead"><div><h3>💬 Command Box</h3><p>Buyer এখানেই command দেবে — লিখুন বা example-এ click করুন</p></div></div>
+  <div class="cmd">
+   <div class="card">
+    <textarea id="cmdText" placeholder="যেমন: কাল সকালে fresh vegetable offer post দাও…"></textarea>
+    <div class="chips" id="chips"></div>
+    <button class="btn" onclick="sendCommand()">Send Command ➤</button>
+    <button class="btn ghost" onclick="toast('🎙️ Voice note পাঠান, system লিখে নেবে')">🎙️ Voice</button>
+   </div>
+   <div class="log" id="log"><span class="dim">System ready…</span><br>Command এলে এখানে ধাপে ধাপে কাজ দেখাবে।</div>
+  </div>
+ </section>
+ <section id="connect">
+  <div class="shead"><div><h3>🔗 Connect Accounts</h3><p>Buyer শুধু Allow চাপবে — password কখনো লাগবে না</p></div></div>
+  <div class="grid g3" id="connGrid"></div>
+ </section>
+ <section id="features">
+  <div class="shead"><div><h3>⚙️ 100 Features — ON / OFF</h3><p>যা নেবেন শুধু তার দাম। ON করলেই price auto হিসাব হবে।</p></div>
+  <span class="pill" id="onCount">0 ON</span></div>
+  <div class="tools" id="presets"></div>
+  <div class="tools">
+   <input type="search" id="q" placeholder="🔍 Feature খুঁজুন…">
+   <label class="chip"><input type="checkbox" id="onlyOn"> Only ON</label>
+   <button class="preset" onclick="setAll(true)">All ON</button>
+   <button class="preset" onclick="setAll(false)">All OFF</button>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="featgrid" id="featGrid"></div>
+  <div class="pricebar">
+   <div><small>Setup (one-time)</small><span class="big" id="pSetup">€99</span></div>
+   <div><small>Monthly</small><span class="big" id="pMonth">€19/mo</span></div>
+   <div><small>Base platform included</small><span id="pDisc" style="font-weight:700;color:#5ee0a0"></span></div>
+   <div class="sp"></div>
+   <button class="btn amb" onclick="copyQuote()">📋 Copy Quote</button>
+  </div>
+ </section>
+ <section id="staff">
+  <div class="shead"><div><h3>👥 Staff / Moderator</h3><p>Shift, salary, bonus, sales — সব হিসাব এক জায়গায়</p></div></div>
+  <div class="grid g2" id="staffGrid"></div>
+  <div class="card" style="margin-top:14px"><b style="display:block;margin-bottom:12px">＋ নতুন Staff যোগ করুন</b>
+   <form class="add" onsubmit="addStaff(event)">
+    <input id="sName" required placeholder="নাম"><input id="sRole" placeholder="Role (Moderator)">
+    <select id="sShift"><option>Day shift</option><option>Night shift</option></select>
+    <input id="sSalary" type="number" placeholder="Salary €">
+    <button class="btn">Add Staff</button>
+   </form></div>
+ </section>
+ <section id="report">
+  <div class="shead"><div><h3>📊 Weekly Report</h3><p>এই সপ্তাহে system যা করেছে</p></div>
+  <button class="btn ghost sm" onclick="window.print()">🖨️ Print / PDF</button></div>
+  <div class="grid g2">
+   <div class="card" id="reportCard"></div>
+   <div class="card"><b>💡 Next suggestion</b>
+    <p class="meta" style="margin-top:8px">শুক্রবার সকালে offer post দিলে lead বেশি আসে।<br>৩ জন hot lead এখনো reply পায়নি — আজই follow-up পাঠানো উচিত।<br>Google review-তে ২টা নতুন 5★ এসেছে, thank-you reply ready আছে।</p>
+    <button class="btn sm" style="margin-top:14px" onclick="quickCmd('Hot lead-দের follow-up message পাঠাও')">Follow-up পাঠান ➤</button></div>
+  </div>
+ </section>
+ <footer>Ramu Automation Pro Max · Made for small businesses<br>Connect once. Command simply. Grow daily. ✌️</footer>
 </main>
+</div>
+<nav class="bottomnav">
+ <a href="#home"><span>⌂</span>Home</a><a href="#command"><span>💬</span>Command</a>
+ <a href="#connect"><span>🔗</span>Connect</a><a href="#features"><span>⚙️</span>Features</a>
+ <a href="#staff"><span>👥</span>Staff</a><a href="#report"><span>📊</span>Report</a>
+</nav>
+<div class="toast" id="toast"></div>
 <script>
-const FEATURES=[{"id": 1, "category": "Social Media Posting", "category_bn": "সোশ্যাল মিডিয়া পোস্ট", "name": "Facebook auto post", "setup": 12, "monthly": 2}, {"id": 2, "category": "Social Media Posting", "category_bn": "সোশ্যাল মিডিয়া পোস্ট", "name": "Instagram auto post", "setup": 15, "monthly": 2}, {"id": 3, "category": "Social Media Posting", "category_bn": "সোশ্যাল মিডিয়া পোস্ট", "name": "Threads auto post", "setup": 19, "monthly": 3}, {"id": 4, "category": "Social Media Posting", "category_bn": "সোশ্যাল মিডিয়া পোস্ট", "name": "LinkedIn auto post", "setup": 9, "monthly": 1}, {"id": 5, "category": "Social Media Posting", "category_bn": "সোশ্যাল মিডিয়া পোস্ট", "name": "YouTube Shorts upload", "setup": 25, "monthly": 4}, {"id": 6, "category": "Social Media Posting", "category_bn": "সোশ্যাল মিডিয়া পোস্ট", "name": "TikTok video post", "setup": 15, "monthly": 2}, {"id": 7, "category": "Social Media Posting", "category_bn": "সোশ্যাল মিডিয়া পোস্ট", "name": "Best-time posting", "setup": 12, "monthly": 2}, {"id": 8, "category": "Social Media Posting", "category_bn": "সোশ্যাল মিডিয়া পোস্ট", "name": "Hashtag generator", "setup": 9, "monthly": 1}, {"id": 9, "category": "Social Media Posting", "category_bn": "সোশ্যাল মিডিয়া পোস্ট", "name": "Caption writer AI", "setup": 15, "monthly": 2}, {"id": 10, "category": "Social Media Posting", "category_bn": "সোশ্যাল মিডিয়া পোস্ট", "name": "Content calendar", "setup": 19, "monthly": 4}, {"id": 11, "category": "AI Reply & Chat", "category_bn": "AI রিপ্লাই ও চ্যাট", "name": "Facebook instant reply", "setup": 12, "monthly": 2}, {"id": 12, "category": "AI Reply & Chat", "category_bn": "AI রিপ্লাই ও চ্যাট", "name": "Instagram DM auto reply", "setup": 15, "monthly": 2}, {"id": 13, "category": "AI Reply & Chat", "category_bn": "AI রিপ্লাই ও চ্যাট", "name": "Comment keyword to inbox", "setup": 19, "monthly": 3}, {"id": 14, "category": "AI Reply & Chat", "category_bn": "AI রিপ্লাই ও চ্যাট", "name": "Website AI chatbot", "setup": 9, "monthly": 1}, {"id": 15, "category": "AI Reply & Chat", "category_bn": "AI রিপ্লাই ও চ্যাট", "name": "WhatsApp auto reply", "setup": 25, "monthly": 4}, {"id": 16, "category": "AI Reply & Chat", "category_bn": "AI রিপ্লাই ও চ্যাট", "name": "Price & hours FAQ reply", "setup": 15, "monthly": 2}, {"id": 17, "category": "AI Reply & Chat", "category_bn": "AI রিপ্লাই ও চ্যাট", "name": "Multi-language reply", "setup": 12, "monthly": 2}, {"id": 18, "category": "AI Reply & Chat", "category_bn": "AI রিপ্লাই ও চ্যাট", "name": "Spam comment hide", "setup": 9, "monthly": 1}, {"id": 19, "category": "AI Reply & Chat", "category_bn": "AI রিপ্লাই ও চ্যাট", "name": "Human handover alert", "setup": 15, "monthly": 2}, {"id": 20, "category": "AI Reply & Chat", "category_bn": "AI রিপ্লাই ও চ্যাট", "name": "Away / night reply", "setup": 19, "monthly": 4}, {"id": 21, "category": "Leads & CRM", "category_bn": "লিড ও CRM", "name": "Lead capture form", "setup": 12, "monthly": 2}, {"id": 22, "category": "Leads & CRM", "category_bn": "লিড ও CRM", "name": "Lead score hot/warm/cold", "setup": 15, "monthly": 2}, {"id": 23, "category": "Leads & CRM", "category_bn": "লিড ও CRM", "name": "New lead instant alert", "setup": 19, "monthly": 3}, {"id": 24, "category": "Leads & CRM", "category_bn": "লিড ও CRM", "name": "CRM customer list", "setup": 9, "monthly": 1}, {"id": 25, "category": "Leads & CRM", "category_bn": "লিড ও CRM", "name": "Follow-up reminder", "setup": 25, "monthly": 4}, {"id": 26, "category": "Leads & CRM", "category_bn": "লিড ও CRM", "name": "Quote follow-up 1/3/7 day", "setup": 15, "monthly": 2}, {"id": 27, "category": "Leads & CRM", "category_bn": "লিড ও CRM", "name": "Win-back old customer", "setup": 12, "monthly": 2}, {"id": 28, "category": "Leads & CRM", "category_bn": "লিড ও CRM", "name": "Abandoned enquiry reminder", "setup": 9, "monthly": 1}, {"id": 29, "category": "Leads & CRM", "category_bn": "লিড ও CRM", "name": "Referral system", "setup": 15, "monthly": 2}, {"id": 30, "category": "Leads & CRM", "category_bn": "লিড ও CRM", "name": "Loyalty points", "setup": 19, "monthly": 4}, {"id": 31, "category": "Booking & Orders", "category_bn": "বুকিং ও অর্ডার", "name": "Appointment booking", "setup": 17, "monthly": 3}, {"id": 32, "category": "Booking & Orders", "category_bn": "বুকিং ও অর্ডার", "name": "Booking reminder", "setup": 20, "monthly": 3}, {"id": 33, "category": "Booking & Orders", "category_bn": "বুকিং ও অর্ডার", "name": "No-show reminder", "setup": 24, "monthly": 4}, {"id": 34, "category": "Booking & Orders", "category_bn": "বুকিং ও অর্ডার", "name": "Waitlist system", "setup": 14, "monthly": 2}, {"id": 35, "category": "Booking & Orders", "category_bn": "বুকিং ও অর্ডার", "name": "Table reservation", "setup": 30, "monthly": 5}, {"id": 36, "category": "Booking & Orders", "category_bn": "বুকিং ও অর্ডার", "name": "Online order system", "setup": 20, "monthly": 3}, {"id": 37, "category": "Booking & Orders", "category_bn": "বুকিং ও অর্ডার", "name": "Payment link", "setup": 17, "monthly": 3}, {"id": 38, "category": "Booking & Orders", "category_bn": "বুকিং ও অর্ডার", "name": "Order status message", "setup": 14, "monthly": 2}, {"id": 39, "category": "Booking & Orders", "category_bn": "বুকিং ও অর্ডার", "name": "Delivery tracking message", "setup": 20, "monthly": 3}, {"id": 40, "category": "Booking & Orders", "category_bn": "বুকিং ও অর্ডার", "name": "Gift card system", "setup": 24, "monthly": 5}, {"id": 41, "category": "Email & WhatsApp Marketing", "category_bn": "ইমেইল ও WhatsApp মার্কেটিং", "name": "Welcome email", "setup": 12, "monthly": 2}, {"id": 42, "category": "Email & WhatsApp Marketing", "category_bn": "ইমেইল ও WhatsApp মার্কেটিং", "name": "Offer email campaign", "setup": 15, "monthly": 2}, {"id": 43, "category": "Email & WhatsApp Marketing", "category_bn": "ইমেইল ও WhatsApp মার্কেটিং", "name": "Birthday offer message", "setup": 19, "monthly": 3}, {"id": 44, "category": "Email & WhatsApp Marketing", "category_bn": "ইমেইল ও WhatsApp মার্কেটিং", "name": "Festival campaign", "setup": 9, "monthly": 1}, {"id": 45, "category": "Email & WhatsApp Marketing", "category_bn": "ইমেইল ও WhatsApp মার্কেটিং", "name": "WhatsApp broadcast list", "setup": 25, "monthly": 4}, {"id": 46, "category": "Email & WhatsApp Marketing", "category_bn": "ইমেইল ও WhatsApp মার্কেটিং", "name": "Abandoned cart reminder", "setup": 15, "monthly": 2}, {"id": 47, "category": "Email & WhatsApp Marketing", "category_bn": "ইমেইল ও WhatsApp মার্কেটিং", "name": "Review request message", "setup": 12, "monthly": 2}, {"id": 48, "category": "Email & WhatsApp Marketing", "category_bn": "ইমেইল ও WhatsApp মার্কেটিং", "name": "Win-back email series", "setup": 9, "monthly": 1}, {"id": 49, "category": "Email & WhatsApp Marketing", "category_bn": "ইমেইল ও WhatsApp মার্কেটিং", "name": "Newsletter auto send", "setup": 15, "monthly": 2}, {"id": 50, "category": "Email & WhatsApp Marketing", "category_bn": "ইমেইল ও WhatsApp মার্কেটিং", "name": "SMS reminder", "setup": 19, "monthly": 4}, {"id": 51, "category": "Google & Local Growth", "category_bn": "Google ও লোকাল গ্রোথ", "name": "Google review auto reply", "setup": 12, "monthly": 2}, {"id": 52, "category": "Google & Local Growth", "category_bn": "Google ও লোকাল গ্রোথ", "name": "Negative review alert", "setup": 15, "monthly": 2}, {"id": 53, "category": "Google & Local Growth", "category_bn": "Google ও লোকাল গ্রোথ", "name": "Google Business auto post", "setup": 19, "monthly": 3}, {"id": 54, "category": "Google & Local Growth", "category_bn": "Google ও লোকাল গ্রোথ", "name": "Google Map ranking tips", "setup": 9, "monthly": 1}, {"id": 55, "category": "Google & Local Growth", "category_bn": "Google ও লোকাল গ্রোথ", "name": "QR code for review", "setup": 25, "monthly": 4}, {"id": 56, "category": "Google & Local Growth", "category_bn": "Google ও লোকাল গ্রোথ", "name": "QR code WhatsApp chat", "setup": 15, "monthly": 2}, {"id": 57, "category": "Google & Local Growth", "category_bn": "Google ও লোকাল গ্রোথ", "name": "QR code menu/catalog", "setup": 12, "monthly": 2}, {"id": 58, "category": "Google & Local Growth", "category_bn": "Google ও লোকাল গ্রোথ", "name": "Local SEO keywords", "setup": 9, "monthly": 1}, {"id": 59, "category": "Google & Local Growth", "category_bn": "Google ও লোকাল গ্রোথ", "name": "Competitor watch weekly", "setup": 15, "monthly": 2}, {"id": 60, "category": "Google & Local Growth", "category_bn": "Google ও লোকাল গ্রোথ", "name": "Testimonial poster maker", "setup": 19, "monthly": 4}, {"id": 61, "category": "Website & E-commerce", "category_bn": "ওয়েবসাইট ও ই-কমার্স", "name": "Website auto update", "setup": 17, "monthly": 2}, {"id": 62, "category": "Website & E-commerce", "category_bn": "ওয়েবসাইট ও ই-কমার্স", "name": "Product upload helper", "setup": 20, "monthly": 2}, {"id": 63, "category": "Website & E-commerce", "category_bn": "ওয়েবসাইট ও ই-কমার্স", "name": "Price change everywhere", "setup": 24, "monthly": 3}, {"id": 64, "category": "Website & E-commerce", "category_bn": "ওয়েবসাইট ও ই-কমার্স", "name": "Stock low alert", "setup": 14, "monthly": 1}, {"id": 65, "category": "Website & E-commerce", "category_bn": "ওয়েবসাইট ও ই-কমার্স", "name": "Back-in-stock message", "setup": 30, "monthly": 4}, {"id": 66, "category": "Website & E-commerce", "category_bn": "ওয়েবসাইট ও ই-কমার্স", "name": "Offer landing page", "setup": 20, "monthly": 2}, {"id": 67, "category": "Website & E-commerce", "category_bn": "ওয়েবসাইট ও ই-কমার্স", "name": "Online store chat", "setup": 17, "monthly": 2}, {"id": 68, "category": "Website & E-commerce", "category_bn": "ওয়েবসাইট ও ই-কমার্স", "name": "Product photo background clean", "setup": 14, "monthly": 1}, {"id": 69, "category": "Website & E-commerce", "category_bn": "ওয়েবসাইট ও ই-কমার্স", "name": "Website speed check", "setup": 20, "monthly": 2}, {"id": 70, "category": "Website & E-commerce", "category_bn": "ওয়েবসাইট ও ই-কমার্স", "name": "Security & backup check", "setup": 24, "monthly": 4}, {"id": 71, "category": "AI Content Creation", "category_bn": "AI কনটেন্ট তৈরি", "name": "Voice note to post", "setup": 12, "monthly": 2}, {"id": 72, "category": "AI Content Creation", "category_bn": "AI কনটেন্ট তৈরি", "name": "1 video to many posts", "setup": 15, "monthly": 2}, {"id": 73, "category": "AI Content Creation", "category_bn": "AI কনটেন্ট তৈরি", "name": "Reel script writer", "setup": 19, "monthly": 3}, {"id": 74, "category": "AI Content Creation", "category_bn": "AI কনটেন্ট তৈরি", "name": "Poster designer AI", "setup": 9, "monthly": 1}, {"id": 75, "category": "AI Content Creation", "category_bn": "AI কনটেন্ট তৈরি", "name": "Product video maker", "setup": 25, "monthly": 4}, {"id": 76, "category": "AI Content Creation", "category_bn": "AI কনটেন্ট তৈরি", "name": "Photo to Reel maker", "setup": 15, "monthly": 2}, {"id": 77, "category": "AI Content Creation", "category_bn": "AI কনটেন্ট তৈরি", "name": "Blog writer AI", "setup": 12, "monthly": 2}, {"id": 78, "category": "AI Content Creation", "category_bn": "AI কনটেন্ট তৈরি", "name": "Ad copy writer", "setup": 9, "monthly": 1}, {"id": 79, "category": "AI Content Creation", "category_bn": "AI কনটেন্ট তৈরি", "name": "Seasonal campaign pack", "setup": 15, "monthly": 2}, {"id": 80, "category": "AI Content Creation", "category_bn": "AI কনটেন্ট তৈরি", "name": "Before/after content", "setup": 19, "monthly": 4}, {"id": 81, "category": "Reports & Analytics", "category_bn": "রিপোর্ট ও অ্যানালিটিক্স", "name": "Monthly sales report", "setup": 12, "monthly": 2}, {"id": 82, "category": "Reports & Analytics", "category_bn": "রিপোর্ট ও অ্যানালিটিক্স", "name": "Lead report", "setup": 15, "monthly": 2}, {"id": 83, "category": "Reports & Analytics", "category_bn": "রিপোর্ট ও অ্যানালিটিক্স", "name": "Post reach report", "setup": 19, "monthly": 3}, {"id": 84, "category": "Reports & Analytics", "category_bn": "রিপোর্ট ও অ্যানালিটিক্স", "name": "Best post finder", "setup": 9, "monthly": 1}, {"id": 85, "category": "Reports & Analytics", "category_bn": "রিপোর্ট ও অ্যানালিটিক্স", "name": "Customer repeat report", "setup": 25, "monthly": 4}, {"id": 86, "category": "Reports & Analytics", "category_bn": "রিপোর্ট ও অ্যানালিটিক্স", "name": "Booking report", "setup": 15, "monthly": 2}, {"id": 87, "category": "Reports & Analytics", "category_bn": "রিপোর্ট ও অ্যানালিটিক্স", "name": "Order report", "setup": 12, "monthly": 2}, {"id": 88, "category": "Reports & Analytics", "category_bn": "রিপোর্ট ও অ্যানালিটিক্স", "name": "Review rating report", "setup": 9, "monthly": 1}, {"id": 89, "category": "Reports & Analytics", "category_bn": "রিপোর্ট ও অ্যানালিটিক্স", "name": "Competitor report", "setup": 15, "monthly": 2}, {"id": 90, "category": "Reports & Analytics", "category_bn": "রিপোর্ট ও অ্যানালিটিক্স", "name": "ROI calculator report", "setup": 19, "monthly": 4}, {"id": 91, "category": "Business Operations", "category_bn": "ব্যবসা পরিচালনা", "name": "Invoice maker", "setup": 12, "monthly": 3}, {"id": 92, "category": "Business Operations", "category_bn": "ব্যবসা পরিচালনা", "name": "Payment reminder", "setup": 15, "monthly": 3}, {"id": 93, "category": "Business Operations", "category_bn": "ব্যবসা পরিচালনা", "name": "Staff task alert", "setup": 19, "monthly": 4}, {"id": 94, "category": "Business Operations", "category_bn": "ব্যবসা পরিচালনা", "name": "Staff attendance note", "setup": 9, "monthly": 2}, {"id": 95, "category": "Business Operations", "category_bn": "ব্যবসা পরিচালনা", "name": "Expense tracker", "setup": 25, "monthly": 5}, {"id": 96, "category": "Business Operations", "category_bn": "ব্যবসা পরিচালনা", "name": "Inventory list", "setup": 15, "monthly": 3}, {"id": 97, "category": "Business Operations", "category_bn": "ব্যবসা পরিচালনা", "name": "Supplier reminder", "setup": 12, "monthly": 3}, {"id": 98, "category": "Business Operations", "category_bn": "ব্যবসা পরিচালনা", "name": "Missed-call text back", "setup": 9, "monthly": 2}, {"id": 99, "category": "Business Operations", "category_bn": "ব্যবসা পরিচালনা", "name": "Survey & feedback", "setup": 15, "monthly": 3}, {"id": 100, "category": "Business Operations", "category_bn": "ব্যবসা পরিচালনা", "name": "Multi-location dashboard", "setup": 19, "monthly": 5}];
+const DATA={"base":{"setup":99,"monthly":19},"features":[{"id":1,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Facebook auto post","setup":12,"monthly":2},{"id":2,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Instagram auto post","setup":15,"monthly":2},{"id":3,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Threads auto post","setup":19,"monthly":3},{"id":4,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"LinkedIn auto post","setup":9,"monthly":1},{"id":5,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"YouTube Shorts upload","setup":25,"monthly":4},{"id":6,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"TikTok video post","setup":15,"monthly":2},{"id":7,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Best-time posting","setup":12,"monthly":2},{"id":8,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Hashtag generator","setup":9,"monthly":1},{"id":9,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Caption writer AI","setup":15,"monthly":2},{"id":10,"category":"Social Media Posting","category_bn":"সোশ্যাল মিডিয়া পোস্ট","name":"Content calendar","setup":19,"monthly":4},{"id":11,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Facebook instant reply","setup":12,"monthly":2},{"id":12,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Instagram DM auto reply","setup":15,"monthly":2},{"id":13,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Comment keyword to inbox","setup":19,"monthly":3},{"id":14,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Website AI chatbot","setup":9,"monthly":1},{"id":15,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"WhatsApp auto reply","setup":25,"monthly":4},{"id":16,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Price & hours FAQ reply","setup":15,"monthly":2},{"id":17,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Multi-language reply","setup":12,"monthly":2},{"id":18,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Spam comment hide","setup":9,"monthly":1},{"id":19,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Human handover alert","setup":15,"monthly":2},{"id":20,"category":"AI Reply & Chat","category_bn":"AI রিপ্লাই ও চ্যাট","name":"Away / night reply","setup":19,"monthly":4},{"id":21,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Lead capture form","setup":12,"monthly":2},{"id":22,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Lead score hot/warm/cold","setup":15,"monthly":2},{"id":23,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"New lead instant alert","setup":19,"monthly":3},{"id":24,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"CRM customer list","setup":9,"monthly":1},{"id":25,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Follow-up reminder","setup":25,"monthly":4},{"id":26,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Quote follow-up 1/3/7 day","setup":15,"monthly":2},{"id":27,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Win-back old customer","setup":12,"monthly":2},{"id":28,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Abandoned enquiry reminder","setup":9,"monthly":1},{"id":29,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Referral system","setup":15,"monthly":2},{"id":30,"category":"Leads & CRM","category_bn":"লিড ও CRM","name":"Loyalty points","setup":19,"monthly":4},{"id":31,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Appointment booking","setup":17,"monthly":3},{"id":32,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Booking reminder","setup":20,"monthly":3},{"id":33,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"No-show reminder","setup":24,"monthly":4},{"id":34,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Waitlist system","setup":14,"monthly":2},{"id":35,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Table reservation","setup":30,"monthly":5},{"id":36,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Online order system","setup":20,"monthly":3},{"id":37,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Payment link","setup":17,"monthly":3},{"id":38,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Order status message","setup":14,"monthly":2},{"id":39,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Delivery tracking message","setup":20,"monthly":3},{"id":40,"category":"Booking & Orders","category_bn":"বুকিং ও অর্ডার","name":"Gift card system","setup":24,"monthly":5},{"id":41,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Welcome email","setup":12,"monthly":2},{"id":42,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Offer email campaign","setup":15,"monthly":2},{"id":43,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Birthday offer message","setup":19,"monthly":3},{"id":44,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Festival campaign","setup":9,"monthly":1},{"id":45,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"WhatsApp broadcast list","setup":25,"monthly":4},{"id":46,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Abandoned cart reminder","setup":15,"monthly":2},{"id":47,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Review request message","setup":12,"monthly":2},{"id":48,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Win-back email series","setup":9,"monthly":1},{"id":49,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"Newsletter auto send","setup":15,"monthly":2},{"id":50,"category":"Email & WhatsApp Marketing","category_bn":"ইমেইল ও WhatsApp মার্কেটিং","name":"SMS reminder","setup":19,"monthly":4},{"id":51,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Google review auto reply","setup":12,"monthly":2},{"id":52,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Negative review alert","setup":15,"monthly":2},{"id":53,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Google Business auto post","setup":19,"monthly":3},{"id":54,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Google Map ranking tips","setup":9,"monthly":1},{"id":55,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"QR code for review","setup":25,"monthly":4},{"id":56,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"QR code WhatsApp chat","setup":15,"monthly":2},{"id":57,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"QR code menu/catalog","setup":12,"monthly":2},{"id":58,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Local SEO keywords","setup":9,"monthly":1},{"id":59,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Competitor watch weekly","setup":15,"monthly":2},{"id":60,"category":"Google & Local Growth","category_bn":"Google ও লোকাল গ্রোথ","name":"Testimonial poster maker","setup":19,"monthly":4},{"id":61,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Website auto update","setup":17,"monthly":2},{"id":62,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Product upload helper","setup":20,"monthly":2},{"id":63,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Price change everywhere","setup":24,"monthly":3},{"id":64,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Stock low alert","setup":14,"monthly":1},{"id":65,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Back-in-stock message","setup":30,"monthly":4},{"id":66,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Offer landing page","setup":20,"monthly":2},{"id":67,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Online store chat","setup":17,"monthly":2},{"id":68,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Product photo background clean","setup":14,"monthly":1},{"id":69,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Website speed check","setup":20,"monthly":2},{"id":70,"category":"Website & E-commerce","category_bn":"ওয়েবসাইট ও ই-কমার্স","name":"Security & backup check","setup":24,"monthly":4},{"id":71,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Voice note to post","setup":12,"monthly":2},{"id":72,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"1 video to many posts","setup":15,"monthly":2},{"id":73,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Reel script writer","setup":19,"monthly":3},{"id":74,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Poster designer AI","setup":9,"monthly":1},{"id":75,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Product video maker","setup":25,"monthly":4},{"id":76,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Photo to Reel maker","setup":15,"monthly":2},{"id":77,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Blog writer AI","setup":12,"monthly":2},{"id":78,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Ad copy writer","setup":9,"monthly":1},{"id":79,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Seasonal campaign pack","setup":15,"monthly":2},{"id":80,"category":"AI Content Creation","category_bn":"AI কনটেন্ট তৈরি","name":"Before/after content","setup":19,"monthly":4},{"id":81,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Monthly sales report","setup":12,"monthly":2},{"id":82,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Lead report","setup":15,"monthly":2},{"id":83,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Post reach report","setup":19,"monthly":3},{"id":84,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Best post finder","setup":9,"monthly":1},{"id":85,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Customer repeat report","setup":25,"monthly":4},{"id":86,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Booking report","setup":15,"monthly":2},{"id":87,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Order report","setup":12,"monthly":2},{"id":88,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Review rating report","setup":9,"monthly":1},{"id":89,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"Competitor report","setup":15,"monthly":2},{"id":90,"category":"Reports & Analytics","category_bn":"রিপোর্ট ও অ্যানালিটিক্স","name":"ROI calculator report","setup":19,"monthly":4},{"id":91,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Invoice maker","setup":12,"monthly":3},{"id":92,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Payment reminder","setup":15,"monthly":3},{"id":93,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Staff task alert","setup":19,"monthly":4},{"id":94,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Staff attendance note","setup":9,"monthly":2},{"id":95,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Expense tracker","setup":25,"monthly":5},{"id":96,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Inventory list","setup":15,"monthly":3},{"id":97,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Supplier reminder","setup":12,"monthly":3},{"id":98,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Missed-call text back","setup":9,"monthly":2},{"id":99,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Survey & feedback","setup":15,"monthly":3},{"id":100,"category":"Business Operations","category_bn":"ব্যবসা পরিচালনা","name":"Multi-location dashboard","setup":19,"monthly":5}],"presets":{"Starter":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"Growth":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35],"Pro Max":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65],"All 100":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100]}};
+const F=DATA.features, BASE=DATA.base;
 let on=new Set(JSON.parse(localStorage.getItem('ramuOn')||'[]'));
-if(!on.size){FEATURES.slice(0,35).forEach(f=>on.add(f.id))}
-let staff=JSON.parse(localStorage.getItem('ramuStaff')||'null')||[
-{name:'Demo Moderator',role:'Moderator',shift:'Day',join:'2027-01-02',salary:300,bonus:50,paid:200,sales:75,update:'Post published • today'},
-{name:'Night Support',role:'Sales',shift:'Night',join:'2027-01-02',salary:250,bonus:0,paid:250,sales:40,update:'Inbox reply • yesterday'}];
-function show(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');window.scrollTo({top:0,behavior:'smooth'})}
-function log(t){document.getElementById('log').textContent=t}
-function setCmd(el){document.getElementById('cmd').value=el.textContent}
-function sendCmd(){let c=document.getElementById('cmd').value.trim();if(!c){alert('Age command likhun');return}
-log('✅ Command received:\n"'+c+'"\n\n1) AI bujhlo ki korte hobe\n2) Sir check / approve korbe\n3) Post / reply / lead system run hobe\n4) Buyer-ke result report jabe\n\nBuyer-ke ar kichu korte hobe na. ✌️')}
-function runDemo(){show('command',document.querySelector('nav button'));
-log('▶ FULL DEMO — Green Fresh Vegetables\n\n1) Buyer setup ✅\n2) Facebook, Instagram, WhatsApp, Google Map connect ✅\n3) Growth 35 features ON — €589 setup + €94/month\n4) Auto post toiri + schedule ✅\n5) Customer dam jigges → AI reply → inbox ✅\n6) Lead hot/warm + owner alert ✅\n7) Weekly box order + payment link ✅\n8) Staff shift, sales, salary hisab ✅\n9) Weekly report: 7 posts, 12 replies, 5 leads, 3 orders, €75 sales, 6 hours saved ✅')}
-const CONNECTS=['Facebook Page','Instagram','Threads','LinkedIn','YouTube','WhatsApp','Google Map','Website','Email'];
-document.getElementById('connects').innerHTML=CONNECTS.map((c,i)=>`<div class="feat"><span><b>${c}</b><br><span class="muted" id="cs${i}">Not connected</span></span><button class="btn" onclick="document.getElementById('cs${i}').innerHTML='<span class=ok>Connected ✅ (demo)</span>';this.textContent='Connected'">Connect / Allow</button></div>`).join('');
+let cat='All';
+const $=id=>document.getElementById(id);
+const eur=n=>'€'+Math.round(n).toLocaleString();
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+const EX=['কাল সকালে fresh vegetable offer post দাও','Customer দাম জিজ্ঞেস করলে inbox-এ reply দাও','Weekly box order-এর জন্য WhatsApp message পাঠাও','Google review-তে thank you reply দাও','এই সপ্তাহের sales report দাও'];
+$('chips').innerHTML=EX.map(e=>`<button class="chip" onclick="quickCmd(this.textContent)">${e}</button>`).join('');
+function quickCmd(t){$('cmdText').value=t;sendCommand();document.querySelector('#command').scrollIntoView({behavior:'smooth'})}
+function logLines(lines){const l=$('log');l.innerHTML='';lines.forEach((s,i)=>setTimeout(()=>{l.innerHTML+=s+'<br>'},i*420))}
+function sendCommand(){const t=$('cmdText').value.trim();if(!t)return toast('আগে command লিখুন ✍️');
+ logLines(['<span class="dim">› Command received</span>',esc(t),'🤖 AI বুঝেছে, plan তৈরি হচ্ছে…','✍️ Caption / reply লেখা হয়েছে','🕘 সঠিক সময়ে schedule করা হয়েছে','<span class="ok">✅ Done! Report-এ যোগ হয়েছে।</span>']);
+ toast('✅ Command চলছে')}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function runDemo(){document.querySelector('#command').scrollIntoView({behavior:'smooth'});
+ logLines(['<span class="dim">▶ Full Demo — Green Fresh Vegetables</span>','1️⃣ Buyer setup complete','2️⃣ Facebook · Instagram · WhatsApp · Google Map connected','3️⃣ Growth package: 35 features ON','4️⃣ Auto post তৈরি ও schedule','5️⃣ AI reply: দাম জিজ্ঞেস → inbox-এ নেওয়া','6️⃣ 5 leads · 3 hot · owner alert','7️⃣ Weekly box order + payment link','8️⃣ Staff shift · sales · salary হিসাব','<span class="ok">✅ 7 posts · 12 replies · 3 orders · €75 sales · 6h saved</span>']);
+ toast('▶ Demo চলছে')}
+const CONN=[['📘','Facebook Page','#e8f0fe','Post · Reply · Inbox'],['📸','Instagram','#fde8f1','Reel · DM · Comment'],['🧵','Threads','#ececec','Post · Comment'],['💼','LinkedIn','#e6f2fb','Post · Lead'],['▶️','YouTube','#fde8e8','Shorts · Long video'],['💬','WhatsApp','#e4f7e9','Order · Reply · Offer'],['📍','Google Map','#fff3d6','Review · Business post'],['🌐','Website','#e9e7fd','Chat · Order · Booking'],['✉️','Email','#e8f6f3','Follow-up · Offer']];
+let connOn=new Set(JSON.parse(localStorage.getItem('ramuConn')||'[0,1,5]'));
+function renderConn(){$('connGrid').innerHTML=CONN.map((c,i)=>`<div class="card conn"><div class="ic" style="background:${c[2]}">${c[0]}</div><div><b>${c[1]}</b><small>${c[3]}</small></div><button class="btn sm ${connOn.has(i)?'ghost':''}" onclick="toggleConn(${i})">${connOn.has(i)?'✓ Connected':'Connect'}</button></div>`).join('')}
+function toggleConn(i){connOn.has(i)?connOn.delete(i):connOn.add(i);localStorage.setItem('ramuConn',JSON.stringify([...connOn]));renderConn();toast(connOn.has(i)?'✅ '+CONN[i][1]+' connected':'Disconnected')}
+const CATS=['All',...new Set(F.map(f=>f.category))];
+const PRESETS=[['Starter · 15',15],['Growth ⭐ · 35',35],['Pro Max · 65',65],['All 100 👑',100],['Custom · 0',0]];
+$('presets').innerHTML=PRESETS.map(p=>`<button class="preset" onclick="preset(${p[1]},this)">${p[0]}</button>`).join('');
+function preset(n,el){document.querySelectorAll('#presets .preset').forEach(b=>b.classList.remove('on'));el.classList.add('on');
+ on=new Set(F.slice(0,n).map(f=>f.id));save();renderFeat();toast(n?n+' features ON ✅':'Custom — নিজে ON/OFF করুন')}
+function setAll(v){on=v?new Set(F.map(f=>f.id)):new Set();save();renderFeat()}
 function save(){localStorage.setItem('ramuOn',JSON.stringify([...on]))}
-function preset(n){on=new Set(FEATURES.slice(0,n).map(f=>f.id));save();renderFeatures()}
-function toggle(id,el){el.checked?on.add(id):on.delete(id);save();calc()}
-function calc(){let s=99,m=19;FEATURES.forEach(f=>{if(on.has(f.id)){s+=f.setup;m+=f.monthly}});
-let d=on.size>=80?.2:on.size>=50?.15:on.size>=25?.1:on.size>=10?.05:0;
-s=Math.round(s*(1-d));m=Math.round(m*(1-d));
-document.getElementById('selCount').textContent=on.size+' features ON';
-document.getElementById('discount').textContent=d?('Bundle discount '+(d*100)+'% applied'):'Base €99 + €19/month included';
-document.getElementById('setup').textContent='€'+s;document.getElementById('monthly').textContent='€'+m;return[s,m]}
-function renderFeatures(){let q=(document.getElementById('search').value||'').toLowerCase();let last='';
-document.getElementById('featList').innerHTML=FEATURES.filter(f=>(f.name+' '+f.category).toLowerCase().includes(q)).map(f=>{
-let h=f.category!==last?`<h3 style="margin:20px 0 4px">${f.category}</h3>`:'';last=f.category;
-return h+`<div class="feat"><span><b>${f.id}. ${f.name}</b><br><span class="muted">€${f.setup} setup + €${f.monthly}/month</span></span>
-<label class="switch"><input type="checkbox" ${on.has(f.id)?'checked':''} onchange="toggle(${f.id},this)"><span class="sl"></span></label></div>`}).join('');calc()}
-function copyQuote(){let[s,m]=calc();let list=FEATURES.filter(f=>on.has(f.id)).map(f=>'- '+f.name).join('\n');
-navigator.clipboard&&navigator.clipboard.writeText(`Ramu Automation Pro Max\n${on.size} features\nSetup €${s} + €${m}/month\n\n${list}`);alert('Quote copied ✅ Buyer-ke pathano jabe')}
-function renderStaff(){document.getElementById('staffBody').innerHTML=staff.map(s=>`<tr><td><span class="avatar">${s.name[0]}</span> <b>${s.name}</b></td><td>${s.role}<br>${s.shift} shift</td><td>${s.join}</td><td>€${s.salary} + bonus €${s.bonus}<br>Paid €${s.paid} • Due €${s.salary+s.bonus-s.paid}</td><td>€${s.sales}</td><td>${s.update}</td></tr>`).join('');
-localStorage.setItem('ramuStaff',JSON.stringify(staff))}
-function addStaff(){let n=document.getElementById('sName').value.trim();if(!n){alert('Staff name likhun');return}
-staff.push({name:n,role:document.getElementById('sRole').value,shift:document.getElementById('sShift').value,join:new Date().toISOString().slice(0,10),salary:+document.getElementById('sSalary').value||0,bonus:0,paid:0,sales:0,update:'Joined • today'});renderStaff()}
-renderFeatures();renderStaff();
+function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button class="chip" style="${c===cat?'background:var(--grn);color:#fff;border-color:var(--grn)':''}" onclick="setCat(this.dataset.c)" data-c="${esc(c)}">${c}</button>`).join('')}
+function setCat(c){cat=c;renderCats();renderFeat()}
+function renderFeat(){const q=$('q').value.toLowerCase(),only=$('onlyOn').checked;
+ const list=F.filter(f=>(cat==='All'||f.category===cat)&&(!only||on.has(f.id))&&(f.name.toLowerCase().includes(q)||f.category.toLowerCase().includes(q)));
+ $('featGrid').innerHTML=list.length?list.map(f=>`<div class="feat ${on.has(f.id)?'on':''}"><div><b>${f.name}</b><small>${f.category_bn||f.category}</small><div class="pr">${eur(f.setup)} setup · ${eur(f.monthly)}/mo</div></div><label class="sw"><input type="checkbox" ${on.has(f.id)?'checked':''} onchange="toggleF(${f.id},this.checked)"><i></i></label></div>`).join(''):'<p class="meta">কিছু পাওয়া যায়নি।</p>';
+ price()}
+function toggleF(id,v){v?on.add(id):on.delete(id);save();renderFeat()}
+function totals(){let s=BASE.setup,m=BASE.monthly;F.forEach(f=>{if(on.has(f.id)){s+=f.setup;m+=f.monthly}});
+ const n=on.size,d=n>=80?.20:n>=50?.15:n>=25?.10:n>=10?.05:0;
+ return{n,s:s*(1-d),m:m*(1-d),d}}
+function price(){const t=totals();$('onCount').textContent=t.n+' / 100 ON';
+ $('pSetup').textContent=eur(t.s);$('pMonth').textContent=eur(t.m)+'/mo';
+ $('pDisc').textContent=t.d?('Bundle discount −'+t.d*100+'% 🎉'):''}
+function copyQuote(){const t=totals();const names=F.filter(f=>on.has(f.id)).map(f=>'• '+f.name).join('\n');
+ const txt=`Ramu Automation Pro Max\n${t.n} features selected\nSetup: ${eur(t.s)} · Monthly: ${eur(t.m)}/mo\n\n${names}`;
+ if(navigator.clipboard)navigator.clipboard.writeText(txt);toast('📋 Quote copy হয়েছে — buyer-কে পাঠান')}
+$('q').oninput=renderFeat;$('onlyOn').onchange=renderFeat;
+let staff=JSON.parse(localStorage.getItem('ramuStaff')||'null')||[
+ {n:'Rahim Uddin',r:'Moderator',sh:'Day shift',sal:300,bon:50,paid:250,sales:420,c:'#0e7a4f',last:'আজ সকালে offer post দিয়েছে'},
+ {n:'Fatema Akter',r:'Sales + Order',sh:'Night shift',sal:280,bon:40,paid:320,sales:610,c:'#b45309',last:'Weekly box-এর ৩টা order confirm করেছে'}];
+function renderStaff(){$('staffGrid').innerHTML=staff.map(s=>{const due=s.sal+s.bon-s.paid;
+ return `<div class="card staff"><div class="avatar" style="background:${s.c}">${esc((s.n||'S')[0])}</div><div style="flex:1"><b>${esc(s.n)}</b> <span class="tag ${s.sh.includes('Night')?'amb':''}">${s.sh}</span>
+ <div class="meta">${esc(s.r)} · Salary ${eur(s.sal)} · Bonus ${eur(s.bon)} · Paid ${eur(s.paid)} · <b style="color:${due>0?'#b45309':'var(--grn)'}">Due ${eur(Math.max(due,0))}</b><br>তার account থেকে sales: <b>${eur(s.sales)}</b><br>Last update: ${esc(s.last)}</div></div></div>`}).join('');
+ localStorage.setItem('ramuStaff',JSON.stringify(staff))}
+function addStaff(e){e.preventDefault();staff.push({n:$('sName').value,r:$('sRole').value||'Staff',sh:$('sShift').value,sal:+$('sSalary').value||0,bon:0,paid:0,sales:0,c:'#31572c',last:'আজ join করেছে'});renderStaff();e.target.reset();toast('✅ Staff যোগ হয়েছে')}
+const REP=[['Posts published',7,10],['AI replies',12,20],['New leads',5,10],['Orders',3,8],['Time saved (hours)',6,10]];
+$('reportCard').innerHTML=REP.map(r=>`<div class="rowline"><span>${r[0]}</span><span>${r[1]}</span></div><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div>`).join('')+'<p class="meta">Sales this week: <b>€75</b> · 3 hot leads follow-up বাকি</p>';
+renderConn();renderCats();renderFeat();renderStaff();
 </script></body></html>
