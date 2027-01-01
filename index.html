@@ -1,300 +1,1021 @@
 <!doctype html>
-<html lang="en" data-theme="light"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4f46e5"><meta name="description" content="Ramu Automation Pro Max dashboard">
-<title>Ramu Automation Pro Max — Dashboard</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Ramu Automation Pro Max — Demo Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f6fa;--surface:#fff;--surface2:#eef0f7;--text:#151a2d;--muted:#68708a;--border:#e3e6f0;--brand:#4f46e5;--brand2:#4338ca;--accent:#06b6d4;--soft:#eef2ff;--green:#059669;--blue:#2563eb;--yellow:#d97706;--red:#dc2626;--gbg:#dcfce7;--bbg:#dbeafe;--ybg:#fef3c7;--rbg:#fee2e2;--shadow:0 1px 2px rgba(21,26,45,.05),0 12px 32px rgba(79,70,229,.07)}
-html[data-theme=dark]{--bg:#0b1020;--surface:#141a2e;--surface2:#1c2440;--text:#eef1ff;--muted:#9aa3c0;--border:#26304f;--brand:#818cf8;--brand2:#a5b4fc;--soft:#232a4d;--gbg:#123528;--bbg:#172a4d;--ybg:#3a2c10;--rbg:#3d1a1a;--shadow:0 12px 32px rgba(0,0,0,.3)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 420px at 85% -10%,rgba(99,102,241,.14),transparent 60%),radial-gradient(700px 380px at -10% 0,rgba(6,182,212,.10),transparent 55%),var(--bg);color:var(--text);line-height:1.5;-webkit-tap-highlight-color:transparent}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:3px solid rgba(79,70,229,.45);outline-offset:2px}
-.app{display:flex;min-height:100dvh}
-.sidebar{width:240px;flex:0 0 240px;background:linear-gradient(180deg,#111827,#171233 70%,#1e1b4b);color:#e5e7eb;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100dvh}
-.logo{display:flex;gap:11px;align-items:center;padding:4px 8px 20px}
-.logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:0 0 40px;box-shadow:0 8px 20px rgba(99,102,241,.45)}
-.logo b{font-size:15px;display:block;line-height:1.2;color:#fff}.logo span{font-size:12px;color:#a5b4fc}
-.nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 12px;border-radius:12px;font-size:14.5px;font-weight:600;color:#c7cbe0;transition:background .15s,color .15s}
-.nav-btn:hover{background:rgba(255,255,255,.08);color:#fff}
-.nav-btn.active{background:linear-gradient(90deg,rgba(99,102,241,.95),rgba(6,182,212,.75));color:#fff;box-shadow:0 8px 18px rgba(79,70,229,.35)}
-.nav-btn .ic{font-size:17px;width:22px;text-align:center;flex:0 0 22px}
-.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
-.side-foot .muted{color:#9aa3c0}
-.main{flex:1;min-width:0;padding:28px 30px 90px;max-width:1140px;margin:0 auto;width:100%}
-.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.topbar h1{font-size:26px;letter-spacing:-.03em}.topbar p{color:var(--muted);font-size:14px;width:100%}
-.spacer{flex:1}.live{display:inline-flex;gap:7px;align-items:center;background:var(--gbg);color:var(--green);font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:20px}
-.hero{background:linear-gradient(120deg,#312e81,#4f46e5 55%,#0891b2);color:#fff;border:0}
-.hero .muted{color:#dbeafe}.hero .input{background:rgba(255,255,255,.96);color:#151a2d;border-color:transparent}
-.hero .btn{background:#fff;color:#3730a3;box-shadow:0 8px 18px rgba(0,0,0,.18)}
-.hero .chip{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.28)}
-.hero .alert.ok{background:rgba(255,255,255,.16);color:#fff}
-.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
-.stat{position:relative;overflow:hidden}.stat:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#6366f1,#06b6d4)}
-.stat:nth-child(2):before{background:linear-gradient(180deg,#10b981,#34d399)}
-.stat:nth-child(3):before{background:linear-gradient(180deg,#f59e0b,#ef4444)}
-.stat:nth-child(4):before{background:linear-gradient(180deg,#06b6d4,#6366f1)}
-.stat .lbl{font-size:13px;color:var(--muted);font-weight:650}.stat .num{font-size:34px;font-weight:800;margin:2px 0;letter-spacing:-.03em}.stat .sub{font-size:12.5px;color:var(--muted)}
-h2.sec{font-size:17px;margin:26px 0 12px;letter-spacing:-.01em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(90deg,#4f46e5,#6366f1);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:12px;box-shadow:0 8px 18px rgba(79,70,229,.25)}
-.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
-.btn.ghost{background:var(--surface2);color:var(--text);box-shadow:none}.btn.danger{background:linear-gradient(90deg,#dc2626,#ef4444);box-shadow:0 8px 18px rgba(220,38,38,.22)}
-.btn.sm{padding:7px 13px;font-size:13px;border-radius:10px}.btn:disabled{opacity:.5;cursor:not-allowed}
-.pill{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;vertical-align:middle}
-.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
-.p-success{background:var(--gbg);color:var(--green)}.p-running{background:var(--bbg);color:var(--blue)}
-.p-paused{background:var(--ybg);color:var(--yellow)}.p-failed{background:var(--rbg);color:var(--red)}.p-idle{background:var(--surface2);color:var(--muted)}
-.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.muted{color:var(--muted);font-size:13.5px}
-.list{display:flex;flex-direction:column;gap:12px}
-.auto-card{display:flex;gap:14px;align-items:flex-start}
-.auto-ic{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--soft),var(--surface2));display:grid;place-items:center;font-size:22px;flex:0 0 48px}
-.auto-card h3{font-size:15.5px}.auto-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.switch{position:relative;width:48px;height:27px;flex:0 0 48px;display:inline-block}
-.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
-.switch .track{position:absolute;inset:0;background:var(--border);border-radius:999px;transition:.2s}
-.switch .track:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
-.switch input:checked+.track{background:linear-gradient(90deg,#4f46e5,#06b6d4)}.switch input:checked+.track:after{transform:translateX(21px)}
-.bar{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,#4f46e5,#06b6d4);border-radius:999px;transition:width .6s}
-.step{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--border);align-items:center}.step:last-child{border-bottom:0}
-.step .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:0 0 26px;background:var(--surface2);color:var(--muted)}
-.step.done .dot{background:var(--gbg);color:var(--green)}.step.now .dot{background:var(--bbg);color:var(--blue);animation:pulse 1.4s infinite}.step.fail .dot{background:var(--rbg);color:var(--red)}
-.logs{background:#0b1020;color:#a5f3fc;border-radius:14px;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.75;max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word}
-.field{margin-bottom:16px}.field label{display:block;font-size:13.5px;font-weight:650;margin-bottom:6px}.field .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
-.input{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:11px 13px;font-size:15px}
-.input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(79,70,229,.14)}
-textarea.input{min-height:96px;resize:vertical}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar .input{width:auto;flex:1;min-width:160px}.toolbar select.input{flex:0 1 170px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:10px 12px;border-bottom:1px solid var(--border)}
-td{padding:12px;border-bottom:1px solid var(--border)}tr:last-child td{border-bottom:0}.table-wrap{overflow-x:auto}
-.empty{text-align:center;padding:44px 20px;color:var(--muted)}.empty .big{font-size:40px;margin-bottom:8px}
-.alert{border-radius:14px;padding:14px 16px;font-size:14px}.alert.err{background:var(--rbg);color:var(--red)}.alert.ok{background:var(--gbg);color:var(--green)}
-.skel{border-radius:12px;background:linear-gradient(100deg,var(--surface2) 40%,var(--border) 50%,var(--surface2) 60%);background-size:200% 100%;animation:sh 1.2s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-.overlay{position:fixed;inset:0;background:rgba(11,16,32,.58);display:none;place-items:center;padding:18px;z-index:50}.overlay.open{display:grid}
-.modal{background:var(--surface);border-radius:20px;padding:24px;max-width:400px;width:100%;box-shadow:var(--shadow)}.modal h3{font-size:18px;margin-bottom:8px}
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#151a2d;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.25)}
-html[data-theme=dark] .toast{background:#eef1ff;color:#151a2d}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.chip{background:var(--surface2);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;border:1px solid var(--border)}
-.cmd{display:flex;gap:10px}.cmd .input{flex:1;min-width:0}
-.seg{display:flex;background:var(--surface2);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap;width:fit-content}
-.seg button{padding:7px 14px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted)}
-.seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
-@media(hover:hover){.card{transition:transform .15s,box-shadow .15s}.auto-card:hover,.stat:hover{transform:translateY(-2px)}}
+:root{--bg:#f4f7f6;--card:#fff;--ink:#15211d;--muted:#5c6d66;--line:#dde7e2;--brand:#0b6e4f;
+--brand2:#0a4d6e;--soft:#e8f3ee;--amber:#9a5b00;--amberbg:#fdf2df;--red:#b3261e;--redbg:#fdecea;
+--radius:14px;--shadow:0 1px 3px rgba(16,40,32,.07)}
+body.dark{--bg:#0e1513;--card:#17211e;--ink:#e9f1ed;--muted:#9db3aa;--line:#28382f;--brand:#2fbf8f;
+--brand2:#55bce9;--soft:#1b2f28;--amber:#f0b35e;--amberbg:#2e2413;--red:#ff8a80;--redbg:#33201d;
+--shadow:0 1px 3px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;
+font-size:15.5px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1{font-size:clamp(22px,3.4vw,30px);margin:0 0 4px;line-height:1.25}
+h2{font-size:20px;margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h3{font-size:16px;margin:0 0 10px}
+p.lead{color:var(--muted);margin:6px 0 16px;max-width:78ch}
+.layout{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+/* sidebar */
+aside{background:var(--card);border-right:1px solid var(--line);padding:20px 16px;
+display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-weight:800;font-size:17px;line-height:1.3}
+.logo small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{min-height:42px;text-align:left;padding:9px 13px;border-radius:10px;border:1px solid transparent;
+background:none;font-weight:600}
+nav button[aria-selected="true"]{background:var(--soft);border-color:var(--line);color:var(--brand)}
+.sidebox{border:1px solid var(--line);border-radius:var(--radius);padding:13px;background:var(--bg)}
+.sidebox label{font-size:12.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+.sidebox select{width:100%;min-height:42px;border-radius:9px;border:1px solid var(--line);background:var(--card);padding:8px}
+.sidebox p{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+main{padding:24px 26px 60px;max-width:1180px;width:100%;margin:0 auto;min-width:0}
 @media(max-width:860px){
- .sidebar{position:fixed;left:10px;right:10px;bottom:10px;top:auto;width:auto;height:auto;flex-direction:row;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-radius:20px;z-index:40;box-shadow:0 18px 40px rgba(17,24,39,.35)}
- #nav{display:flex;flex:1;justify-content:space-around}.logo,.side-foot{display:none}
- .nav-btn{flex-direction:column;gap:2px;padding:7px 2px;font-size:10px;width:auto;text-align:center;color:#c7cbe0}
- .nav-btn.active{background:rgba(255,255,255,.16);box-shadow:none}
- .nav-btn .ic{font-size:19px;width:auto}
- .main{padding:20px 16px 118px}.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}
- .topbar h1{font-size:22px}.auto-actions{margin-left:62px;justify-content:flex-start}.cmd .btn{padding-inline:14px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<div class="app">
-<nav class="sidebar" aria-label="Main">
- <div class="logo"><div class="logo-mark">R</div><div><b>Ramu Automation</b><span>Pro Max Control Center</span></div></div>
- <div id="nav"></div>
- <div class="side-foot"><button class="nav-btn" id="themeBtn"><span class="ic">🌙</span><span id="themeLbl">Dark mode</span></button>
- <div class="muted" style="padding:8px 12px;font-size:12px">Demo data • Connect backend in Settings</div></div>
-</nav>
-<main class="main" id="main"></main></div>
-<div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="modal">
-<h3 id="mTitle">Are you sure?</h3><p class="muted" id="mBody"></p>
-<div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn ghost" id="mCancel">Cancel</button><button class="btn danger" id="mOk">Yes</button></div>
-</div></div><div class="toast" id="toast"></div>
+ .layout{grid-template-columns:1fr}
+ aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:16px}
+ nav{flex-direction:row;flex-wrap:wrap}
+ nav button{min-height:40px;padding:8px 13px;border:1px solid var(--line);background:var(--card);border-radius:999px}
+ main{padding:18px 14px 56px}
+}
+.demobar{background:var(--amberbg);border:1px solid var(--line);border-radius:var(--radius);
+padding:11px 15px;font-size:14px;margin-bottom:18px}
+.demobar b{color:var(--amber)}
+.badge{font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:999px;
+background:var(--amberbg);color:var(--amber);border:1px solid var(--line)}
+section.panel{display:none}
+section.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.g4,.g3,.g2{grid-template-columns:1fr}}
+.kpi .n{font-size:28px;font-weight:800;line-height:1.15}
+.kpi .l{color:var(--muted);font-size:13.5px;font-weight:600}
+.kpi.accent{background:var(--brand);border-color:var(--brand);color:#fff}
+.kpi.accent .l{color:#d3ecdf}
+.btn{min-height:42px;padding:9px 17px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.danger{color:var(--red)} .btn.small{min-height:38px;padding:6px 13px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+label.f{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px}
+label.f input,label.f select,label.f textarea{min-height:44px;padding:9px 12px;border-radius:10px;
+border:1px solid var(--line);background:var(--card);font-weight:500;width:100%}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:20px}
+.ok{color:var(--brand);font-weight:800}.bad{color:var(--red);font-weight:800}
+.muted{color:var(--muted)} .small{font-size:13.5px}
+.status{font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--brand);white-space:nowrap}
+.status.off{background:var(--amberbg);color:var(--amber)}
+.status.failed,.status.rejected{background:var(--redbg);color:var(--red)}
+.status.running{background:#e3eff8;color:var(--brand2)}
+body.dark .status.running{background:#16303f}
+.switch{position:relative;flex:none;width:52px;height:38px;display:inline-flex;align-items:center}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch .track{width:52px;height:30px;border-radius:999px;background:var(--line);transition:.18s;pointer-events:none}
+.switch .track::after{content:"";display:block;width:24px;height:24px;border-radius:50%;background:#fff;margin:3px;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.18s}
+.switch input:checked+.track{background:var(--brand)}
+.switch input:checked+.track::after{transform:translateX(22px)}
+.switch input:disabled{cursor:not-allowed}
+.switch input:focus-visible+.track{outline:2px solid var(--brand2);outline-offset:2px}
+.checkline{display:inline-flex;align-items:center;gap:9px;min-height:42px;font-weight:700;cursor:pointer}
+.checkline input{width:20px;height:20px;accent-color:var(--brand)}
+/* features */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.toolbar input[type=search]{flex:1 1 210px;min-height:44px;padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.preset[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cathead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.cathead h3{margin:0}
+.featgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
+@media(max-width:1000px){.featgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.featgrid{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;
+box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;height:100%}
+.feat.sel{border-color:var(--brand);background:linear-gradient(0deg,var(--soft),var(--soft)),var(--card)}
+.feat .name{font-weight:700;flex:1}
+.feat .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+.price{font-weight:800;color:var(--brand2)} .price small{color:var(--muted);font-weight:600}
+.pricebar{position:sticky;bottom:0;z-index:15;margin-top:20px;background:var(--ink);color:var(--bg);
+border-radius:var(--radius);padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;
+padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pricebar .big{font-size:22px;font-weight:800}
+.pricebar .small{opacity:.85}
+/* connect / automations */
+.chan{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.chan .ico{width:46px;height:46px;flex:none;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}
+.chan .info{flex:1 1 200px}.chan .info b{display:block}
+.auto{display:flex;flex-direction:column;gap:10px;height:100%}
+.progress{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--brand);transition:width .35s}
+.logs{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 13px;
+font-size:13px;max-height:130px;overflow:auto;white-space:pre-line}
+.draft{border:1.5px dashed var(--brand);border-radius:var(--radius);padding:15px 17px;margin-top:12px;background:var(--soft)}
+/* tables */
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;
+place-items:center;font-weight:800;flex:none;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+@media(max-width:720px){
+ table,thead,tbody,tr,td{display:block} thead{display:none}
+ tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:7px 5px;background:var(--card)}
+ td{border:none;padding:5px 12px}
+ td::before{content:attr(data-l)": ";font-weight:800;color:var(--muted)}
+ td.nolabel::before{content:""}
+}
+/* modal + toast */
+.overlay{position:fixed;inset:0;background:rgba(10,20,16,.55);display:none;place-items:center;z-index:50;padding:18px}
+.overlay.on{display:grid}
+.modal{background:var(--card);border-radius:16px;padding:22px;max-width:480px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.modal textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:11px}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;
+pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.empty{color:var(--muted);text-align:center;padding:20px 10px}
+code.invite{display:block;background:var(--soft);border:1px dashed var(--brand);border-radius:10px;padding:12px 14px;word-break:break-all;margin:10px 0;font-size:14px}
+@media print{aside,.demobar,.toolbar,.pricebar,#toast{display:none!important}
+ .layout{grid-template-columns:1fr} section.panel{display:none!important} section.panel.on{display:block!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="logo">Ramu Automation Pro Max<small>Demo dashboard · Ramu Digital</small></div>
+  <nav id="mainNav" aria-label="Sections">
+    <button data-tab="dashboard" aria-selected="true">Dashboard</button>
+    <button data-tab="connect" aria-selected="false">Connect</button>
+    <button data-tab="features" aria-selected="false">Features &amp; Price</button>
+    <button data-tab="automations" aria-selected="false">Automations</button>
+    <button data-tab="staff" aria-selected="false">Staff &amp; Access</button>
+    <button data-tab="schedule" aria-selected="false">Schedule</button>
+    <button data-tab="history" aria-selected="false">History</button>
+    <button data-tab="settings" aria-selected="false">Settings</button>
+  </nav>
+  <div class="sidebox">
+    <label for="roleSelect">View as (demo role switcher)</label>
+    <select id="roleSelect">
+      <option value="main">Main Admin — Sir Al Amin</option>
+      <option value="subadmin">Sub-Admin</option>
+      <option value="buyer">Buyer</option>
+    </select>
+    <p id="roleNote"></p>
+  </div>
+  <button class="btn" id="themeBtn" type="button"></button>
+</aside>
+
+<main>
+<div class="demobar"><b>DEMO</b> — Sample data only. Nothing posts, sends or charges for real. Your demo changes are saved in this browser so a reload keeps them.</div>
+
+<!-- DASHBOARD -->
+<section class="panel on" id="panel-dashboard">
+  <h1>Welcome to your automation dashboard</h1>
+  <p class="lead">Give a command, approve the draft, and watch your package, channels and results in one place.</p>
+  <div class="grid g4" id="kpis"></div>
+  <div class="card" style="margin-top:14px">
+    <h3>Buyer Command Box</h3>
+    <form id="cmdForm">
+      <label class="f">What should the system do?
+        <textarea id="cmdText" rows="3" placeholder="Example: Post today's offer on Facebook and Instagram at 7 pm"></textarea></label>
+      <div class="row" style="margin-top:11px">
+        <button class="btn primary" type="submit" id="cmdSend">Send command</button>
+        <span class="muted small">Send creates a draft first — nothing runs until you Approve.</span>
+      </div>
+      <div class="err" id="cmdErr"></div>
+    </form>
+    <div id="draftArea"></div>
+  </div>
+  <div class="grid g2">
+    <div class="card" id="pkgSummary"></div>
+    <div class="card" id="chanSummary"></div>
+  </div>
+  <div class="card"><h3>Recent activity</h3><div id="recentHistory"></div></div>
+</section>
+
+<!-- CONNECT -->
+<section class="panel" id="panel-connect">
+  <h2>Connect your accounts <span class="badge">DEMO</span></h2>
+  <p class="lead">In the real system you only tap <b>Approve</b> on each platform's own official connection page. You never share a password in chat, and no API key is ever typed into this dashboard. The buttons below only simulate connecting, so you can test the flow safely.</p>
+  <div id="chanArea"></div>
+</section>
+
+<!-- FEATURES -->
+<section class="panel" id="panel-features">
+  <h2>Features &amp; Price <span class="badge">DEMO</span></h2>
+  <p class="lead">100 features in 10 categories. Turn ON only what you need — the price updates live. Base package €99 setup + €19/month is included. Bundle discount on base + selected features: 10+ features 5%, 25+ 10%, 50+ 15%, 80+ 20%.</p>
+  <div class="toolbar" id="presetBar"></div>
+  <div class="toolbar">
+    <input type="search" id="featSearch" placeholder="Search features… e.g. reply, booking, report" aria-label="Search features">
+    <label class="checkline"><input type="checkbox" id="onlyOn"> Only ON</label>
+    <button class="btn" id="copyQuote" type="button">Copy Quote</button>
+    <button class="btn" id="printQuote" type="button">Quote sheet</button>
+  </div>
+  <div id="featArea"></div>
+  <div class="pricebar" aria-live="polite" id="priceBar"></div>
+</section>
+
+<!-- AUTOMATIONS -->
+<section class="panel" id="panel-automations">
+  <h2>Automations <span class="badge">DEMO</span></h2>
+  <p class="lead">Sample automations that run as a simulation with progress and logs. The ON/OFF switch always matches the status: turning a running automation OFF stops it immediately.</p>
+  <div class="grid g2" id="autoArea" style="align-items:stretch"></div>
+  <div class="card">
+    <h3 id="autoFormTitle">Create automation</h3>
+    <form id="autoForm" class="formgrid">
+      <label class="f">Name *<input id="auName" placeholder="e.g. Weekend offer post"></label>
+      <label class="f">Channel *
+        <select id="auChannel"><option value="">Choose channel…</option></select></label>
+      <label class="f" style="grid-column:1/-1">What does it do?<input id="auDesc" placeholder="Short description"></label>
+      <div class="row" style="grid-column:1/-1">
+        <button class="btn primary" type="submit" id="auSave">Save automation</button>
+        <button class="btn" type="button" id="auCancel" style="display:none">Cancel edit</button>
+      </div>
+      <div class="err" id="auErr" style="grid-column:1/-1"></div>
+    </form>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section class="panel" id="panel-staff">
+  <h2>Staff &amp; Access <span class="badge">DEMO</span></h2>
+  <p class="lead"><b>Main Admin — Sir Al Amin</b> has full control. A <b>Sub-Admin</b> runs daily work but cannot change prices, connect accounts, see salary, invite or delete people. The <b>Buyer</b> gives commands, approves drafts and connects their own accounts. Use “View as” in the sidebar to test each role — limits are enforced on screen.</p>
+  <div class="grid g3" id="accessCards"></div>
+  <div class="card">
+    <div class="row"><h3 style="margin:0">Team</h3><span class="spacer"></span>
+      <button class="btn small" id="staffCsv" type="button">Export CSV</button></div>
+    <div class="tblwrap" style="margin-top:12px"><table id="staffTable"></table></div>
+    <p class="muted small" id="salaryNote"></p>
+  </div>
+  <div class="card">
+    <h3>Invite a Sub-Admin (Main Admin only)</h3>
+    <p class="muted small">Enter their email. In the real system they receive a secure invite link, set their own password, and the invite expires in 48 hours. Remove access any time from the invite list or team table.</p>
+    <form id="inviteForm" class="formgrid">
+      <label class="f">Sub-Admin email *<input id="invEmail" type="email" placeholder="name@example.com"></label>
+      <div class="row" style="align-items:flex-end"><button class="btn primary" type="submit" id="invBtn">Create invite</button></div>
+      <div class="err" id="invErr" style="grid-column:1/-1"></div>
+    </form>
+    <div id="inviteArea"></div>
+  </div>
+  <div class="card">
+    <h3>Add staff member</h3>
+    <form id="staffForm" class="formgrid">
+      <label class="f">Name *<input id="sfName" placeholder="Full name"></label>
+      <label class="f">Role *
+        <select id="sfRole"><option>Moderator</option><option>Night Support</option><option>Staff</option><option>Sub-Admin</option></select></label>
+      <label class="f">Shift
+        <select id="sfShift"><option>Day</option><option>Night</option></select></label>
+      <label class="f">Join date<input id="sfJoin" type="date"></label>
+      <label class="f">Monthly salary (€)<input id="sfSalary" type="number" min="0" step="1" value="0"></label>
+      <label class="f">Photo / logo URL (optional)<input id="sfPhoto" placeholder="https://…"></label>
+      <div class="row" style="grid-column:1/-1"><button class="btn primary" type="submit" id="sfBtn">Add staff</button></div>
+      <div class="err" id="sfErr" style="grid-column:1/-1"></div>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Staff update log</h3>
+    <p class="muted small">Record today's work — posts, sales and money taken update the team table automatically.</p>
+    <form id="logForm" class="formgrid">
+      <label class="f">Staff member<select id="lgStaff"></select></label>
+      <label class="f">Note<input id="lgNote" placeholder="e.g. Replied to 30 comments"></label>
+      <label class="f">Posts done<input id="lgPosts" type="number" min="0" value="0"></label>
+      <label class="f">Sales (€)<input id="lgSales" type="number" min="0" value="0"></label>
+      <label class="f">Money taken (€)<input id="lgTaken" type="number" min="0" value="0"></label>
+      <div class="row" style="align-items:flex-end"><button class="btn primary" type="submit" id="lgBtn">Save update</button></div>
+    </form>
+    <div id="logArea" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="panel" id="panel-schedule">
+  <h2>Schedule <span class="badge">DEMO</span></h2>
+  <p class="lead">Plan when automations run. Every rule is validated before saving — a “once” schedule needs a date, “weekly” needs a weekday, and “custom” needs the rule written out.</p>
+  <div class="card">
+    <h3>New schedule</h3>
+    <form id="schedForm" class="formgrid">
+      <label class="f">Automation *<select id="scAuto"></select></label>
+      <label class="f">Repeat *
+        <select id="scType"><option value="once">Once</option><option value="daily">Daily</option>
+        <option value="weekly">Weekly</option><option value="custom">Custom</option></select></label>
+      <label class="f">Date (for Once)<input id="scDate" type="date"></label>
+      <label class="f">Time *<input id="scTime" type="time"></label>
+      <label class="f">Weekday (for Weekly)
+        <select id="scDay"><option value="">Choose weekday…</option><option>Monday</option><option>Tuesday</option>
+        <option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></label>
+      <label class="f">Custom rule (for Custom)<input id="scRule" placeholder="e.g. Every 3 days at 9 am"></label>
+      <div class="row" style="grid-column:1/-1"><button class="btn primary" type="submit" id="scBtn">Save schedule</button></div>
+      <div class="err" id="scErr" style="grid-column:1/-1"></div>
+    </form>
+  </div>
+  <div id="schedArea"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="panel" id="panel-history">
+  <h2>History <span class="badge">DEMO</span></h2>
+  <p class="lead">Every run is recorded with its real elapsed time. Paused runs are excluded from the success rate — only completed vs failed count.</p>
+  <div class="toolbar">
+    <input type="search" id="histSearch" placeholder="Search history…" aria-label="Search history">
+    <select id="histFilter" aria-label="Filter by status" style="min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:9px">
+      <option value="">All statuses</option><option>Completed</option><option>Failed</option>
+      <option>Paused</option><option>Stopped</option><option>Rejected</option></select>
+    <button class="btn" id="histCsv" type="button">Export CSV</button>
+  </div>
+  <div class="card"><div class="tblwrap"><table id="histTable"></table></div></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="panel" id="panel-settings">
+  <h2>Settings <span class="badge">DEMO</span></h2>
+  <p class="lead">Your business profile starts empty — fill in your own details. There are no API-key fields here on purpose: keys live only on the secure backend, never in a dashboard or chat.</p>
+  <div class="card">
+    <h3>Business profile</h3>
+    <form id="profileForm" class="formgrid">
+      <label class="f">Business name<input id="pfName" placeholder="Your business name"></label>
+      <label class="f">Owner name<input id="pfOwner" placeholder="Owner name"></label>
+      <label class="f">Business email<input id="pfEmail" type="email" placeholder="you@business.com"></label>
+      <label class="f">Phone / WhatsApp<input id="pfPhone" placeholder="+00 000 000 000"></label>
+      <label class="f">City &amp; country<input id="pfCity" placeholder="City, Country"></label>
+      <label class="f">Website<input id="pfSite" placeholder="https://…"></label>
+      <div class="row" style="grid-column:1/-1"><button class="btn primary" type="submit" id="pfBtn">Save profile</button>
+      <span class="muted small" id="pfMsg"></span></div>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Notifications</h3>
+    <div id="notifArea"></div>
+  </div>
+  <div class="card">
+    <h3>Appearance &amp; demo data</h3>
+    <div class="row">
+      <button class="btn" id="themeBtn2" type="button"></button>
+      <button class="btn danger" id="resetBtn" type="button">Reset demo data</button>
+      <span class="muted small" id="resetNote"></span>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal"><h3 id="modalTitle"></h3><div id="modalBody"></div>
+  <div class="row" style="margin-top:16px" id="modalBtns"></div></div>
+</div>
+<div id="toast" role="status"></div>
+
 <script>
 "use strict";
-/* 🔌 CONNECT YOUR BACKEND HERE — automation logic untouched.
-   Point baseUrl to your Python/Node/n8n backend, replace mock data + marked calls with fetch(). */
-const API={baseUrl:"",endpoints:{automations:"/api/automations",run:"/api/automations/:id/run",stop:"/api/automations/:id/stop",pause:"/api/automations/:id/pause",retry:"/api/runs/:id/retry",runStatus:"/api/runs/:id",schedules:"/api/schedules",history:"/api/history",settings:"/api/settings"}};
-/* async function api(p,o={}){const r=await fetch(API.baseUrl+p,{headers:{"Content-Type":"application/json"},...o});if(!r.ok)throw new Error("Server "+r.status);return r.json();} */
+var FEATURES = [{"id":1,"category":"Social Media Posting","name":"Facebook auto post","setup":12,"monthly":2},{"id":2,"category":"Social Media Posting","name":"Instagram auto post","setup":15,"monthly":2},{"id":3,"category":"Social Media Posting","name":"Threads auto post","setup":19,"monthly":3},{"id":4,"category":"Social Media Posting","name":"LinkedIn auto post","setup":9,"monthly":1},{"id":5,"category":"Social Media Posting","name":"YouTube Shorts upload","setup":25,"monthly":4},{"id":6,"category":"Social Media Posting","name":"TikTok video post","setup":15,"monthly":2},{"id":7,"category":"Social Media Posting","name":"Best-time posting","setup":12,"monthly":2},{"id":8,"category":"Social Media Posting","name":"Hashtag generator","setup":9,"monthly":1},{"id":9,"category":"Social Media Posting","name":"Caption writer AI","setup":15,"monthly":2},{"id":10,"category":"Social Media Posting","name":"Content calendar","setup":19,"monthly":4},{"id":11,"category":"AI Reply & Chat","name":"Facebook instant reply","setup":12,"monthly":2},{"id":12,"category":"AI Reply & Chat","name":"Instagram DM auto reply","setup":15,"monthly":2},{"id":13,"category":"AI Reply & Chat","name":"Comment keyword to inbox","setup":19,"monthly":3},{"id":14,"category":"AI Reply & Chat","name":"Website AI chatbot","setup":9,"monthly":1},{"id":15,"category":"AI Reply & Chat","name":"WhatsApp auto reply","setup":25,"monthly":4},{"id":16,"category":"AI Reply & Chat","name":"Price & hours FAQ reply","setup":15,"monthly":2},{"id":17,"category":"AI Reply & Chat","name":"Multi-language reply","setup":12,"monthly":2},{"id":18,"category":"AI Reply & Chat","name":"Spam comment hide","setup":9,"monthly":1},{"id":19,"category":"AI Reply & Chat","name":"Human handover alert","setup":15,"monthly":2},{"id":20,"category":"AI Reply & Chat","name":"Away / night reply","setup":19,"monthly":4},{"id":21,"category":"Leads & CRM","name":"Lead capture form","setup":12,"monthly":2},{"id":22,"category":"Leads & CRM","name":"Lead score hot/warm/cold","setup":15,"monthly":2},{"id":23,"category":"Leads & CRM","name":"New lead instant alert","setup":19,"monthly":3},{"id":24,"category":"Leads & CRM","name":"CRM customer list","setup":9,"monthly":1},{"id":25,"category":"Leads & CRM","name":"Follow-up reminder","setup":25,"monthly":4},{"id":26,"category":"Leads & CRM","name":"Quote follow-up 1/3/7 day","setup":15,"monthly":2},{"id":27,"category":"Leads & CRM","name":"Win-back old customer","setup":12,"monthly":2},{"id":28,"category":"Leads & CRM","name":"Abandoned enquiry reminder","setup":9,"monthly":1},{"id":29,"category":"Leads & CRM","name":"Referral system","setup":15,"monthly":2},{"id":30,"category":"Leads & CRM","name":"Loyalty points","setup":19,"monthly":4},{"id":31,"category":"Booking & Orders","name":"Appointment booking","setup":17,"monthly":3},{"id":32,"category":"Booking & Orders","name":"Booking reminder","setup":20,"monthly":3},{"id":33,"category":"Booking & Orders","name":"No-show reminder","setup":24,"monthly":4},{"id":34,"category":"Booking & Orders","name":"Waitlist system","setup":14,"monthly":2},{"id":35,"category":"Booking & Orders","name":"Table reservation","setup":30,"monthly":5},{"id":36,"category":"Booking & Orders","name":"Online order system","setup":20,"monthly":3},{"id":37,"category":"Booking & Orders","name":"Payment link","setup":17,"monthly":3},{"id":38,"category":"Booking & Orders","name":"Order status message","setup":14,"monthly":2},{"id":39,"category":"Booking & Orders","name":"Delivery tracking message","setup":20,"monthly":3},{"id":40,"category":"Booking & Orders","name":"Gift card system","setup":24,"monthly":5},{"id":41,"category":"Email & WhatsApp Marketing","name":"Welcome email","setup":12,"monthly":2},{"id":42,"category":"Email & WhatsApp Marketing","name":"Offer email campaign","setup":15,"monthly":2},{"id":43,"category":"Email & WhatsApp Marketing","name":"Birthday offer message","setup":19,"monthly":3},{"id":44,"category":"Email & WhatsApp Marketing","name":"Festival campaign","setup":9,"monthly":1},{"id":45,"category":"Email & WhatsApp Marketing","name":"WhatsApp broadcast list","setup":25,"monthly":4},{"id":46,"category":"Email & WhatsApp Marketing","name":"Abandoned cart reminder","setup":15,"monthly":2},{"id":47,"category":"Email & WhatsApp Marketing","name":"Review request message","setup":12,"monthly":2},{"id":48,"category":"Email & WhatsApp Marketing","name":"Win-back email series","setup":9,"monthly":1},{"id":49,"category":"Email & WhatsApp Marketing","name":"Newsletter auto send","setup":15,"monthly":2},{"id":50,"category":"Email & WhatsApp Marketing","name":"SMS reminder","setup":19,"monthly":4},{"id":51,"category":"Google & Local Growth","name":"Google review auto reply","setup":12,"monthly":2},{"id":52,"category":"Google & Local Growth","name":"Negative review alert","setup":15,"monthly":2},{"id":53,"category":"Google & Local Growth","name":"Google Business auto post","setup":19,"monthly":3},{"id":54,"category":"Google & Local Growth","name":"Google Map ranking tips","setup":9,"monthly":1},{"id":55,"category":"Google & Local Growth","name":"QR code for review","setup":25,"monthly":4},{"id":56,"category":"Google & Local Growth","name":"QR code WhatsApp chat","setup":15,"monthly":2},{"id":57,"category":"Google & Local Growth","name":"QR code menu/catalog","setup":12,"monthly":2},{"id":58,"category":"Google & Local Growth","name":"Local SEO keywords","setup":9,"monthly":1},{"id":59,"category":"Google & Local Growth","name":"Competitor watch weekly","setup":15,"monthly":2},{"id":60,"category":"Google & Local Growth","name":"Testimonial poster maker","setup":19,"monthly":4},{"id":61,"category":"Website & E-commerce","name":"Website auto update","setup":17,"monthly":2},{"id":62,"category":"Website & E-commerce","name":"Product upload helper","setup":20,"monthly":2},{"id":63,"category":"Website & E-commerce","name":"Price change everywhere","setup":24,"monthly":3},{"id":64,"category":"Website & E-commerce","name":"Stock low alert","setup":14,"monthly":1},{"id":65,"category":"Website & E-commerce","name":"Back-in-stock message","setup":30,"monthly":4},{"id":66,"category":"Website & E-commerce","name":"Offer landing page","setup":20,"monthly":2},{"id":67,"category":"Website & E-commerce","name":"Online store chat","setup":17,"monthly":2},{"id":68,"category":"Website & E-commerce","name":"Product photo background clean","setup":14,"monthly":1},{"id":69,"category":"Website & E-commerce","name":"Website speed check","setup":20,"monthly":2},{"id":70,"category":"Website & E-commerce","name":"Security & backup check","setup":24,"monthly":4},{"id":71,"category":"AI Content Creation","name":"Voice note to post","setup":12,"monthly":2},{"id":72,"category":"AI Content Creation","name":"1 video to many posts","setup":15,"monthly":2},{"id":73,"category":"AI Content Creation","name":"Reel script writer","setup":19,"monthly":3},{"id":74,"category":"AI Content Creation","name":"Poster designer AI","setup":9,"monthly":1},{"id":75,"category":"AI Content Creation","name":"Product video maker","setup":25,"monthly":4},{"id":76,"category":"AI Content Creation","name":"Photo to Reel maker","setup":15,"monthly":2},{"id":77,"category":"AI Content Creation","name":"Blog writer AI","setup":12,"monthly":2},{"id":78,"category":"AI Content Creation","name":"Ad copy writer","setup":9,"monthly":1},{"id":79,"category":"AI Content Creation","name":"Seasonal campaign pack","setup":15,"monthly":2},{"id":80,"category":"AI Content Creation","name":"Before/after content","setup":19,"monthly":4},{"id":81,"category":"Reports & Analytics","name":"Monthly sales report","setup":12,"monthly":2},{"id":82,"category":"Reports & Analytics","name":"Lead report","setup":15,"monthly":2},{"id":83,"category":"Reports & Analytics","name":"Post reach report","setup":19,"monthly":3},{"id":84,"category":"Reports & Analytics","name":"Best post finder","setup":9,"monthly":1},{"id":85,"category":"Reports & Analytics","name":"Customer repeat report","setup":25,"monthly":4},{"id":86,"category":"Reports & Analytics","name":"Booking report","setup":15,"monthly":2},{"id":87,"category":"Reports & Analytics","name":"Order report","setup":12,"monthly":2},{"id":88,"category":"Reports & Analytics","name":"Review rating report","setup":9,"monthly":1},{"id":89,"category":"Reports & Analytics","name":"Competitor report","setup":15,"monthly":2},{"id":90,"category":"Reports & Analytics","name":"ROI calculator report","setup":19,"monthly":4},{"id":91,"category":"Business Operations","name":"Invoice maker","setup":12,"monthly":3},{"id":92,"category":"Business Operations","name":"Payment reminder","setup":15,"monthly":3},{"id":93,"category":"Business Operations","name":"Staff task alert","setup":19,"monthly":4},{"id":94,"category":"Business Operations","name":"Staff attendance note","setup":9,"monthly":2},{"id":95,"category":"Business Operations","name":"Expense tracker","setup":25,"monthly":5},{"id":96,"category":"Business Operations","name":"Inventory list","setup":15,"monthly":3},{"id":97,"category":"Business Operations","name":"Supplier reminder","setup":12,"monthly":3},{"id":98,"category":"Business Operations","name":"Missed-call text back","setup":9,"monthly":2},{"id":99,"category":"Business Operations","name":"Survey & feedback","setup":15,"monthly":3},{"id":100,"category":"Business Operations","name":"Multi-location dashboard","setup":19,"monthly":5}];
+var CHANNELS=[
+ ["Facebook","FB","#1877f2","Page posts, comments and inbox"],
+ ["Instagram","IG","#c13584","Posts, Reels, Stories and DMs"],
+ ["Threads","TH","#333333","Threads posts and replies"],
+ ["LinkedIn","IN","#0a66c2","Company page posts"],
+ ["YouTube","YT","#d93025","Videos, Shorts and comments"],
+ ["TikTok","TT","#111111","Short video posts"],
+ ["WhatsApp","WA","#128c4a","Customer messages and order updates"],
+ ["Google Map","GM","#1a73e8","Google Business profile, reviews and posts"],
+ ["Website","WEB","#0a4d6e","Website updates and live chat"],
+ ["Email","@","#7a4d00","Newsletter, offers and invoices"]];
+var ROLES={
+ main:{label:"Main Admin — Sir Al Amin",note:"Full control: prices, connections, salary, invites, delete, reset.",
+  can:{price:true,connect:true,salary:true,invite:true,del:true,run:true,command:true,approve:true,staff:true,schedule:true,reset:true,settings:true}},
+ subadmin:{label:"Sub-Admin",note:"Runs daily work. Cannot change price, connect accounts, see salary, invite or delete.",
+  can:{price:false,connect:false,salary:false,invite:false,del:false,run:true,command:true,approve:true,staff:true,schedule:true,reset:false,settings:false}},
+ buyer:{label:"Buyer",note:"Gives commands, approves drafts, connects own accounts and chooses the package. Salary and staff controls are hidden.",
+  can:{price:true,connect:true,salary:false,invite:false,del:false,run:false,command:true,approve:true,staff:false,schedule:false,reset:false,settings:true}}
+};
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function csvCell(v){var s=String(v==null?"":v); if(/^[=+\-@]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';}
+function money(n){return "€"+Number(n).toLocaleString("en-IE");}
+function nowStr(){return new Date().toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");
+ clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on");},3200);}
+function download(name,text){
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"}));
+ a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
 
-/* Sample data — replace with API response */
-let automations=[
-{id:1,icon:"📱",name:"Daily Social Post",desc:"Facebook + Instagram post with AI caption",on:true,status:"success",last:"Today 9:00 AM",runs:128},
-{id:2,icon:"💬",name:"AI Comment Reply",desc:"Reply to comments, bring buyers to inbox",on:true,status:"running",last:"Running now",runs:342},
-{id:3,icon:"🎬",name:"Long Video → Reels",desc:"Cut big video into 30–60s Reels",on:true,status:"success",last:"Yesterday 8:30 PM",runs:56},
-{id:4,icon:"📧",name:"Lead Email Follow-up",desc:"New lead → welcome email + reminder",on:false,status:"paused",last:"Paused by you",runs:89},
-{id:5,icon:"⭐",name:"Google Review Reply",desc:"Thank-you reply on Google Map reviews",on:true,status:"failed",last:"Failed — login expired",runs:74},
-{id:6,icon:"🛒",name:"Order & Payment Link",desc:"Order confirm + payment link message",on:true,status:"success",last:"Today 11:15 AM",runs:203}];
-let history=[
-{id:"RUN-1042",name:"Daily Social Post",when:"Today 9:00 AM",dur:"42s",status:"success"},
-{id:"RUN-1041",name:"AI Comment Reply",when:"Today 8:47 AM",dur:"1m 12s",status:"success"},
-{id:"RUN-1040",name:"Google Review Reply",when:"Today 8:30 AM",dur:"18s",status:"failed"},
-{id:"RUN-1039",name:"Order & Payment Link",when:"Yesterday 9:12 PM",dur:"35s",status:"success"},
-{id:"RUN-1038",name:"Long Video → Reels",when:"Yesterday 8:30 PM",dur:"4m 05s",status:"success"},
-{id:"RUN-1037",name:"Lead Email Follow-up",when:"Yesterday 6:00 PM",dur:"—",status:"paused"}];
-let schedules=[{id:1,name:"Daily Social Post",when:"Every day • 9:00 AM",on:true},
-{id:2,name:"Weekly Report to Buyer",when:"Every Monday • 10:00 AM",on:true},
-{id:3,name:"Offer Campaign",when:"Once • 5 Jan 2027, 7:00 PM",on:false}];
-let run=null,screen="dashboard",editId=null,schedMode="daily",hQuery="",hStatus="all",runTimer=null;
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const pill=st=>`<span class="pill p-${st}"><i></i>${{success:"Success",running:"Running",paused:"Paused",failed:"Failed",idle:"Idle"}[st]||st}</span>`;
-const time=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-const head=(t,s,x="")=>`<div class="topbar"><h1>${t}</h1><span class="spacer"></span>${x}<p>${s}</p></div>`;
-let toastTimer;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200);}
-function confirmBox(t,b,ok){return new Promise(res=>{$("#mTitle").textContent=t;$("#mBody").textContent=b;$("#mOk").textContent=ok||"Yes";$("#overlay").classList.add("open");$("#mOk").onclick=()=>{$("#overlay").classList.remove("open");res(true)};$("#mCancel").onclick=()=>{$("#overlay").classList.remove("open");res(false)};});}
-const SCREENS=[["dashboard","🏠","Dashboard"],["automations","🤖","Automations"],["run","▶️","Run"],["create","➕","Create"],["scheduler","🕐","Schedule"],["history","🗂️","History"],["settings","⚙️","Settings"]];
-function renderNav(){$("#nav").innerHTML=SCREENS.map(([id,ic,l])=>`<button class="nav-btn ${screen===id?"active":""}" onclick="go('${id}')"><span class="ic">${ic}</span>${l}</button>`).join("");}
-function go(id){screen=id;renderNav();render();window.scrollTo({top:0});}
+/* ---------- state ---------- */
+var KEY="ramu-pro-max-demo-v2";
+function defaults(){return {
+ role:"main",theme:"light",
+ selected:FEATURES.filter(function(f){return f.id<=35;}).map(function(f){return f.id;}),
+ connected:{},drafts:[],
+ automations:[
+  {id:"a1",name:"Daily Facebook + Instagram post",channel:"Facebook",desc:"Writes and schedules today's post at the best time.",enabled:true,status:"idle",progress:0,logs:[],lastRun:"—",failAt:0},
+  {id:"a2",name:"Instant reply to new messages",channel:"Instagram",desc:"Answers price and opening-hours questions right away.",enabled:true,status:"idle",progress:0,logs:[],lastRun:"—",failAt:0},
+  {id:"a3",name:"New lead alert + follow-up",channel:"WhatsApp",desc:"Alerts you instantly and follows up after 1, 3 and 7 days.",enabled:true,status:"idle",progress:0,logs:[],lastRun:"—",failAt:0},
+  {id:"a4",name:"Google review reply",channel:"Google Map",desc:"Thanks happy reviewers and flags negative reviews.",enabled:true,status:"idle",progress:0,logs:[],lastRun:"—",failAt:65},
+  {id:"a5",name:"Weekly offer email",channel:"Email",desc:"Sends the weekly offer to your subscriber list.",enabled:false,status:"stopped",progress:0,logs:[],lastRun:"—",failAt:0},
+  {id:"a6",name:"YouTube Shorts from long video",channel:"YouTube",desc:"Cuts one long video into short clips with captions.",enabled:true,status:"idle",progress:0,logs:[],lastRun:"—",failAt:0}],
+ history:[
+  {run:"RUN-001",name:"Daily Facebook + Instagram post",status:"Completed",when:"Yesterday 18:02",dur:"6s",detail:"Post published (demo)"},
+  {run:"RUN-002",name:"Instant reply to new messages",status:"Completed",when:"Yesterday 19:40",dur:"3s",detail:"12 replies sent (demo)"},
+  {run:"RUN-003",name:"Google review reply",status:"Failed",when:"Yesterday 21:15",dur:"4s",detail:"Demo failure — use Retry"},
+  {run:"RUN-004",name:"New lead alert + follow-up",status:"Completed",when:"Today 09:05",dur:"5s",detail:"3 leads captured (demo)"},
+  {run:"RUN-005",name:"Weekly offer email",status:"Paused",when:"Today 10:30",dur:"—",detail:"Paused by user (excluded from success rate)"},
+  {run:"RUN-006",name:"YouTube Shorts from long video",status:"Completed",when:"Today 11:12",dur:"8s",detail:"3 Shorts created (demo)"}],
+ runSeq:6,autoSeq:6,
+ staff:[
+  {id:"s1",name:"Rahim",role:"Moderator",shift:"Day",join:"2026-11-02",leave:"",salary:300,bonus:50,taken:300,sales:1250,posts:42,photo:"",lastUpdate:"Today 12:20"},
+  {id:"s2",name:"Sara",role:"Night Support",shift:"Night",join:"2026-12-01",leave:"",salary:350,bonus:0,taken:100,sales:640,posts:18,photo:"",lastUpdate:"Today 03:10"}],
+ staffSeq:2,invites:[],logs:[],
+ schedules:[{id:"sc1",auto:"Daily Facebook + Instagram post",type:"daily",date:"",time:"18:00",day:"",rule:"",on:true}],
+ schedSeq:1,
+ profile:{name:"",owner:"",email:"",phone:"",city:"",site:""},
+ notif:{leads:true,reviews:true,weekly:true,failures:true}
+};}
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))||defaults();}catch(e){S=defaults();}
+if(!S.automations)S=defaults();
+S.automations.forEach(function(a){if(a.status==="running"){a.status="paused";}});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function can(k){return ROLES[S.role].can[k];}
 
-/* 1 Dashboard */
-function vDashboard(){
- const running=automations.filter(a=>a.status==="running").length,done=history.filter(h=>h.status==="success").length,failed=history.filter(h=>h.status==="failed").length;
- const rate=Math.round(done/Math.max(1,done+failed)*100);
- return head("Welcome back 👋","Posts, replies, leads and orders — automated in one dashboard",`<span class="live"><i></i>System Live</span>`)
- +`<div class="card hero" style="margin-bottom:16px"><b>💬 Buyer Command Box</b><p class="muted" style="margin:4px 0 12px">Type what you need — the system will prepare it for your approval.</p>
- <div class="cmd"><input class="input" id="cmdIn" placeholder="e.g. Post tomorrow morning's offer"><button class="btn" onclick="sendCmd()">Send</button></div>
- <div class="row" style="margin-top:12px">${["Post the morning offer tomorrow","Reply to price questions in the inbox","Send the sales report for this week"].map(c=>`<button class="chip" onclick="document.getElementById('cmdIn').value='${c}';sendCmd()">${c}</button>`).join("")}</div>
- <div id="cmdOut" style="margin-top:12px"></div></div>`
- +`<div class="grid g4">${[["Running now",running,"🤖 working"],["Completed",done,"✅ successful"],["Failed",failed,"⚠️ needs attention"],["Success rate",rate+"%","📈 recent runs"]].map(([l,n,s])=>`<div class="card stat"><div class="lbl">${l}</div><div class="num">${n}</div><div class="sub">${s}</div></div>`).join("")}</div>`
- +`<h2 class="sec">Recent activity</h2><div class="card" style="padding:6px 20px">${history.slice(0,5).map(h=>`<div class="step"><div class="dot ${h.status==="success"?"done":h.status==="failed"?"fail":""}">${h.status==="success"?"✓":h.status==="failed"?"✕":"Ⅱ"}</div><div><b style="font-size:14.5px">${esc(h.name)}</b><div class="muted">${h.when} • ${h.dur}</div></div><span class="spacer"></span>${pill(h.status)}</div>`).join("")}</div>
- <div class="row" style="margin-top:18px"><button class="btn" onclick="go('automations')">▶ Run an automation</button><button class="btn ghost" onclick="go('create')">➕ Create new</button></div>`;
+/* ---------- pricing ---------- */
+function totals(){
+ var sel=FEATURES.filter(function(f){return S.selected.indexOf(f.id)>-1;});
+ var n=sel.length;
+ var rate=n>=80?0.20:n>=50?0.15:n>=25?0.10:n>=10?0.05:0;
+ var subS=99+sel.reduce(function(a,f){return a+f.setup;},0);
+ var subM=19+sel.reduce(function(a,f){return a+f.monthly;},0);
+ return {n:n,rate:rate,subS:subS,subM:subM,
+  setup:Math.ceil(subS*(1-rate)-0.5),monthly:Math.ceil(subM*(1-rate)-0.5),sel:sel};
 }
-function sendCmd(){const v=$("#cmdIn").value.trim();if(!v)return toast("Please write a command first ✍️");
- $("#cmdOut").innerHTML=`<div class="alert ok">✅ Command received: “${esc(v)}”<br>AI is preparing it — you approve before it runs.</div>`;/* BACKEND: POST command */}
+function presetName(n){return n===15?"Starter":n===35?"Growth":n===65?"Pro Max":n===100?"All 100":"Custom";}
 
-/* 2 Automations */
-function vAutomations(){
- if(!automations.length)return head("Automations","Your list")+`<div class="card empty"><div class="big">🤖</div><b>No automations yet</b><p>Create your first — 1 minute.</p><br><button class="btn" onclick="go('create')">➕ Create</button></div>`;
- return head("Automations","Start, stop or pause — 3 clicks or fewer",`<button class="btn" onclick="editId=null;go('create')">➕ New</button>`)
- +`<div class="list">${automations.map(a=>`<div class="card auto-card"><div class="auto-ic">${a.icon}</div>
- <div style="min-width:0"><h3>${esc(a.name)} ${pill(a.status)}</h3><div class="muted">${esc(a.desc)}</div><div class="muted" style="font-size:12.5px">Last: ${a.last} • ${a.runs} runs</div></div>
- <div class="auto-actions">${a.status==="running"?`<button class="btn sm ghost" onclick="pauseAuto(${a.id})">⏸ Pause</button><button class="btn sm danger" onclick="stopAuto(${a.id})">⏹ Stop</button>`
- :a.status==="failed"?`<button class="btn sm" onclick="startAuto(${a.id})">↻ Retry</button>`
- :`<button class="btn sm" onclick="startAuto(${a.id})" ${a.on?"":"disabled"}>▶ Start</button>`}
- <button class="btn sm ghost" onclick="editId=${a.id};go('create')">✏️ Edit</button>
- <label class="switch"><input type="checkbox" ${a.on?"checked":""} onchange="toggleAuto(${a.id},this.checked)" aria-label="On off"><span class="track"></span></label></div></div>`).join("")}</div>`;
+/* ---------- modal ---------- */
+var modalCb=null;
+function openModal(title,bodyHtml,btns){
+ $("modalTitle").textContent=title;$("modalBody").innerHTML=bodyHtml;
+ $("modalBtns").innerHTML="";
+ btns.forEach(function(b){
+  var btn=document.createElement("button");btn.className="btn "+(b.cls||"");btn.textContent=b.label;
+  btn.onclick=function(){closeModal();if(b.fn)b.fn();};
+  $("modalBtns").appendChild(btn);});
+ $("overlay").classList.add("on");
 }
-function toggleAuto(id,on){const a=automations.find(x=>x.id===id);a.on=on;if(!on&&a.status!=="running")a.status="paused";if(on&&a.status==="paused")a.status="idle";toast(a.name+(on?" ON ✅":" OFF ⏸"));render();/* BACKEND: PATCH */}
-async function stopAuto(id){const a=automations.find(x=>x.id===id);if(await confirmBox("Stop automation?",`“${a.name}” will stop now. Start again anytime.`,"⏹ Stop it")){a.status="idle";a.last="Stopped by you";toast("Stopped ⏹");render();/* BACKEND: POST stop */}}
-function pauseAuto(id){const a=automations.find(x=>x.id===id);a.status="paused";a.last="Paused by you";toast("Paused ⏸");render();}
-function startAuto(id){const a=automations.find(x=>x.id===id);a.status="running";a.last="Running now";a.runs++;
- run={id:"RUN-"+(1043+Math.floor(Math.random()*40)),name:a.name,autoId:id,progress:0,paused:false,
- steps:["Preparing inputs","Connecting accounts","Running automation","Checking result","Sending report"],logs:[`[${time()}] Run started — ${a.name}`]};
- history.unshift({id:run.id,name:a.name,when:"Just now",dur:"—",status:"running"});go("run");tickRun();/* BACKEND: POST run, poll runStatus */}
+function closeModal(){$("overlay").classList.remove("on");}
+$("overlay").addEventListener("click",function(e){if(e.target===this)closeModal();});
+function confirmBox(title,text,fn){
+ openModal(title,"<p>"+esc(text)+"</p>",
+  [{label:"Cancel"},{label:"Yes, confirm",cls:"danger",fn:fn}]);}
 
-/* 3 Run details */
-function vRun(){
- if(!run)return head("Run Details","Live progress")+`<div class="card empty"><div class="big">▶️</div><b>No run yet</b><p>Start an automation — live progress shows here.</p><br><button class="btn" onclick="go('automations')">🤖 Automations</button></div>`;
- const idx=Math.min(run.steps.length-1,Math.floor(run.progress/100*run.steps.length)),done=run.progress>=100;
- return head("Run Details",run.id+" • "+esc(run.name),pill(done?"success":run.paused?"paused":"running"))
- +`<div class="card"><div class="row"><b style="font-size:28px">${run.progress}%</b><span class="muted">${done?"Finished successfully 🎉":run.paused?"Paused — press Resume":"Working… please wait"}</span><span class="spacer"></span>
- ${done?`<button class="btn sm" onclick="startAuto(${run.autoId})">↻ Run again</button>`:run.paused?`<button class="btn sm" onclick="resumeRun()">▶ Resume</button>`
- :`<button class="btn sm ghost" onclick="pauseRun()">⏸ Pause</button><button class="btn sm danger" onclick="stopRun()">⏹ Stop</button>`}</div>
- <div class="bar" style="margin-top:14px" role="progressbar" aria-valuenow="${run.progress}"><i style="width:${run.progress}%"></i></div></div>
- <div class="grid g2" style="margin-top:16px"><div class="card"><b>Steps</b><div style="margin-top:8px">
- ${run.steps.map((s,i)=>`<div class="step ${done||i<idx?"done":i===idx?"now":""}"><div class="dot">${done||i<idx?"✓":i===idx?"●":i+1}</div><div style="font-size:14.5px">${s}</div></div>`).join("")}</div></div>
- <div class="card"><b>Live logs</b><div class="logs" id="logs" style="margin-top:12px">${run.logs.map(esc).join("\n")}</div></div></div>`;
+/* ---------- dashboard ---------- */
+function kpis(){
+ var comp=S.history.filter(function(h){return h.status==="Completed";}).length;
+ var fail=S.history.filter(function(h){return h.status==="Failed";}).length;
+ var running=S.automations.filter(function(a){return a.status==="running";}).length;
+ var rate=(comp+fail)?Math.round(comp/(comp+fail)*100):100;
+ return {comp:comp,fail:fail,running:running,rate:rate};
 }
-function tickRun(){clearInterval(runTimer);runTimer=setInterval(()=>{if(!run||run.paused)return;
- run.progress=Math.min(100,run.progress+Math.ceil(Math.random()*9));
- const m=["Fetching latest data…","AI writing caption…","Uploading media…","Account connection ✓","Almost done…"];
- if(run.progress<100)run.logs.push(`[${time()}] ${m[Math.floor(Math.random()*m.length)]}`);
- if(run.progress>=100){clearInterval(runTimer);run.logs.push(`[${time()}] ✅ Completed successfully`);
-  const a=automations.find(x=>x.id===run.autoId);if(a){a.status="success";a.last="Just now";}
-  const h=history.find(x=>x.id===run.id);if(h){h.status="success";h.dur="1m 04s";}toast("✅ Run completed");}
- if(screen==="run")render();const lg=$("#logs");if(lg)lg.scrollTop=lg.scrollHeight;},900);}
-function pauseRun(){run.paused=true;run.logs.push(`[${time()}] ⏸ Paused by you`);render();}
-function resumeRun(){run.paused=false;run.logs.push(`[${time()}] ▶ Resumed`);render();tickRun();}
-async function stopRun(){if(await confirmBox("Stop this run?","Completed steps stay saved.","⏹ Stop run")){clearInterval(runTimer);
- const a=automations.find(x=>x.id===run.autoId);if(a){a.status="idle";a.last="Stopped by you";}
- const h=history.find(x=>x.id===run.id);if(h)h.status="paused";run=null;toast("Run stopped ⏹");go("automations");}}
+function renderDashboard(){
+ var k=kpis(),t=totals();
+ var conn=CHANNELS.filter(function(c){return S.connected[c[0]];}).length;
+ $("kpis").innerHTML=
+  '<div class="card kpi" style="margin:0"><div class="n">'+k.running+'</div><div class="l">Running now</div></div>'
+ +'<div class="card kpi" style="margin:0"><div class="n">'+k.comp+'</div><div class="l">Completed runs</div></div>'
+ +'<div class="card kpi" style="margin:0"><div class="n">'+k.fail+'</div><div class="l">Failed runs</div></div>'
+ +'<div class="card kpi accent" style="margin:0"><div class="n">'+k.rate+'%</div><div class="l">Success rate (paused excluded)</div></div>';
+ $("pkgSummary").innerHTML="<h3>Your package — "+presetName(t.n)+"</h3>"
+  +"<p style='margin:0'><b>"+t.n+" of 100 features ON</b><br>Setup <b>"+money(t.setup)+"</b> one time · "
+  +"<b>"+money(t.monthly)+"/month</b>"+(t.rate?" · bundle discount "+Math.round(t.rate*100)+"% applied":"")
+  +"<br><span class='muted small'>Base €99 + €19/month included. Change features in Features &amp; Price.</span></p>";
+ $("chanSummary").innerHTML="<h3>Connected channels</h3><p style='margin:0'><b>"+conn+" of "+CHANNELS.length
+  +" connected</b> (demo)<br><span class='muted small'>"
+  +(conn?CHANNELS.filter(function(c){return S.connected[c[0]];}).map(function(c){return esc(c[0]);}).join(", ")
+        :"None yet — open Connect to simulate connecting.")
+  +"</span></p>";
+ $("draftArea").innerHTML=S.drafts.map(function(d,i){
+  return '<div class="draft"><b>Draft — waiting for your approval</b>'
+   +'<p style="margin:7px 0">'+esc(d.text)+'</p>'
+   +'<p class="muted small" style="margin:0 0 11px">Sent by '+esc(d.by)+' · '+esc(d.when)
+   +' · Demo: approving records a completed run, nothing posts for real.</p>'
+   +'<div class="row"><button class="btn primary small" data-approve="'+i+'" '+(can("approve")?"":"disabled")+'>Approve</button>'
+   +'<button class="btn danger small" data-reject="'+i+'" '+(can("approve")?"":"disabled")+'>Reject</button></div></div>';
+ }).join("");
+ document.querySelectorAll("[data-approve]").forEach(function(b){b.onclick=function(){
+  var d=S.drafts.splice(+b.dataset.approve,1)[0];
+  addHistory("Buyer command: "+d.text.slice(0,60),"Completed","Approved draft executed (demo)","2s");
+  save();renderAll();toast("Draft approved — demo run completed.");};});
+ document.querySelectorAll("[data-reject]").forEach(function(b){b.onclick=function(){
+  var d=S.drafts.splice(+b.dataset.reject,1)[0];
+  addHistory("Buyer command: "+d.text.slice(0,60),"Rejected","Draft rejected by "+ROLES[S.role].label,"—");
+  save();renderAll();toast("Draft rejected.");};});
+ $("recentHistory").innerHTML=S.history.slice(0,5).map(function(h){
+  return '<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)">'
+   +'<span class="status '+h.status.toLowerCase()+'">'+esc(h.status)+'</span>'
+   +'<span style="flex:1;min-width:180px"><b>'+esc(h.name)+'</b><br><span class="muted small">'
+   +esc(h.run)+' · '+esc(h.when)+' · '+esc(h.dur)+'</span></span></div>';
+ }).join("")||'<div class="empty">No activity yet.</div>';
+ $("cmdSend").disabled=!can("command");
+}
+$("cmdForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var text=$("cmdText").value.trim();
+ if(!text){$("cmdErr").textContent="Please write a command first.";return;}
+ $("cmdErr").textContent="";
+ S.drafts.unshift({text:text,by:ROLES[S.role].label,when:nowStr()});
+ $("cmdText").value="";save();renderDashboard();
+ toast("Draft created — Approve or Reject it below.");
+});
 
-/* 4 Create/Edit */
-function vCreate(){const a=editId?automations.find(x=>x.id===editId):null;
- return head(a?"Edit Automation":"Create Automation","Simple form — no code needed")
- +`<div class="card" style="max-width:640px">
- <div class="field"><label for="fName">Automation name *</label><input class="input" id="fName" value="${a?esc(a.name):""}" placeholder="e.g. Daily Social Post"></div>
- <div class="field"><label for="fDesc">What should it do?</label><textarea class="input" id="fDesc" placeholder="e.g. Every morning post one offer photo with AI caption">${a?esc(a.desc):""}</textarea>
- <div class="hint">Simple words are enough — AI will understand.</div></div>
- <div class="grid g2"><div class="field"><label for="fType">Type</label><select class="input" id="fType"><option>📱 Social Post</option><option>💬 AI Reply</option><option>🎬 Video / Reels</option><option>📧 Email</option><option>🛒 Order</option><option>⭐ Reviews</option></select></div>
- <div class="field"><label for="fWhen">When to run</label><select class="input" id="fWhen"><option>Only when I press Start</option><option>Every day</option><option>Every week</option><option>Custom schedule</option></select></div></div>
- <div class="field"><label for="fInput">Input / settings</label><input class="input" id="fInput" placeholder="e.g. Page name, product list, price list…"><div class="hint">🔌 Maps to your backend inputs.</div></div>
- <div id="fErr"></div><div class="row"><button class="btn" onclick="saveAuto()">${a?"💾 Save changes":"✅ Create automation"}</button>
- ${a?`<button class="btn danger" onclick="deleteAuto(${a.id})">🗑 Delete</button>`:""}
- <button class="btn ghost" onclick="editId=null;go('automations')">Cancel</button></div></div>`;
+/* ---------- connect ---------- */
+function renderConnect(){
+ $("chanArea").innerHTML=CHANNELS.map(function(c,i){
+  var on=!!S.connected[c[0]];
+  return '<div class="card chan" style="margin-bottom:12px"><div class="ico" style="background:'+c[2]+'">'+c[1]+'</div>'
+   +'<div class="info"><b>'+esc(c[0])+'</b><span class="muted small">'+esc(c[3])+'</span></div>'
+   +'<span class="status '+(on?"":"off")+'">'+(on?"Connected (demo)":"Not connected")+'</span>'
+   +'<button class="btn small '+(on?"danger":"primary")+'" data-conn="'+i+'" '+(can("connect")?"":"disabled")+'>'
+   +(on?"Disconnect":"Connect")+'</button></div>';
+ }).join("")+(can("connect")?"":'<p class="muted small">Your role cannot connect accounts. The Buyer connects their own accounts; the Main Admin can too.</p>');
+ document.querySelectorAll("[data-conn]").forEach(function(b){b.onclick=function(){
+  var name=CHANNELS[+b.dataset.conn][0];
+  S.connected[name]=!S.connected[name];save();renderAll();
+  toast(name+(S.connected[name]?" connected (demo).":" disconnected."));};});
 }
-function saveAuto(){const name=$("#fName").value.trim();
- if(!name){$("#fErr").innerHTML=`<div class="alert err" style="margin-bottom:14px">⚠️ Please give a name. Suggestion: “Daily Social Post”.</div>`;$("#fName").focus();return;}
- const icon=$("#fType").value.split(" ")[0];
- if(editId){const a=automations.find(x=>x.id===editId);a.name=name;a.desc=$("#fDesc").value.trim();a.icon=icon;toast("Saved ✅");}
- else{automations.unshift({id:Date.now(),icon,name,desc:$("#fDesc").value.trim()||"New automation",on:true,status:"idle",last:"Not run yet",runs:0});toast("Created 🎉");}
- editId=null;go("automations");/* BACKEND: POST/PUT automations */}
-async function deleteAuto(id){const a=automations.find(x=>x.id===id);
- if(await confirmBox("Delete automation?",`“${a.name}” deleted forever. History stays.`,"🗑 Delete")){automations=automations.filter(x=>x.id!==id);editId=null;toast("Deleted 🗑");go("automations");}}
 
-/* 5 Scheduler */
-function vScheduler(){
- return head("Scheduler","Run once, daily, weekly or custom")
- +`<div class="card" style="max-width:640px;margin-bottom:16px">
- <div class="field"><label>Automation</label><select class="input" id="sAuto">${automations.map(a=>`<option>${esc(a.name)}</option>`).join("")}</select></div>
- <div class="field"><label>Repeat</label><div class="seg">${[["once","Once"],["daily","Daily"],["weekly","Weekly"],["custom","Custom"]].map(([v,l])=>`<button class="${schedMode===v?"on":""}" onclick="schedMode='${v}';render()">${l}</button>`).join("")}</div></div>
- <div class="grid g2"><div class="field"><label for="sDate">Date</label><input class="input" type="date" id="sDate"></div>
- <div class="field"><label for="sTime">Time</label><input class="input" type="time" id="sTime" value="09:00"></div></div>
- ${schedMode==="custom"?`<div class="field"><label for="sCron">Custom rule</label><input class="input" id="sCron" placeholder="e.g. Every Mon, Wed, Fri at 9 AM"><div class="hint">Simple words — we convert it.</div></div>`:""}
- <button class="btn" onclick="addSchedule()">🕐 Save schedule</button></div>
- <h2 class="sec">Active schedules</h2><div class="list">
- ${schedules.length?schedules.map(s=>`<div class="card auto-card"><div class="auto-ic">🕐</div><div><h3>${esc(s.name)}</h3><div class="muted">${esc(s.when)}</div></div>
- <div class="auto-actions"><label class="switch"><input type="checkbox" ${s.on?"checked":""} onchange="schedules.find(x=>x.id===${s.id}).on=this.checked;toast(this.checked?'Schedule ON ✅':'Schedule OFF ⏸')"><span class="track"></span></label>
- <button class="btn sm ghost" onclick="delSchedule(${s.id})">🗑</button></div></div>`).join("")
- :`<div class="card empty"><div class="big">🕐</div><b>No schedules yet</b><p>Add one above — runs by itself.</p></div>`}</div>`;
-}
-function addSchedule(){const name=$("#sAuto").value,t=$("#sTime").value||"09:00",d=$("#sDate").value;
- const when={once:`Once • ${d||"today"}, ${t}`,daily:`Every day • ${t}`,weekly:`Every week • ${t}`,custom:($("#sCron")?$("#sCron").value:"")||"Custom"}[schedMode];
- schedules.unshift({id:Date.now(),name,when,on:true});toast("Schedule saved 🕐");render();/* BACKEND: POST schedules */}
-async function delSchedule(id){if(await confirmBox("Delete schedule?","No longer runs automatically.","🗑 Delete")){schedules=schedules.filter(s=>s.id!==id);toast("Deleted");render();}}
+/* ---------- features ---------- */
+var PRESETS=[["Starter",15],["Growth",35],["Pro Max",65],["All 100",100]];
+function renderFeatures(){
+ var t=totals();
+ $("presetBar").innerHTML=PRESETS.map(function(p){
+  return '<button class="btn preset" data-preset="'+p[1]+'" aria-pressed="'+(t.n===p[1])+'" '
+   +(can("price")?"":"disabled")+'>'+p[0]+" · "+p[1]+"</button>";}).join("")
+  +'<button class="btn" id="clearFeat" '+(can("price")?"":"disabled")+'>Clear all</button>'
+  +(can("price")?"":'<span class="muted small">Sub-Admin cannot change features or price.</span>');
+ document.querySelectorAll("[data-preset]").forEach(function(b){b.onclick=function(){
+  var n=+b.dataset.preset;
+  S.selected=FEATURES.filter(function(f){return f.id<=n;}).map(function(f){return f.id;});
+  save();renderAll();toast(presetName(n)+" package selected — "+n+" features ON.");};});
+ var clr=$("clearFeat");if(clr)clr.onclick=function(){S.selected=[];save();renderAll();};
 
-/* 6 History */
-function vHistory(){
- const rows=history.filter(h=>(hStatus==="all"||h.status===hStatus)&&(h.name+h.id).toLowerCase().includes(hQuery.toLowerCase()));
- return head("History & Logs","Search, filter and export",`<button class="btn ghost" onclick="exportCsv()">⬇ Export CSV</button>`)
- +`<div class="toolbar"><input class="input" id="hSearch" placeholder="🔍 Search automation or run ID…" value="${esc(hQuery)}" oninput="hQuery=this.value;render();refocus()">
- <select class="input" onchange="hStatus=this.value;render()">${[["all","All status"],["success","✅ Success"],["running","🔵 Running"],["paused","🟡 Paused"],["failed","🔴 Failed"]].map(([v,l])=>`<option value="${v}" ${hStatus===v?"selected":""}>${l}</option>`).join("")}</select></div>`
- +(rows.length?`<div class="card table-wrap" style="padding:6px 8px"><table><thead><tr><th>Run</th><th>Automation</th><th>When</th><th>Duration</th><th>Status</th><th></th></tr></thead>
- <tbody>${rows.map(h=>`<tr><td class="muted">${h.id}</td><td><b>${esc(h.name)}</b></td><td>${h.when}</td><td>${h.dur}</td><td>${pill(h.status)}</td>
- <td>${h.status==="failed"?`<button class="btn sm" onclick="retryRun('${h.id}')">↻ Retry</button>`:""}</td></tr>`).join("")}</tbody></table></div>`
- :`<div class="card empty"><div class="big">🗂️</div><b>Nothing found</b><p>Try different search or clear filter.</p><br><button class="btn ghost" onclick="hQuery='';hStatus='all';render()">Clear filters</button></div>`);
+ var q=$("featSearch").value.trim().toLowerCase(),only=$("onlyOn").checked,html="";
+ var cats=[];FEATURES.forEach(function(f){if(cats.indexOf(f.category)<0)cats.push(f.category);});
+ cats.forEach(function(cat){
+  var list=FEATURES.filter(function(f){return f.category===cat
+   &&(!only||S.selected.indexOf(f.id)>-1)
+   &&(!q||(f.name+" "+f.category).toLowerCase().indexOf(q)>-1);});
+  if(!list.length)return;
+  var onCount=FEATURES.filter(function(f){return f.category===cat&&S.selected.indexOf(f.id)>-1;}).length;
+  html+='<div class="cathead"><h3>'+esc(cat)+'</h3><span class="muted small">'+onCount+'/10 ON</span>'
+   +'<span class="spacer"></span>'
+   +'<button class="btn small" data-cat-on="'+esc(cat)+'" '+(can("price")?"":"disabled")+'>All ON</button>'
+   +'<button class="btn small" data-cat-off="'+esc(cat)+'" '+(can("price")?"":"disabled")+'>All OFF</button></div>'
+   +'<div class="featgrid">';
+  list.forEach(function(f){
+   var on=S.selected.indexOf(f.id)>-1;
+   html+='<div class="feat'+(on?" sel":"")+'"><div class="row" style="align-items:flex-start">'
+    +'<span class="name">'+esc(f.name)+'</span><span class="badge">DEMO</span></div>'
+    +'<div class="foot"><span class="price">'+money(f.setup)+' <small>setup</small> · '
+    +money(f.monthly)+'<small>/mo</small></span>'
+    +'<label class="switch" aria-label="'+esc(f.name)+' ON or OFF">'
+    +'<input type="checkbox" data-fid="'+f.id+'"'+(on?" checked":"")+(can("price")?"":" disabled")
+    +'><span class="track"></span></label></div></div>';
+  });
+  html+="</div>";
+ });
+ $("featArea").innerHTML=html||'<div class="empty">No features match — try another search.</div>';
+ document.querySelectorAll("[data-fid]").forEach(function(b){b.onchange=function(){
+  var id=+b.dataset.fid;
+  if(b.checked){if(S.selected.indexOf(id)<0)S.selected.push(id);}
+  else S.selected=S.selected.filter(function(x){return x!==id;});
+  save();renderFeatures();renderDashboard();};});
+ document.querySelectorAll("[data-cat-on]").forEach(function(b){b.onclick=function(){
+  FEATURES.forEach(function(f){if(f.category===b.dataset.catOn&&S.selected.indexOf(f.id)<0)S.selected.push(f.id);});
+  save();renderAll();};});
+ document.querySelectorAll("[data-cat-off]").forEach(function(b){b.onclick=function(){
+  var ids=FEATURES.filter(function(f){return f.category===b.dataset.catOff;}).map(function(f){return f.id;});
+  S.selected=S.selected.filter(function(x){return ids.indexOf(x)<0;});
+  save();renderAll();};});
+ $("priceBar").innerHTML='<div><div class="small">'+t.n+' features ON · '+presetName(t.n)+' package</div>'
+  +'<div class="big">'+money(t.setup)+' setup + '+money(t.monthly)+'/month</div></div>'
+  +'<div class="small">Before discount: '+money(t.subS)+' + '+money(t.subM)+'/mo'
+  +(t.rate?' · bundle discount '+Math.round(t.rate*100)+'%':' · 10+ features = 5% discount')
+  +'<br>Base €99 + €19/mo included</div><span class="spacer"></span>'
+  +'<button class="btn primary" id="barQuote" type="button">Copy Quote</button>';
+ $("barQuote").onclick=copyQuote;
 }
-function refocus(){const i=$("#hSearch");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}}
-function retryRun(id){const h=history.find(x=>x.id===id),a=automations.find(x=>x.name===h.name);a?startAuto(a.id):toast("Not found — recreate first");/* BACKEND: POST retry */}
-function exportCsv(){const csv="Run,Automation,When,Duration,Status\n"+history.map(h=>[h.id,`"${h.name}"`,`"${h.when}"`,h.dur,h.status].join(",")).join("\n");
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="automation-history.csv";a.click();toast("Exported ⬇");}
+function quoteText(){
+ var t=totals();
+ return "Ramu Automation Pro Max — Quote (DEMO)\nPackage: "+presetName(t.n)+" ("+t.n+" of 100 features)\n"
+  +"Features ON:\n"+t.sel.map(function(f){return "- "+f.name+" ("+f.category+") — €"+f.setup+" setup, €"+f.monthly+"/mo";}).join("\n")
+  +"\nBase: €99 setup + €19/month (included)"
+  +"\nBefore discount: €"+t.subS+" setup + €"+t.subM+"/month"
+  +"\nBundle discount: "+Math.round(t.rate*100)+"%"
+  +"\nTOTAL: €"+t.setup+" setup (one time) + €"+t.monthly+"/month"
+  +"\nConnection: you approve each account on its official page — never share a password.";
+}
+function copyQuote(){
+ var text=quoteText();
+ function fallback(){
+  openModal("Copy your quote",
+   "<p class='muted small'>Clipboard was blocked — select the text and copy it manually.</p><textarea readonly id='quoteTa'>"+esc(text)+"</textarea>",
+   [{label:"Close",cls:"primary"}]);
+  var ta=$("quoteTa");if(ta){ta.focus();ta.select();}
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(function(){toast("Quote copied — paste it anywhere.");},fallback);
+ }else{
+  var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+  ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+  ta.remove();if(ok)toast("Quote copied — paste it anywhere.");else fallback();
+ }
+}
+$("copyQuote").onclick=copyQuote;
+$("printQuote").onclick=function(){
+ openModal("Quote sheet","<p class='muted small'>Copy this sheet, or use your browser's Print command on this page — the layout is print-clean.</p><textarea readonly id='quoteTa'>"+esc(quoteText())+"</textarea>",
+  [{label:"Copy quote",cls:"primary",fn:copyQuote},{label:"Close"}]);
+ var ta=$("quoteTa");if(ta)ta.select();};
+$("featSearch").addEventListener("input",renderFeatures);
+$("onlyOn").addEventListener("change",renderFeatures);
 
-/* 7 Settings */
-function vSettings(){
- return head("Settings","API keys, notifications, profile")
- +`<div class="grid g2"><div class="card"><b>🔑 API Keys</b><p class="muted" style="margin:6px 0 14px">Masked for safety. Never share.</p>
- ${[["Facebook / Meta","EAAB••••••••••••x7K2"],["OpenAI / AI","sk-••••••••••••9fQa"],["WhatsApp Business","EAAG••••••••••••m3Pz"]].map(([l,v],i)=>`
- <div class="field"><label>${l}</label><div class="cmd"><input class="input" type="password" value="${v}" id="key${i}" readonly>
- <button class="btn ghost" onclick="const k=document.getElementById('key${i}');k.type=k.type==='password'?'text':'password';this.textContent=k.type==='password'?'👁 Show':'🙈 Hide'">👁 Show</button></div></div>`).join("")}
- <button class="btn" onclick="toast('Keys saved securely 🔐')">💾 Save keys</button>
- <p class="muted" style="margin-top:10px">🔌 Store keys on backend, never frontend.</p></div>
- <div><div class="card" style="margin-bottom:16px"><b>🔔 Notifications</b>
- ${[["Run finished","When automation completes",true],["Run failed","Alert immediately on failure",true],["New lead","When a new customer comes",true],["Weekly report","Summary every Monday",false]]
- .map(([l,d,on])=>`<div class="row" style="padding:12px 0;border-bottom:1px dashed var(--border)"><div><b style="font-size:14.5px">${l}</b><div class="muted">${d}</div></div><span class="spacer"></span>
- <label class="switch"><input type="checkbox" ${on?"checked":""} onchange="toast('${l}: '+(this.checked?'ON 🔔':'OFF 🔕'))"><span class="track"></span></label></div>`).join("")}</div>
- <div class="card"><b>👤 Profile</b>
- <div class="field" style="margin-top:14px"><label for="pName">Name</label><input class="input" id="pName" value="Al Amin"></div>
- <div class="field"><label for="pBiz">Business</label><input class="input" id="pBiz" value="Ramu Digital"></div>
- <div class="field"><label for="pMail">Email</label><input class="input" id="pMail" type="email" value="imalaminrafi@gmail.com"></div>
- <div class="row"><button class="btn" onclick="toast('Profile saved ✅')">💾 Save profile</button>
- <button class="btn ghost" onclick="toggleTheme()">🌓 Dark / Light</button></div></div></div></div>`;
+/* ---------- automations & history ---------- */
+var timers={};
+function addHistory(name,status,detail,dur){
+ S.runSeq++;
+ S.history.unshift({run:"RUN-"+String(S.runSeq).padStart(3,"0"),name:name,status:status,
+  when:nowStr(),dur:dur||"—",detail:detail||""});
 }
-function toggleTheme(){const h=document.documentElement,dark=h.dataset.theme!=="dark";h.dataset.theme=dark?"dark":"light";
- try{localStorage.setItem("ramu-theme",h.dataset.theme);}catch(e){}
- $("#themeLbl").textContent=dark?"Light mode":"Dark mode";document.querySelector('meta[name=theme-color]').content=dark?"#0b1020":"#4f46e5";}
-$("#themeBtn").onclick=toggleTheme;
-try{const t=localStorage.getItem("ramu-theme");if(t){document.documentElement.dataset.theme=t;$("#themeLbl").textContent=t==="dark"?"Light mode":"Dark mode";}}catch(e){}
-const VIEWS={dashboard:vDashboard,automations:vAutomations,run:vRun,create:vCreate,scheduler:vScheduler,history:vHistory,settings:vSettings};
-function render(){$("#main").innerHTML=VIEWS[screen]();}
-renderNav();render();
-</script></body></html>
+function logLine(a,msg){a.logs.push(msg);if(a.logs.length>30)a.logs.shift();}
+function stopTimer(id){if(timers[id]){clearInterval(timers[id]);delete timers[id];}}
+function elapsed(a){return a.startedAt?Math.max(1,Math.round((Date.now()-a.startedAt)/1000))+"s":"—";}
+function finishRun(a,status,detail){
+ stopTimer(a.id);a.status=status;a.lastRun=nowStr();
+ logLine(a,status==="completed"?"✓ Finished (demo).":status==="failed"?"✕ Failed (demo).":"■ Stopped.");
+ addHistory(a.name,status.charAt(0).toUpperCase()+status.slice(1),detail,elapsed(a));
+ a.startedAt=null;save();renderAll();
+}
+function runAutomation(a){
+ if(!a.enabled){toast("Turn the switch ON first, then Start.");return;}
+ a.status="running";a.startedAt=Date.now()-(a.progress>0?(a.elapsedMs||0):0);
+ if(a.progress>=100)a.progress=0;
+ logLine(a,"▶ Started on "+a.channel+" (demo simulation).");
+ save();renderAll();
+ stopTimer(a.id);
+ timers[a.id]=setInterval(function(){
+  a.progress=Math.min(100,a.progress+Math.ceil(Math.random()*14)+6);
+  if(a.progress===25||a.progress===50||a.progress===75)logLine(a,"… "+a.progress+"% — working (demo).");
+  if(a.failAt&&a.progress>=a.failAt&&!a.retried){
+   a.progress=a.failAt;finishRun(a,"failed","Demo failure at "+a.failAt+"% — press Retry");
+   toast(a.name+" failed (demo). Retry is available.");return;}
+  if(a.progress>=100){finishRun(a,"completed","Finished successfully (demo)");toast(a.name+" completed.");return;}
+  save();renderAutomations();renderDashboard();
+ },450);
+}
+function renderAutomations(){
+ $("autoArea").innerHTML=S.automations.map(function(a){
+  var st=a.status, label={idle:"Ready",running:"Running",paused:"Paused",completed:"Completed",failed:"Failed",stopped:"Stopped"}[st];
+  return '<div class="card auto" style="margin:0"><div class="row" style="align-items:flex-start">'
+   +'<div style="flex:1;min-width:170px"><b>'+esc(a.name)+'</b><br><span class="muted small">'
+   +esc(a.channel)+' · '+esc(a.desc)+'</span></div>'
+   +'<span class="status '+(st==="failed"?"failed":st==="running"?"running":a.enabled?"":"off")+'">'+label+'</span></div>'
+   +'<div class="progress"><i style="width:'+a.progress+'%"></i></div>'
+   +'<div class="row"><span class="muted small">'+a.progress+'% · Last run: '+esc(a.lastRun)+'</span>'
+   +'<span class="spacer"></span><span class="muted small"><b>'+(a.enabled?"ON":"OFF")+'</b></span>'
+   +'<label class="switch" aria-label="'+esc(a.name)+' enabled"><input type="checkbox" data-auto-on="'+a.id+'"'
+   +(a.enabled?" checked":"")+(can("run")?"":" disabled")+'><span class="track"></span></label></div>'
+   +(a.logs.length?'<div class="logs">'+esc(a.logs.slice(-5).join("\n"))+'</div>':"")
+   +'<div class="row">'
+   +(st==="running"
+     ?'<button class="btn small" data-auto-pause="'+a.id+'" '+(can("run")?"":"disabled")+'>Pause</button>'
+      +'<button class="btn small danger" data-auto-stop="'+a.id+'" '+(can("run")?"":"disabled")+'>Stop</button>'
+     :st==="paused"
+     ?'<button class="btn small primary" data-auto-resume="'+a.id+'" '+(can("run")?"":"disabled")+'>Resume</button>'
+      +'<button class="btn small danger" data-auto-stop="'+a.id+'" '+(can("run")?"":"disabled")+'>Stop</button>'
+     :st==="failed"
+     ?'<button class="btn small primary" data-auto-retry="'+a.id+'" '+(can("run")?"":"disabled")+'>Retry</button>'
+     :'<button class="btn small primary" data-auto-start="'+a.id+'" '+((can("run")&&a.enabled)?"":"disabled")+'>Start</button>')
+   +'<span class="spacer"></span>'
+   +'<button class="btn small" data-auto-edit="'+a.id+'" '+(can("run")?"":"disabled")+'>Edit</button>'
+   +'<button class="btn small danger" data-auto-del="'+a.id+'" '+(can("del")?"":"disabled")+'>Delete</button>'
+   +'</div></div>';
+ }).join("")||'<div class="empty">No automations yet — create one below.</div>';
+ function byId(id){return S.automations.filter(function(x){return x.id===id;})[0];}
+ document.querySelectorAll("[data-auto-on]").forEach(function(b){b.onchange=function(){
+  var a=byId(b.dataset.autoOn);a.enabled=b.checked;
+  if(!a.enabled){
+   if(a.status==="running"||a.status==="paused"){finishRun(a,"stopped","Turned OFF — running stopped");a.status="stopped";}
+   else a.status="stopped";
+   logLine(a,"■ Switched OFF.");
+  }else{a.status="idle";a.progress=0;logLine(a,"● Switched ON — ready.");}
+  save();renderAll();};});
+ document.querySelectorAll("[data-auto-start]").forEach(function(b){b.onclick=function(){
+  var a=byId(b.dataset.autoStart);a.progress=0;a.retried=false;runAutomation(a);};});
+ document.querySelectorAll("[data-auto-retry]").forEach(function(b){b.onclick=function(){
+  var a=byId(b.dataset.autoRetry);a.progress=0;a.retried=true;a.enabled=true;runAutomation(a);};});
+ document.querySelectorAll("[data-auto-pause]").forEach(function(b){b.onclick=function(){
+  var a=byId(b.dataset.autoPause);stopTimer(a.id);a.status="paused";
+  a.elapsedMs=a.startedAt?Date.now()-a.startedAt:0;
+  logLine(a,"⏸ Paused at "+a.progress+"%.");
+  addHistory(a.name,"Paused","Paused at "+a.progress+"% (excluded from success rate)",elapsed(a));
+  save();renderAll();};});
+ document.querySelectorAll("[data-auto-resume]").forEach(function(b){b.onclick=function(){
+  runAutomation(byId(b.dataset.autoResume));};});
+ document.querySelectorAll("[data-auto-stop]").forEach(function(b){b.onclick=function(){
+  var a=byId(b.dataset.autoStop);a.enabled=false;finishRun(a,"stopped","Stopped by user");a.status="stopped";save();renderAll();};});
+ document.querySelectorAll("[data-auto-edit]").forEach(function(b){b.onclick=function(){
+  var a=byId(b.dataset.autoEdit);editingAuto=a.id;
+  $("auName").value=a.name;$("auChannel").value=a.channel;$("auDesc").value=a.desc;
+  $("autoFormTitle").textContent="Edit automation";$("auSave").textContent="Save changes";
+  $("auCancel").style.display="";$("auName").focus();};});
+ document.querySelectorAll("[data-auto-del]").forEach(function(b){b.onclick=function(){
+  var a=byId(b.dataset.autoDel);
+  confirmBox("Delete automation?","“"+a.name+"” will be removed from the demo.",function(){
+   stopTimer(a.id);S.automations=S.automations.filter(function(x){return x.id!==a.id;});
+   save();renderAll();toast("Automation deleted.");});};});
+ $("auSave").disabled=!can("run");
+}
+var editingAuto=null;
+CHANNELS.forEach(function(c){var o=document.createElement("option");o.textContent=c[0];$("auChannel").appendChild(o);});
+$("auCancel").onclick=function(){editingAuto=null;$("autoForm").reset();
+ $("autoFormTitle").textContent="Create automation";$("auSave").textContent="Save automation";
+ $("auCancel").style.display="none";};
+$("autoForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=$("auName").value.trim(),chan=$("auChannel").value,desc=$("auDesc").value.trim();
+ if(!name){$("auErr").textContent="Please give the automation a name.";return;}
+ if(!chan){$("auErr").textContent="Please choose a channel.";return;}
+ $("auErr").textContent="";
+ if(editingAuto){
+  var a=S.automations.filter(function(x){return x.id===editingAuto;})[0];
+  if(a){a.name=name;a.channel=chan;a.desc=desc;}
+  toast("Automation updated.");
+ }else{
+  S.autoSeq++;
+  S.automations.push({id:"a"+S.autoSeq,name:name,channel:chan,desc:desc||"Custom automation (demo).",
+   enabled:true,status:"idle",progress:0,logs:[],lastRun:"—",failAt:0});
+  toast("Automation created (demo).");
+ }
+ editingAuto=null;e.target.reset();
+ $("autoFormTitle").textContent="Create automation";$("auSave").textContent="Save automation";
+ $("auCancel").style.display="none";save();renderAll();
+});
+
+function renderHistory(){
+ var q=$("histSearch").value.trim().toLowerCase(),f=$("histFilter").value;
+ var rows=S.history.filter(function(h){
+  return(!f||h.status===f)&&(!q||(h.run+" "+h.name+" "+h.status+" "+h.detail).toLowerCase().indexOf(q)>-1);});
+ $("histTable").innerHTML="<thead><tr><th>Run</th><th>Automation</th><th>Status</th><th>When</th><th>Duration</th><th>Detail</th><th></th></tr></thead><tbody>"
+  +(rows.map(function(h,i){
+   return "<tr><td data-l='Run'><b>"+esc(h.run)+"</b></td><td data-l='Automation'>"+esc(h.name)+"</td>"
+    +"<td data-l='Status'><span class='status "+h.status.toLowerCase()+"'>"+esc(h.status)+"</span></td>"
+    +"<td data-l='When'>"+esc(h.when)+"</td><td data-l='Duration'>"+esc(h.dur)+"</td>"
+    +"<td data-l='Detail' class='muted'>"+esc(h.detail)+"</td>"
+    +"<td class='nolabel'>"+(h.status==="Failed"
+      ?"<button class='btn small primary' data-hist-retry='"+S.history.indexOf(h)+"' "+(can("run")?"":"disabled")+">Retry</button>":"")
+    +"</td></tr>";}).join("")
+   ||"<tr><td colspan='7' class='empty'>No history matches.</td></tr>")+"</tbody>";
+ document.querySelectorAll("[data-hist-retry]").forEach(function(b){b.onclick=function(){
+  var h=S.history[+b.dataset.histRetry];
+  var a=S.automations.filter(function(x){return x.name===h.name;})[0];
+  if(a){a.progress=0;a.retried=true;a.enabled=true;switchTab("automations");runAutomation(a);}
+  else{addHistory(h.name,"Completed","Retry completed (demo)","3s");save();renderAll();toast("Retry completed (demo).");}
+ };});
+}
+$("histSearch").addEventListener("input",renderHistory);
+$("histFilter").addEventListener("change",renderHistory);
+$("histCsv").onclick=function(){
+ var rows=[["Run","Automation","Status","When","Duration","Detail"]]
+  .concat(S.history.map(function(h){return[h.run,h.name,h.status,h.when,h.dur,h.detail];}));
+ download("ramu-history-demo.csv",rows.map(function(r){return r.map(csvCell).join(",");}).join("\r\n"));
+ toast("History CSV downloaded.");
+};
+
+/* ---------- staff & access ---------- */
+function dueOf(m){return m.salary+m.bonus-m.taken;}
+function renderStaff(){
+ var showSalary=can("salary");
+ $("accessCards").innerHTML=[
+  ["Main Admin — Sir Al Amin","Full control: package & price, connections, salary, invites, delete and reset."],
+  ["Sub-Admin","Runs daily work: automations, commands, approvals, schedules and staff updates. Cannot change price, connect accounts, see salary, invite or delete."],
+  ["Buyer","Gives commands, approves drafts, connects their own accounts and chooses the package."]
+ ].map(function(c){return '<div class="card" style="margin:0"><h3>'+esc(c[0])+'</h3><p class="muted small" style="margin:0">'+esc(c[1])+'</p></div>';}).join("");
+
+ var head="<thead><tr><th>Photo / Logo</th><th>Name</th><th>Role</th><th>Shift</th><th>Join</th><th>Leave</th>"
+  +(showSalary?"<th>Salary</th><th>Bonus</th><th>Taken</th><th>Due</th>":"")
+  +"<th>Sales</th><th>Posts</th><th>Last update</th><th></th></tr></thead>";
+ $("staffTable").innerHTML=head+"<tbody>"+S.staff.map(function(m){
+  var initials=m.name.trim().split(/\s+/).map(function(w){return w[0];}).join("").slice(0,2).toUpperCase();
+  var avatar=m.photo?'<div class="avatar"><img src="'+esc(m.photo)+'" alt="'+esc(m.name)+'"></div>'
+                     :'<div class="avatar" aria-hidden="true">'+esc(initials)+'</div>';
+  return "<tr><td class='nolabel'>"+avatar+"</td><td data-l='Name'><b>"+esc(m.name)+"</b></td>"
+   +"<td data-l='Role'>"+esc(m.role)+"</td><td data-l='Shift'>"+esc(m.shift)+"</td>"
+   +"<td data-l='Join'>"+esc(m.join||"—")+"</td><td data-l='Leave'>"+esc(m.leave||"Working")+"</td>"
+   +(showSalary?"<td data-l='Salary'>"+money(m.salary)+"</td><td data-l='Bonus'>"+money(m.bonus)
+     +"</td><td data-l='Taken'>"+money(m.taken)+"</td><td data-l='Due'><b>"+money(dueOf(m))+"</b></td>":"")
+   +"<td data-l='Sales'>"+money(m.sales)+"</td><td data-l='Posts'>"+m.posts+"</td>"
+   +"<td data-l='Last update'>"+esc(m.lastUpdate)+"</td>"
+   +"<td class='nolabel'><button class='btn small danger' data-staff-del='"+m.id+"' "
+   +(can("del")?"":"disabled")+">Delete</button></td></tr>";
+ }).join("")+"</tbody>";
+ $("salaryNote").textContent=showSalary
+  ?"Due = salary + bonus − taken. Rahim: €300 + €50 − €300 = €50 due. Sara: €350 + €0 − €100 = €250 due."
+  :"Salary, bonus, taken and due are hidden for the "+ROLES[S.role].label+" role — only the Main Admin sees pay.";
+ document.querySelectorAll("[data-staff-del]").forEach(function(b){b.onclick=function(){
+  var m=S.staff.filter(function(x){return x.id===b.dataset.staffDel;})[0];
+  confirmBox("Delete staff member?","“"+m.name+"” will be removed from the demo team.",function(){
+   S.staff=S.staff.filter(function(x){return x.id!==m.id;});save();renderAll();toast("Staff member deleted.");});};});
+
+ $("inviteArea").innerHTML=S.invites.map(function(inv,i){
+  return '<code class="invite">Sub-Admin invite for '+esc(inv.email)+' · Code: '+esc(inv.code)
+   +' · Created '+esc(inv.when)+' · Expires in 48 hours (demo)</code>'
+   +'<div class="row"><button class="btn small" data-inv-copy="'+i+'">Copy invite</button>'
+   +'<button class="btn small danger" data-inv-remove="'+i+'" '+(can("invite")?"":"disabled")+'>Remove access</button></div>';
+ }).join("");
+ document.querySelectorAll("[data-inv-copy]").forEach(function(b){b.onclick=function(){
+  var inv=S.invites[+b.dataset.invCopy];
+  var text="You are invited as Sub-Admin of Ramu Automation Pro Max (demo). Email: "+inv.email
+   +" · Invite code: "+inv.code+" · Expires in 48 hours. Set your own password — never share it.";
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(
+   function(){toast("Invite copied.");},function(){toast("Copy blocked by browser.");});
+ };});
+ document.querySelectorAll("[data-inv-remove]").forEach(function(b){b.onclick=function(){
+  var inv=S.invites[+b.dataset.invRemove];
+  confirmBox("Remove access?","The invite for "+inv.email+" will stop working immediately.",function(){
+   S.invites.splice(+b.dataset.invRemove,1);save();renderAll();toast("Access removed.");});};});
+ $("invBtn").disabled=!can("invite");
+ $("sfBtn").disabled=!can("staff")||S.role==="buyer";
+ $("lgBtn").disabled=!can("staff");
+ $("lgStaff").innerHTML=S.staff.map(function(m){
+  return '<option value="'+m.id+'">'+esc(m.name)+" ("+esc(m.role)+")</option>";}).join("");
+ $("logArea").innerHTML=S.logs.slice(0,8).map(function(l){
+  return '<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)">'
+   +'<span style="flex:1;min-width:200px"><b>'+esc(l.name)+'</b> — '+esc(l.note)
+   +'<br><span class="muted small">'+esc(l.when)+' · +'+l.posts+' posts · +'+money(l.sales)
+   +' sales · +'+money(l.taken)+' taken</span></span></div>';
+ }).join("")||'<div class="empty">No staff updates yet.</div>';
+}
+$("inviteForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var email=$("invEmail").value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  $("invErr").textContent="Please enter a valid email address.";return;}
+ $("invErr").textContent="";
+ var code="RAMU-SUB-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ S.invites.unshift({email:email,code:code,when:nowStr()});
+ e.target.reset();save();renderAll();
+ toast("Sub-Admin invite created — expires in 48 hours (demo).");
+});
+$("staffForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=$("sfName").value.trim();
+ if(!name){$("sfErr").textContent="Please enter the staff member's name.";return;}
+ $("sfErr").textContent="";S.staffSeq++;
+ S.staff.push({id:"s"+S.staffSeq,name:name,role:$("sfRole").value,shift:$("sfShift").value,
+  join:$("sfJoin").value||"",leave:"",salary:Math.max(0,+$("sfSalary").value||0),bonus:0,taken:0,
+  sales:0,posts:0,photo:$("sfPhoto").value.trim(),lastUpdate:nowStr()});
+ e.target.reset();save();renderAll();toast(name+" added to the team (demo).");
+});
+$("logForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var m=S.staff.filter(function(x){return x.id===$("lgStaff").value;})[0];
+ if(!m){toast("Add a staff member first.");return;}
+ var posts=Math.max(0,+$("lgPosts").value||0),sales=Math.max(0,+$("lgSales").value||0),
+     taken=Math.max(0,+$("lgTaken").value||0);
+ m.posts+=posts;m.sales+=sales;m.taken+=taken;m.lastUpdate=nowStr();
+ S.logs.unshift({name:m.name,note:$("lgNote").value.trim()||"Daily update",
+  posts:posts,sales:sales,taken:taken,when:nowStr()});
+ e.target.reset();save();renderAll();toast("Update saved for "+m.name+".");
+});
+$("staffCsv").onclick=function(){
+ var showSalary=can("salary");
+ var head=["Name","Role","Shift","Join","Leave"].concat(showSalary?["Salary","Bonus","Taken","Due"]:[])
+  .concat(["Sales","Posts","Last update"]);
+ var rows=[head].concat(S.staff.map(function(m){
+  return [m.name,m.role,m.shift,m.join,m.leave||"Working"]
+   .concat(showSalary?[m.salary,m.bonus,m.taken,dueOf(m)]:[])
+   .concat([m.sales,m.posts,m.lastUpdate]);}));
+ download("ramu-staff-demo.csv",rows.map(function(r){return r.map(csvCell).join(",");}).join("\r\n"));
+ toast("Staff CSV downloaded.");
+};
+
+/* ---------- schedule ---------- */
+function renderSchedule(){
+ $("scAuto").innerHTML=S.automations.map(function(a){
+  return '<option>'+esc(a.name)+'</option>';}).join("");
+ $("schedArea").innerHTML=S.schedules.map(function(s){
+  var when=s.type==="once"?"Once on "+s.date+" at "+s.time
+   :s.type==="daily"?"Every day at "+s.time
+   :s.type==="weekly"?"Every "+s.day+" at "+s.time
+   :"Custom: "+s.rule+" ("+s.time+")";
+  return '<div class="card chan" style="margin-bottom:12px"><div class="info"><b>'+esc(s.auto)+'</b>'
+   +'<span class="muted small">'+esc(when)+'</span></div>'
+   +'<span class="status '+(s.on?"":"off")+'">'+(s.on?"Active (demo)":"Paused")+'</span>'
+   +'<label class="switch" aria-label="Schedule on or off"><input type="checkbox" data-sched-on="'+s.id+'"'
+   +(s.on?" checked":"")+(can("schedule")?"":" disabled")+'><span class="track"></span></label>'
+   +'<button class="btn small danger" data-sched-del="'+s.id+'" '+(can("schedule")?"":"disabled")+'>Delete</button></div>';
+ }).join("")||'<div class="empty">No schedules yet.</div>';
+ document.querySelectorAll("[data-sched-on]").forEach(function(b){b.onchange=function(){
+  var s=S.schedules.filter(function(x){return x.id===b.dataset.schedOn;})[0];
+  s.on=b.checked;save();renderSchedule();};});
+ document.querySelectorAll("[data-sched-del]").forEach(function(b){b.onclick=function(){
+  var s=S.schedules.filter(function(x){return x.id===b.dataset.schedDel;})[0];
+  confirmBox("Delete schedule?","The schedule for “"+s.auto+"” will be removed.",function(){
+   S.schedules=S.schedules.filter(function(x){return x.id!==s.id;});save();renderAll();toast("Schedule deleted.");});};});
+ $("scBtn").disabled=!can("schedule");
+}
+$("schedForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var type=$("scType").value,date=$("scDate").value,time=$("scTime").value,
+     day=$("scDay").value,rule=$("scRule").value.trim(),auto=$("scAuto").value;
+ var err="";
+ if(!auto)err="Please choose an automation.";
+ else if(!time)err="Please choose a time.";
+ else if(type==="once"&&!date)err="A “Once” schedule needs a date.";
+ else if(type==="weekly"&&!day)err="A “Weekly” schedule needs a weekday.";
+ else if(type==="custom"&&!rule)err="A “Custom” schedule needs the rule written out.";
+ if(err){$("scErr").textContent=err;return;}
+ $("scErr").textContent="";S.schedSeq++;
+ S.schedules.unshift({id:"sc"+S.schedSeq,auto:auto,type:type,date:date,time:time,day:day,rule:rule,on:true});
+ e.target.reset();save();renderAll();toast("Schedule saved (demo).");
+});
+
+/* ---------- settings ---------- */
+var NOTIFS=[["leads","New lead alerts"],["reviews","Review alerts"],
+ ["weekly","Weekly summary report"],["failures","Failure alerts"]];
+function renderSettings(){
+ $("pfName").value=S.profile.name;$("pfOwner").value=S.profile.owner;
+ $("pfEmail").value=S.profile.email;$("pfPhone").value=S.profile.phone;
+ $("pfCity").value=S.profile.city;$("pfSite").value=S.profile.site;
+ $("pfBtn").disabled=!can("settings");
+ $("notifArea").innerHTML=NOTIFS.map(function(n){
+  return '<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)">'
+   +'<span style="flex:1"><b>'+n[1]+'</b></span>'
+   +'<label class="switch" aria-label="'+n[1]+'"><input type="checkbox" data-notif="'+n[0]+'"'
+   +(S.notif[n[0]]?" checked":"")+'><span class="track"></span></label></div>';
+ }).join("");
+ document.querySelectorAll("[data-notif]").forEach(function(b){b.onchange=function(){
+  S.notif[b.dataset.notif]=b.checked;save();toast("Notification setting saved.");};});
+ $("resetBtn").disabled=!can("reset");
+ $("resetNote").textContent=can("reset")
+  ?"Restores the original demo data in this browser."
+  :"Only the Main Admin can reset the demo.";
+ renderThemeBtns();
+}
+$("profileForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ S.profile={name:$("pfName").value.trim(),owner:$("pfOwner").value.trim(),
+  email:$("pfEmail").value.trim(),phone:$("pfPhone").value.trim(),
+  city:$("pfCity").value.trim(),site:$("pfSite").value.trim()};
+ save();$("pfMsg").textContent="Saved in this browser (demo).";toast("Business profile saved.");
+});
+$("resetBtn").onclick=function(){
+ confirmBox("Reset demo data?","All demo changes in this browser will be replaced with the original sample data.",function(){
+  Object.keys(timers).forEach(stopTimer);
+  try{localStorage.removeItem(KEY);}catch(e){}
+  S=defaults();save();renderAll();toast("Demo reset to original sample data.");});
+};
+
+/* ---------- theme, role, tabs ---------- */
+function renderThemeBtns(){
+ var dark=S.theme==="dark";
+ var label=dark?"☀ Light mode":"☾ Dark mode";
+ $("themeBtn").textContent=label;$("themeBtn2").textContent=label;
+ document.body.classList.toggle("dark",dark);
+}
+function toggleTheme(){S.theme=S.theme==="dark"?"light":"dark";save();renderThemeBtns();}
+$("themeBtn").onclick=toggleTheme;$("themeBtn2").onclick=toggleTheme;
+$("roleSelect").addEventListener("change",function(){
+ S.role=this.value;save();renderAll();
+ toast("Now viewing as "+ROLES[S.role].label+".");});
+function switchTab(name){
+ document.querySelectorAll("#mainNav button").forEach(function(x){
+  x.setAttribute("aria-selected",x.dataset.tab===name?"true":"false");});
+ document.querySelectorAll("section.panel").forEach(function(p){p.classList.remove("on");});
+ $("panel-"+name).classList.add("on");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("#mainNav button").forEach(function(b){
+ b.onclick=function(){switchTab(b.dataset.tab);};});
+
+function renderAll(){
+ $("roleSelect").value=S.role;
+ $("roleNote").textContent=ROLES[S.role].note;
+ renderThemeBtns();renderDashboard();renderConnect();renderFeatures();
+ renderAutomations();renderStaff();renderSchedule();renderHistory();renderSettings();
+}
+renderAll();
+</script>
+</body>
+</html>
