@@ -6,8 +6,6 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>Ramu Automation Pro Max — Demo Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f7f6;--card:#fff;--ink:#15211d;--muted:#5c6d66;--line:#dde7e2;--brand:#0b6e4f;
 --brand2:#0a4d6e;--soft:#e8f3ee;--amber:#9a5b00;--amberbg:#fdf2df;--red:#b3261e;--redbg:#fdecea;
@@ -16,7 +14,7 @@ body.dark{--bg:#0e1513;--card:#17211e;--ink:#e9f1ed;--muted:#9db3aa;--line:#2838
 --brand2:#55bce9;--soft:#1b2f28;--amber:#f0b35e;--amberbg:#2e2413;--red:#ff8a80;--redbg:#33201d;
 --shadow:0 1px 3px rgba(0,0,0,.4)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 font-size:15.5px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -177,10 +175,8 @@ code.invite{display:block;background:var(--soft);border:1px dashed var(--brand);
   </div>
   <button class="btn" id="themeBtn" type="button"></button>
 </aside>
-
 <main>
 <div class="demobar"><b>DEMO</b> — Sample data only. Nothing posts, sends or charges for real. Your demo changes are saved in this browser so a reload keeps them.</div>
-
 <!-- DASHBOARD -->
 <section class="panel on" id="panel-dashboard">
   <h1>Welcome to your automation dashboard</h1>
@@ -205,14 +201,12 @@ code.invite{display:block;background:var(--soft);border:1px dashed var(--brand);
   </div>
   <div class="card"><h3>Recent activity</h3><div id="recentHistory"></div></div>
 </section>
-
 <!-- CONNECT -->
 <section class="panel" id="panel-connect">
   <h2>Connect your accounts <span class="badge">DEMO</span></h2>
   <p class="lead">In the real system you only tap <b>Approve</b> on each platform's own official connection page. You never share a password in chat, and no API key is ever typed into this dashboard. The buttons below only simulate connecting, so you can test the flow safely.</p>
   <div id="chanArea"></div>
 </section>
-
 <!-- FEATURES -->
 <section class="panel" id="panel-features">
   <h2>Features &amp; Price <span class="badge">DEMO</span></h2>
@@ -227,7 +221,6 @@ code.invite{display:block;background:var(--soft);border:1px dashed var(--brand);
   <div id="featArea"></div>
   <div class="pricebar" aria-live="polite" id="priceBar"></div>
 </section>
-
 <!-- AUTOMATIONS -->
 <section class="panel" id="panel-automations">
   <h2>Automations <span class="badge">DEMO</span></h2>
@@ -248,7 +241,6 @@ code.invite{display:block;background:var(--soft);border:1px dashed var(--brand);
     </form>
   </div>
 </section>
-
 <!-- STAFF -->
 <section class="panel" id="panel-staff">
   <h2>Staff &amp; Access <span class="badge">DEMO</span></h2>
@@ -299,7 +291,6 @@ code.invite{display:block;background:var(--soft);border:1px dashed var(--brand);
     <div id="logArea" style="margin-top:12px"></div>
   </div>
 </section>
-
 <!-- SCHEDULE -->
 <section class="panel" id="panel-schedule">
   <h2>Schedule <span class="badge">DEMO</span></h2>
@@ -323,7 +314,6 @@ code.invite{display:block;background:var(--soft);border:1px dashed var(--brand);
   </div>
   <div id="schedArea"></div>
 </section>
-
 <!-- HISTORY -->
 <section class="panel" id="panel-history">
   <h2>History <span class="badge">DEMO</span></h2>
@@ -337,7 +327,6 @@ code.invite{display:block;background:var(--soft);border:1px dashed var(--brand);
   </div>
   <div class="card"><div class="tblwrap"><table id="histTable"></table></div></div>
 </section>
-
 <!-- SETTINGS -->
 <section class="panel" id="panel-settings">
   <h2>Settings <span class="badge">DEMO</span></h2>
@@ -370,13 +359,11 @@ code.invite{display:block;background:var(--soft);border:1px dashed var(--brand);
 </section>
 </main>
 </div>
-
 <div class="overlay" id="overlay" role="dialog" aria-modal="true">
   <div class="modal"><h3 id="modalTitle"></h3><div id="modalBody"></div>
   <div class="row" style="margin-top:16px" id="modalBtns"></div></div>
 </div>
 <div id="toast" role="status"></div>
-
 <script>
 "use strict";
 var FEATURES = [{"id":1,"category":"Social Media Posting","name":"Facebook auto post","setup":12,"monthly":2},{"id":2,"category":"Social Media Posting","name":"Instagram auto post","setup":15,"monthly":2},{"id":3,"category":"Social Media Posting","name":"Threads auto post","setup":19,"monthly":3},{"id":4,"category":"Social Media Posting","name":"LinkedIn auto post","setup":9,"monthly":1},{"id":5,"category":"Social Media Posting","name":"YouTube Shorts upload","setup":25,"monthly":4},{"id":6,"category":"Social Media Posting","name":"TikTok video post","setup":15,"monthly":2},{"id":7,"category":"Social Media Posting","name":"Best-time posting","setup":12,"monthly":2},{"id":8,"category":"Social Media Posting","name":"Hashtag generator","setup":9,"monthly":1},{"id":9,"category":"Social Media Posting","name":"Caption writer AI","setup":15,"monthly":2},{"id":10,"category":"Social Media Posting","name":"Content calendar","setup":19,"monthly":4},{"id":11,"category":"AI Reply & Chat","name":"Facebook instant reply","setup":12,"monthly":2},{"id":12,"category":"AI Reply & Chat","name":"Instagram DM auto reply","setup":15,"monthly":2},{"id":13,"category":"AI Reply & Chat","name":"Comment keyword to inbox","setup":19,"monthly":3},{"id":14,"category":"AI Reply & Chat","name":"Website AI chatbot","setup":9,"monthly":1},{"id":15,"category":"AI Reply & Chat","name":"WhatsApp auto reply","setup":25,"monthly":4},{"id":16,"category":"AI Reply & Chat","name":"Price & hours FAQ reply","setup":15,"monthly":2},{"id":17,"category":"AI Reply & Chat","name":"Multi-language reply","setup":12,"monthly":2},{"id":18,"category":"AI Reply & Chat","name":"Spam comment hide","setup":9,"monthly":1},{"id":19,"category":"AI Reply & Chat","name":"Human handover alert","setup":15,"monthly":2},{"id":20,"category":"AI Reply & Chat","name":"Away / night reply","setup":19,"monthly":4},{"id":21,"category":"Leads & CRM","name":"Lead capture form","setup":12,"monthly":2},{"id":22,"category":"Leads & CRM","name":"Lead score hot/warm/cold","setup":15,"monthly":2},{"id":23,"category":"Leads & CRM","name":"New lead instant alert","setup":19,"monthly":3},{"id":24,"category":"Leads & CRM","name":"CRM customer list","setup":9,"monthly":1},{"id":25,"category":"Leads & CRM","name":"Follow-up reminder","setup":25,"monthly":4},{"id":26,"category":"Leads & CRM","name":"Quote follow-up 1/3/7 day","setup":15,"monthly":2},{"id":27,"category":"Leads & CRM","name":"Win-back old customer","setup":12,"monthly":2},{"id":28,"category":"Leads & CRM","name":"Abandoned enquiry reminder","setup":9,"monthly":1},{"id":29,"category":"Leads & CRM","name":"Referral system","setup":15,"monthly":2},{"id":30,"category":"Leads & CRM","name":"Loyalty points","setup":19,"monthly":4},{"id":31,"category":"Booking & Orders","name":"Appointment booking","setup":17,"monthly":3},{"id":32,"category":"Booking & Orders","name":"Booking reminder","setup":20,"monthly":3},{"id":33,"category":"Booking & Orders","name":"No-show reminder","setup":24,"monthly":4},{"id":34,"category":"Booking & Orders","name":"Waitlist system","setup":14,"monthly":2},{"id":35,"category":"Booking & Orders","name":"Table reservation","setup":30,"monthly":5},{"id":36,"category":"Booking & Orders","name":"Online order system","setup":20,"monthly":3},{"id":37,"category":"Booking & Orders","name":"Payment link","setup":17,"monthly":3},{"id":38,"category":"Booking & Orders","name":"Order status message","setup":14,"monthly":2},{"id":39,"category":"Booking & Orders","name":"Delivery tracking message","setup":20,"monthly":3},{"id":40,"category":"Booking & Orders","name":"Gift card system","setup":24,"monthly":5},{"id":41,"category":"Email & WhatsApp Marketing","name":"Welcome email","setup":12,"monthly":2},{"id":42,"category":"Email & WhatsApp Marketing","name":"Offer email campaign","setup":15,"monthly":2},{"id":43,"category":"Email & WhatsApp Marketing","name":"Birthday offer message","setup":19,"monthly":3},{"id":44,"category":"Email & WhatsApp Marketing","name":"Festival campaign","setup":9,"monthly":1},{"id":45,"category":"Email & WhatsApp Marketing","name":"WhatsApp broadcast list","setup":25,"monthly":4},{"id":46,"category":"Email & WhatsApp Marketing","name":"Abandoned cart reminder","setup":15,"monthly":2},{"id":47,"category":"Email & WhatsApp Marketing","name":"Review request message","setup":12,"monthly":2},{"id":48,"category":"Email & WhatsApp Marketing","name":"Win-back email series","setup":9,"monthly":1},{"id":49,"category":"Email & WhatsApp Marketing","name":"Newsletter auto send","setup":15,"monthly":2},{"id":50,"category":"Email & WhatsApp Marketing","name":"SMS reminder","setup":19,"monthly":4},{"id":51,"category":"Google & Local Growth","name":"Google review auto reply","setup":12,"monthly":2},{"id":52,"category":"Google & Local Growth","name":"Negative review alert","setup":15,"monthly":2},{"id":53,"category":"Google & Local Growth","name":"Google Business auto post","setup":19,"monthly":3},{"id":54,"category":"Google & Local Growth","name":"Google Map ranking tips","setup":9,"monthly":1},{"id":55,"category":"Google & Local Growth","name":"QR code for review","setup":25,"monthly":4},{"id":56,"category":"Google & Local Growth","name":"QR code WhatsApp chat","setup":15,"monthly":2},{"id":57,"category":"Google & Local Growth","name":"QR code menu/catalog","setup":12,"monthly":2},{"id":58,"category":"Google & Local Growth","name":"Local SEO keywords","setup":9,"monthly":1},{"id":59,"category":"Google & Local Growth","name":"Competitor watch weekly","setup":15,"monthly":2},{"id":60,"category":"Google & Local Growth","name":"Testimonial poster maker","setup":19,"monthly":4},{"id":61,"category":"Website & E-commerce","name":"Website auto update","setup":17,"monthly":2},{"id":62,"category":"Website & E-commerce","name":"Product upload helper","setup":20,"monthly":2},{"id":63,"category":"Website & E-commerce","name":"Price change everywhere","setup":24,"monthly":3},{"id":64,"category":"Website & E-commerce","name":"Stock low alert","setup":14,"monthly":1},{"id":65,"category":"Website & E-commerce","name":"Back-in-stock message","setup":30,"monthly":4},{"id":66,"category":"Website & E-commerce","name":"Offer landing page","setup":20,"monthly":2},{"id":67,"category":"Website & E-commerce","name":"Online store chat","setup":17,"monthly":2},{"id":68,"category":"Website & E-commerce","name":"Product photo background clean","setup":14,"monthly":1},{"id":69,"category":"Website & E-commerce","name":"Website speed check","setup":20,"monthly":2},{"id":70,"category":"Website & E-commerce","name":"Security & backup check","setup":24,"monthly":4},{"id":71,"category":"AI Content Creation","name":"Voice note to post","setup":12,"monthly":2},{"id":72,"category":"AI Content Creation","name":"1 video to many posts","setup":15,"monthly":2},{"id":73,"category":"AI Content Creation","name":"Reel script writer","setup":19,"monthly":3},{"id":74,"category":"AI Content Creation","name":"Poster designer AI","setup":9,"monthly":1},{"id":75,"category":"AI Content Creation","name":"Product video maker","setup":25,"monthly":4},{"id":76,"category":"AI Content Creation","name":"Photo to Reel maker","setup":15,"monthly":2},{"id":77,"category":"AI Content Creation","name":"Blog writer AI","setup":12,"monthly":2},{"id":78,"category":"AI Content Creation","name":"Ad copy writer","setup":9,"monthly":1},{"id":79,"category":"AI Content Creation","name":"Seasonal campaign pack","setup":15,"monthly":2},{"id":80,"category":"AI Content Creation","name":"Before/after content","setup":19,"monthly":4},{"id":81,"category":"Reports & Analytics","name":"Monthly sales report","setup":12,"monthly":2},{"id":82,"category":"Reports & Analytics","name":"Lead report","setup":15,"monthly":2},{"id":83,"category":"Reports & Analytics","name":"Post reach report","setup":19,"monthly":3},{"id":84,"category":"Reports & Analytics","name":"Best post finder","setup":9,"monthly":1},{"id":85,"category":"Reports & Analytics","name":"Customer repeat report","setup":25,"monthly":4},{"id":86,"category":"Reports & Analytics","name":"Booking report","setup":15,"monthly":2},{"id":87,"category":"Reports & Analytics","name":"Order report","setup":12,"monthly":2},{"id":88,"category":"Reports & Analytics","name":"Review rating report","setup":9,"monthly":1},{"id":89,"category":"Reports & Analytics","name":"Competitor report","setup":15,"monthly":2},{"id":90,"category":"Reports & Analytics","name":"ROI calculator report","setup":19,"monthly":4},{"id":91,"category":"Business Operations","name":"Invoice maker","setup":12,"monthly":3},{"id":92,"category":"Business Operations","name":"Payment reminder","setup":15,"monthly":3},{"id":93,"category":"Business Operations","name":"Staff task alert","setup":19,"monthly":4},{"id":94,"category":"Business Operations","name":"Staff attendance note","setup":9,"monthly":2},{"id":95,"category":"Business Operations","name":"Expense tracker","setup":25,"monthly":5},{"id":96,"category":"Business Operations","name":"Inventory list","setup":15,"monthly":3},{"id":97,"category":"Business Operations","name":"Supplier reminder","setup":12,"monthly":3},{"id":98,"category":"Business Operations","name":"Missed-call text back","setup":9,"monthly":2},{"id":99,"category":"Business Operations","name":"Survey & feedback","setup":15,"monthly":3},{"id":100,"category":"Business Operations","name":"Multi-location dashboard","setup":19,"monthly":5}];
@@ -413,7 +400,6 @@ function download(name,text){
  a.href=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"}));
  a.download=name;document.body.appendChild(a);a.click();a.remove();
  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
-
 /* ---------- state ---------- */
 var KEY="ramu-pro-max-demo-v2";
 function defaults(){return {
@@ -450,7 +436,6 @@ if(!S.automations)S=defaults();
 S.automations.forEach(function(a){if(a.status==="running"){a.status="paused";}});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function can(k){return ROLES[S.role].can[k];}
-
 /* ---------- pricing ---------- */
 function totals(){
  var sel=FEATURES.filter(function(f){return S.selected.indexOf(f.id)>-1;});
@@ -462,7 +447,6 @@ function totals(){
   setup:Math.ceil(subS*(1-rate)-0.5),monthly:Math.ceil(subM*(1-rate)-0.5),sel:sel};
 }
 function presetName(n){return n===15?"Starter":n===35?"Growth":n===65?"Pro Max":n===100?"All 100":"Custom";}
-
 /* ---------- modal ---------- */
 var modalCb=null;
 function openModal(title,bodyHtml,btns){
@@ -479,7 +463,6 @@ $("overlay").addEventListener("click",function(e){if(e.target===this)closeModal(
 function confirmBox(title,text,fn){
  openModal(title,"<p>"+esc(text)+"</p>",
   [{label:"Cancel"},{label:"Yes, confirm",cls:"danger",fn:fn}]);}
-
 /* ---------- dashboard ---------- */
 function kpis(){
  var comp=S.history.filter(function(h){return h.status==="Completed";}).length;
@@ -538,7 +521,6 @@ $("cmdForm").addEventListener("submit",function(e){
  $("cmdText").value="";save();renderDashboard();
  toast("Draft created — Approve or Reject it below.");
 });
-
 /* ---------- connect ---------- */
 function renderConnect(){
  $("chanArea").innerHTML=CHANNELS.map(function(c,i){
@@ -554,7 +536,6 @@ function renderConnect(){
   S.connected[name]=!S.connected[name];save();renderAll();
   toast(name+(S.connected[name]?" connected (demo).":" disconnected."));};});
 }
-
 /* ---------- features ---------- */
 var PRESETS=[["Starter",15],["Growth",35],["Pro Max",65],["All 100",100]];
 function renderFeatures(){
@@ -569,7 +550,6 @@ function renderFeatures(){
   S.selected=FEATURES.filter(function(f){return f.id<=n;}).map(function(f){return f.id;});
   save();renderAll();toast(presetName(n)+" package selected — "+n+" features ON.");};});
  var clr=$("clearFeat");if(clr)clr.onclick=function(){S.selected=[];save();renderAll();};
-
  var q=$("featSearch").value.trim().toLowerCase(),only=$("onlyOn").checked,html="";
  var cats=[];FEATURES.forEach(function(f){if(cats.indexOf(f.category)<0)cats.push(f.category);});
  cats.forEach(function(cat){
@@ -649,7 +629,6 @@ $("printQuote").onclick=function(){
  var ta=$("quoteTa");if(ta)ta.select();};
 $("featSearch").addEventListener("input",renderFeatures);
 $("onlyOn").addEventListener("change",renderFeatures);
-
 /* ---------- automations & history ---------- */
 var timers={};
 function addHistory(name,status,detail,dur){
@@ -771,7 +750,6 @@ $("autoForm").addEventListener("submit",function(e){
  $("autoFormTitle").textContent="Create automation";$("auSave").textContent="Save automation";
  $("auCancel").style.display="none";save();renderAll();
 });
-
 function renderHistory(){
  var q=$("histSearch").value.trim().toLowerCase(),f=$("histFilter").value;
  var rows=S.history.filter(function(h){
@@ -801,7 +779,6 @@ $("histCsv").onclick=function(){
  download("ramu-history-demo.csv",rows.map(function(r){return r.map(csvCell).join(",");}).join("\r\n"));
  toast("History CSV downloaded.");
 };
-
 /* ---------- staff & access ---------- */
 function dueOf(m){return m.salary+m.bonus-m.taken;}
 function renderStaff(){
@@ -811,7 +788,6 @@ function renderStaff(){
   ["Sub-Admin","Runs daily work: automations, commands, approvals, schedules and staff updates. Cannot change price, connect accounts, see salary, invite or delete."],
   ["Buyer","Gives commands, approves drafts, connects their own accounts and chooses the package."]
  ].map(function(c){return '<div class="card" style="margin:0"><h3>'+esc(c[0])+'</h3><p class="muted small" style="margin:0">'+esc(c[1])+'</p></div>';}).join("");
-
  var head="<thead><tr><th>Photo / Logo</th><th>Name</th><th>Role</th><th>Shift</th><th>Join</th><th>Leave</th>"
   +(showSalary?"<th>Salary</th><th>Bonus</th><th>Taken</th><th>Due</th>":"")
   +"<th>Sales</th><th>Posts</th><th>Last update</th><th></th></tr></thead>";
@@ -836,7 +812,6 @@ function renderStaff(){
   var m=S.staff.filter(function(x){return x.id===b.dataset.staffDel;})[0];
   confirmBox("Delete staff member?","“"+m.name+"” will be removed from the demo team.",function(){
    S.staff=S.staff.filter(function(x){return x.id!==m.id;});save();renderAll();toast("Staff member deleted.");});};});
-
  $("inviteArea").innerHTML=S.invites.map(function(inv,i){
   return '<code class="invite">Sub-Admin invite for '+esc(inv.email)+' · Code: '+esc(inv.code)
    +' · Created '+esc(inv.when)+' · Expires in 48 hours (demo)</code>'
@@ -909,7 +884,6 @@ $("staffCsv").onclick=function(){
  download("ramu-staff-demo.csv",rows.map(function(r){return r.map(csvCell).join(",");}).join("\r\n"));
  toast("Staff CSV downloaded.");
 };
-
 /* ---------- schedule ---------- */
 function renderSchedule(){
  $("scAuto").innerHTML=S.automations.map(function(a){
@@ -950,7 +924,6 @@ $("schedForm").addEventListener("submit",function(e){
  S.schedules.unshift({id:"sc"+S.schedSeq,auto:auto,type:type,date:date,time:time,day:day,rule:rule,on:true});
  e.target.reset();save();renderAll();toast("Schedule saved (demo).");
 });
-
 /* ---------- settings ---------- */
 var NOTIFS=[["leads","New lead alerts"],["reviews","Review alerts"],
  ["weekly","Weekly summary report"],["failures","Failure alerts"]];
@@ -986,7 +959,6 @@ $("resetBtn").onclick=function(){
   try{localStorage.removeItem(KEY);}catch(e){}
   S=defaults();save();renderAll();toast("Demo reset to original sample data.");});
 };
-
 /* ---------- theme, role, tabs ---------- */
 function renderThemeBtns(){
  var dark=S.theme==="dark";
@@ -1008,7 +980,6 @@ function switchTab(name){
 }
 document.querySelectorAll("#mainNav button").forEach(function(b){
  b.onclick=function(){switchTab(b.dataset.tab);};});
-
 function renderAll(){
  $("roleSelect").value=S.role;
  $("roleNote").textContent=ROLES[S.role].note;
