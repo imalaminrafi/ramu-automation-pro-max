@@ -176,7 +176,30 @@ code.invite{display:block;background:var(--soft);border:1px dashed var(--brand);
   <button class="btn" id="themeBtn" type="button"></button>
 </aside>
 <main>
-<div class="demobar"><b>RAMU DEMO TEST</b> — Ramu Digital demo data is connected for testing. Nothing posts, sends or charges for real, and every draft needs Sir's approval first. Your demo changes are saved in this browser so a reload keeps them.</div>
+<div class="demobar"><b>RAMU TEST</b> — REAL MODE below posts for real through Lucas + Sir approval card. The rest of this dashboard is still demo data. Your demo changes are saved in this browser so a reload keeps them.</div>
+<section class="card" id="realMode" style="border:2px solid #16a34a">
+ <h2>REAL MODE — Ramu Digital <span class="badge" style="background:#16a34a;color:#fff">REAL</span></h2>
+ <p class="lead">This part is real, not demo. Write the post, choose the channel, press <b>Create real job</b>, then send the copied job to Lucas on WhatsApp. Lucas runs it through the connected Ramu account and <b>Sir approves the approval card</b> — only then it posts for real. Nothing posts from this page alone, and no password is ever asked.</p>
+ <label>Channel <select id="realChannel"><option value="facebook">Facebook — Ramu Digital Page</option><option value="threads">Threads — @digitalramuagency</option><option value="instagram">Instagram — @digitalramuagency (media file needed)</option></select></label>
+ <label>Post text <textarea id="realText" rows="3" placeholder="Write the exact post text..."></textarea></label>
+ <button class="btn primary" id="realCreate" type="button">Create real job + copy</button>
+ <p class="muted small" id="realOut"></p>
+</section>
+<script>
+document.getElementById("realCreate").addEventListener("click",function(){
+ var ch=document.getElementById("realChannel").value;
+ var tx=document.getElementById("realText").value.trim();
+ var out=document.getElementById("realOut");
+ if(!tx){out.textContent="Write the post text first.";return;}
+ if(ch==="threads"&&tx.length>500){out.textContent="Threads limit is 500 characters.";return;}
+ if(ch==="facebook"&&tx.length>1024){out.textContent="Facebook limit here is 1024 characters.";return;}
+ var job={id:"job-"+Date.now(),channel:ch,text:tx,source:"ramu-dashboard-real-mode"};
+ var msg="REAL JOB for Lucas:\n"+JSON.stringify(job);
+ if(navigator.clipboard){navigator.clipboard.writeText(msg);}
+ out.textContent="Job copied. Paste it to Lucas on WhatsApp — he will run it and the approval card will come to Sir. Job: "+job.id;
+});
+</script>
+
 <!-- DASHBOARD -->
 <section class="panel on" id="panel-dashboard">
   <h1>Welcome to your automation dashboard</h1>
